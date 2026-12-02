@@ -29,13 +29,13 @@ def builtin_chunks() -> list[dict]:
     tips = json.loads((ROOT / "knowledge" / "tips.json").read_text(encoding="utf-8"))["tips"]
     chunks = []
     for s in scen:
-        for lang in ("sq", "mk"):
+        for lang in ("sq",):
             steps = "\n".join(f"- {a[f'label_{lang}']}" for a in s["actions"] if not a.get("safety"))
             warn = "\n".join(f"! {a[f'safety_msg_{lang}']}" for a in s["actions"] if a.get(f"safety_msg_{lang}"))
             chunks.append({"source": f"Udhëzues: {s[f'title_{lang}']}", "lang": lang,
                            "text": f"{s[f'title_{lang}']}\n{s[f'description_{lang}']}\n{steps}\n{warn}"})
     for t in tips:
-        for lang in ("sq", "mk"):
+        for lang in ("sq",):
             chunks.append({"source": f"Këshillë: {t['title'][lang]}", "lang": lang,
                            "text": f"{t['title'][lang]}\n{t['body'][lang]}"})
     return chunks
