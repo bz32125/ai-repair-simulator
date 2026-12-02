@@ -65,7 +65,7 @@ Voice needs internet (both speech services are online) and microphone permission
 pip install -r requirements.txt
 set ANTHROPIC_API_KEY=sk-ant-...        # optional (Windows; use export on Mac/Linux): vision, OCR, manual answers
 set OPENAI_API_KEY=sk-...               # optional: Whisper speech-to-text (better Albanian); without it the free engine is used
-streamlit run app.py
+streamlit run app.py                   # user view; open http://localhost:8501/?dev=1 for the developer view (how the AI works, engine status, keys)
 python planner.py                      # BFS vs A* on every scenario
 python text_recognizer.py              # TF-IDF accuracy and errors
 python -m unittest discover tests      # automated tests

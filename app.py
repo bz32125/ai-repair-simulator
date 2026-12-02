@@ -127,7 +127,8 @@ def show_manual_guidance(manual, problem, sc, lang):
                 return
         st.write(st.session_state[key])
         return
-    st.caption(U["manual_no_ai"])
+    if DEV:
+        st.caption(U["manual_no_ai"])
     chunks = []
     for m in manual:
         if m["kind"] == "pdf":
@@ -237,20 +238,25 @@ def voice_feedback():
 # ---------------------------------------------------------------- page, sidebar
 st.set_page_config(page_title="AI Repair Assistant", page_icon="🔧", layout="centered")
 ui_style.apply()
+# Developer view (?dev=1): shows how the AI works, engine status and keys. Normal users never see it.
+DEV = st.query_params.get("dev") == "1"
 st.sidebar.subheader(U["voice"])
 VOICE_ON = st.sidebar.toggle(U["voice_on"], value=True)  # microphone input
 VOICE_OUT = st.sidebar.toggle(U["voice_out"], value=False)  # spoken answers only when the user chooses them
 AUTOPLAY = st.sidebar.toggle(U["autoplay"], value=True, disabled=not VOICE_OUT)
-with st.sidebar.expander(U["advanced"]):
-    api_key = st.text_input(U["key"], type="password") or None
-    method = st.selectbox(U["method"], list(U["methods"]), format_func=lambda m: U["methods"][m])
-    openai_key = (st.text_input(U["openai_key"], type="password", disabled=not VOICE_ON)
-                  or os.environ.get("OPENAI_API_KEY") or None)
-AI_ON = llm.available(api_key)
-st.sidebar.caption(U["ai_on"] if AI_ON else U["ai_off"])
-if VOICE_ON:
+api_key, method, openai_key = None, "weighted", os.environ.get("OPENAI_API_KEY") or None
+if DEV:
+    with st.sidebar.expander(U["advanced"]):
+        api_key = st.text_input(U["key"], type="password") or None
+        method = st.selectbox(U["method"], list(U["methods"]), format_func=lambda m: U["methods"][m])
+        openai_key = (st.text_input(U["openai_key"], type="password", disabled=not VOICE_ON)
+                      or openai_key)
+AI_ON = llm.available(api_key)  # also reads ANTHROPIC_API_KEY from the environment
+if DEV:
+    st.sidebar.caption(U["ai_on"] if AI_ON else U["ai_off"])
+if DEV and VOICE_ON:
     st.sidebar.caption(U["stt_whisper"] if openai_key else U["stt_google"])
-if VOICE_OUT:
+if DEV and VOICE_OUT:
     eng = st.session_state.get("voice_engine")
     if eng == "gtts":
         st.sidebar.caption(U["voice_gtts"])
@@ -260,7 +266,9 @@ if VOICE_OUT:
         st.sidebar.caption(U["voice_edge"].format(v=tts.edge_voice(lang).split("-")[2].replace("Neural", "")))
 
 ui_style.hero("🔧 AI Repair Assistant", U["subtitle"])
-tab_ai, tab_man, tab_tips, tab_cats, tab_tools, tab_how = st.tabs(U["tabs"])
+tabs = st.tabs(U["tabs"] if DEV else U["tabs"][:-1])
+tab_ai, tab_man, tab_tips, tab_cats, tab_tools = tabs[:5]
+tab_how = tabs[5] if DEV else None
 
 # ---------------------------------------------------------------- assistant
 with tab_ai:
@@ -272,7 +280,7 @@ with tab_ai:
             ui_style.section(U["step1"], U["describe"])
             text = st.chat_input(U["placeholder"])
             photo = st.file_uploader(U["photo"], type=["jpg", "jpeg", "png", "webp"])
-            if photo and not AI_ON and not photo_classifier.available():
+            if DEV and photo and not AI_ON and not photo_classifier.available():
                 st.caption(U["no_key"])
             spoken_text = listen(U["mic_describe"], "mic_describe")
         with st.expander(U["manual_more"]):
@@ -354,34 +362,35 @@ with tab_ai:
         with st.chat_message("assistant"):
             st.markdown(f"#### {U['step2']}")
             st.write(f"{U['object']}: **{glossary.annotate(obj['name'][lang])}**")
-            with st.expander(U["how"]):
-                v = ss.get("vision")
-                if v:
-                    st.write(f"**{U['vision']}**")
-                    st.write(f"{U['brand']}: {v['brand'] or '–'} · {U['model_']}: {v['model'] or '–'}")
-                    st.write(f"{U['ocr']}: {v['ocr_text'] or '–'}")
-                    st.write(f"{U['damage']}: {v['damage'] or '–'}")
-                    lib = manuals.library_chunks()
-                    found = manuals.match_manuals(lib, v["ocr_text"], v["brand"], v["model"])
-                    if found:
-                        st.success(f"📘 {U['manual_found']}: {', '.join(found)}")
-                        own = [c for c in lib if c.get("file") in found]
-                        for p in manuals.ManualIndex(own).search(ss.text + " " + obj["name"]["sq"], k=2, min_score=0.0):
-                            st.caption(p["source"])
-                            st.write(p["text"])
-                    url = manuals.manufacturer_search_url(v["brand"], v["model"])
-                    if url:
-                        st.link_button(U["manual_link"], url)
-                agg = ss.get("agg")
-                if agg and agg["combined"]:
-                    st.write(f"**{U['agg']}** ({U['methods'][method]})")
-                    rows = []
-                    for o in OBJECTS:
-                        rows.append({U["object"]: DIAG["objects"][o]["name"][lang],
-                                     U["text_src"]: round(agg["text"][o], 2) if agg["text"] else None,
-                                     U["photo_src"]: (round(agg["photo"][1], 2) if agg["photo"] and agg["photo"][0] == o else None),
-                                     U["combined"]: round(agg["combined"][o], 2)})
-                    st.dataframe(rows, hide_index=True)
+            if DEV:
+                with st.expander(U["how"]):
+                    v = ss.get("vision")
+                    if v:
+                        st.write(f"**{U['vision']}**")
+                        st.write(f"{U['brand']}: {v['brand'] or '–'} · {U['model_']}: {v['model'] or '–'}")
+                        st.write(f"{U['ocr']}: {v['ocr_text'] or '–'}")
+                        st.write(f"{U['damage']}: {v['damage'] or '–'}")
+                        lib = manuals.library_chunks()
+                        found = manuals.match_manuals(lib, v["ocr_text"], v["brand"], v["model"])
+                        if found:
+                            st.success(f"📘 {U['manual_found']}: {', '.join(found)}")
+                            own = [c for c in lib if c.get("file") in found]
+                            for p in manuals.ManualIndex(own).search(ss.text + " " + obj["name"]["sq"], k=2, min_score=0.0):
+                                st.caption(p["source"])
+                                st.write(p["text"])
+                        url = manuals.manufacturer_search_url(v["brand"], v["model"])
+                        if url:
+                            st.link_button(U["manual_link"], url)
+                    agg = ss.get("agg")
+                    if agg and agg["combined"]:
+                        st.write(f"**{U['agg']}** ({U['methods'][method]})")
+                        rows = []
+                        for o in OBJECTS:
+                            rows.append({U["object"]: DIAG["objects"][o]["name"][lang],
+                                         U["text_src"]: round(agg["text"][o], 2) if agg["text"] else None,
+                                         U["photo_src"]: (round(agg["photo"][1], 2) if agg["photo"] and agg["photo"][0] == o else None),
+                                         U["combined"]: round(agg["combined"][o], 2)})
+                        st.dataframe(rows, hide_index=True)
             # answer automatically every question the text/photo/manual already answers
             evidence = ss.text + " " + ((ss.get("vision") or {}).get("damage") or "")
             if AI_ON and ss.get("llm_answers") is None and (ss.get("photo") or ss.get("manual")):
@@ -518,8 +527,9 @@ with tab_ai:
                     if ss.get("manual"):
                         st.subheader(U["from_manual"])
                         show_manual_guidance(ss.manual, ss.text, sc, lang)
-                    with st.expander(U["why"]):
-                        st.write(U["why_text"].format(nq=len(ss.path), na_auto=sum(1 for p in ss.path if p[2] == "auto"), sid=sc["id"], n=len(plan), na=n_astar, nb=n_bfs))
+                    if DEV:
+                        with st.expander(U["why"]):
+                            st.write(U["why_text"].format(nq=len(ss.path), na_auto=sum(1 for p in ss.path if p[2] == "auto"), sid=sc["id"], n=len(plan), na=n_astar, nb=n_bfs))
         st.button(U["other"], on_click=reset, type="primary")
 
 # ---------------------------------------------------------------- manuals (RAG)
@@ -591,7 +601,8 @@ with tab_tools:
         st.dataframe([{"Shqip": g["sq"], "Maqedonisht": g["mk"]} for g in glossary.terms()], hide_index=True,
                      width="stretch")
 
-with tab_how:
-    doc = ROOT / "docs" / f"how_ai_works_{lang}.md"
-    if doc.exists():
-        st.markdown(doc.read_text(encoding="utf-8"))
+if DEV:
+    with tab_how:
+        doc = ROOT / "docs" / f"how_ai_works_{lang}.md"
+        if doc.exists():
+            st.markdown(doc.read_text(encoding="utf-8"))

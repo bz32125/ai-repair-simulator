@@ -273,6 +273,20 @@ class VoiceTests(unittest.TestCase):
         self.assertFalse(at.exception)
         self.assertTrue(any(w.type == "audio_input" for w in at.main))
 
+    def test_technical_details_only_in_dev_mode(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        self.assertFalse(at.exception)
+        labels = [t.label for t in at.tabs]
+        self.assertNotIn("🧠 Si punon IA", labels)
+        self.assertFalse(any("LLM" in c.value or "Njohja e zërit" in c.value for c in at.sidebar.caption))
+        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+        at.query_params["dev"] = "1"
+        at.run()
+        self.assertFalse(at.exception)
+        self.assertIn("🧠 Si punon IA", [t.label for t in at.tabs])
+        self.assertTrue(any("LLM" in c.value for c in at.sidebar.caption))
+
 
 
 
