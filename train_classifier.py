@@ -156,6 +156,7 @@ def main():
     out = ROOT / "models"
     out.mkdir(exist_ok=True)
     model.save(out / "classifier.keras")
+    model.save_weights(out / "classifier.weights.h5")  # portable across Keras versions (used by the app)
     (out / "classes.json").write_text(json.dumps(CLASSES))
     (out / "report.json").write_text(json.dumps(report, indent=1))
     print("saved models/classifier.keras and models/report.json")
