@@ -26,3 +26,6 @@
 | 2026-11-17 | Skip clarifying questions the text or photo already answers (shown with ✔ so the user can check) | Fewer questions; the AI asks only what it does not know |
 | 2026-11-17 | Let the user add the manual (PDF, photo of a page, or text) next to the object photo; the LLM reads any language and translates the relevant steps | Manuals are often in English/German/Swedish; TF-IDF alone cannot match across languages |
 | 2026-11-25 | Spoken answers are off by default; the user turns on "Asistenti flet me zë" to hear them (microphone stays available) | The user asked that the system should not always answer with a voice, only when the user chooses it |
+| 2026-12-02 | Albanian only; Macedonian removed. Macedonian names of parts and tools shown in brackets, e.g. "sirtar (fioka)", "menteshë (šarka)" | Professor: do not spend time on basic features like language support. Many Albanians in North Macedonia know these parts only by the Macedonian name. Latin script so everyone can read it |
+| 2026-12-02 | New UI: Warm Milk / Cream background #FFF6E9, tabs as pills, sections as cards, outlined buttons that fill on hover | besnik: the old UI looked too compact |
+| 2026-12-02 | Photo classifier in Keras/TensorFlow instead of PyTorch | PyTorch weight downloads were blocked in the cloud environment; Keras MobileNetV3 weights worked |

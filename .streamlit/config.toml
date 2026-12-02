@@ -1,0 +1,7 @@
+[theme]
+base = "light"
+primaryColor = "#B4602B"            # warm terracotta: buttons, links, selected tab
+backgroundColor = "#FFF6E9"         # Warm Milk / Cream
+secondaryBackgroundColor = "#F5E4CB" # sidebar, inputs, cards
+textColor = "#3B2E24"
+font = "sans serif"

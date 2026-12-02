@@ -8,7 +8,7 @@ guide steps and photos. Our goal is similar, but we build it differently.
 ## What makes this project different
 | | FixBot | AI Repair Assistant |
 |---|---|---|
-| Language | English | **Albanian and Macedonian** (tool names also in English) |
+| Language | English | **Albanian**; part and tool names also in Macedonian, in brackets |
 | Domain | Electronics (phones, laptops, consoles) | **Home repairs**: furniture, doors, cabinets, shelves |
 | How it decides | Large language model (black box) | **Explainable pipeline**: classifier → decision tree → rules → A* planner; the app shows *why* |
 | Safety | Not described on its page | **Hard safety rules**: electrical and gas repairs are refused; unsafe actions are excluded from plans; dangerous myths explained |
@@ -20,7 +20,7 @@ guide steps and photos. Our goal is similar, but we build it differently.
 - **Tips & Tricks**: short safe tricks + safety info + "dangerous myths" (e.g. testing wires with the back of the hand).
 - **Categories**: Furniture, Indoor, Outdoor, Electrical, Electronics/Technology, Tools.
   Only Furniture and Indoor get repair plans; the others are tips and safety information only.
-- **Tools glossary**: Albanian, Macedonian and English names, what it is for (photos later).
+- **Tools glossary**: Albanian name, Macedonian name in brackets, English, what it is for (photos later).
 
 ## Steps to the final result (syllabus weeks)
 | Week | Step | Evidence |

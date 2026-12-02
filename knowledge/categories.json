@@ -4,56 +4,48 @@
     {
       "id": "mobilje",
       "name": {
-        "sq": "Mobilje (dollap, sirtar, karrige, tavolinë)",
-        "mk": "Мебел (шкаф, фиока, стол, маса)"
+        "sq": "Mobilje (dollap, sirtar, karrige, tavolinë)"
       },
       "mode": "assistant"
     },
     {
       "id": "brenda",
       "name": {
-        "sq": "Brenda shtëpisë (dyer, doreza, rafte)",
-        "mk": "Во домот (врати, кваки, полици)"
+        "sq": "Brenda shtëpisë (dyer, doreza, rafte)"
       },
       "mode": "assistant"
     },
     {
       "id": "jashte",
       "name": {
-        "sq": "Jashtë (oborr, gardh, ballkon)",
-        "mk": "Надвор (двор, ограда, балкон)"
+        "sq": "Jashtë (oborr, gardh, ballkon)"
       },
       "mode": "info"
     },
     {
       "id": "elektrike",
       "name": {
-        "sq": "Elektrike",
-        "mk": "Електрика"
+        "sq": "Elektrike"
       },
       "mode": "info",
       "warning": {
-        "sq": "Asistenti nuk jep udhëzime riparimi për rrymë. Vetëm këshilla sigurie; për punë thirr elektricistin.",
-        "mk": "Асистентот не дава упатства за поправки со струја. Само совети за безбедност; за работа повикај електричар."
+        "sq": "Asistenti nuk jep udhëzime riparimi për rrymë. Vetëm këshilla sigurie; për punë thirr elektricistin."
       }
     },
     {
       "id": "elektronike",
       "name": {
-        "sq": "Elektronike dhe teknologji",
-        "mk": "Електроника и технологија"
+        "sq": "Elektronike dhe teknologji"
       },
       "mode": "info",
       "warning": {
-        "sq": "Vetëm këshilla bazë (p.sh. rinisja, pastrimi). Mos hap pajisje me bateri të fryra ose që lidhen në rrymë.",
-        "mk": "Само основни совети (на пр. рестарт, чистење). Не отворај уреди со надуени батерии или што се приклучени на струја."
+        "sq": "Vetëm këshilla bazë (p.sh. rinisja, pastrimi). Mos hap pajisje me bateri të fryra ose që lidhen në rrymë."
       }
     },
     {
       "id": "mjete",
       "name": {
-        "sq": "Mjetet e punës",
-        "mk": "Алати за работа"
+        "sq": "Mjetet e punës"
       },
       "mode": "info"
     }

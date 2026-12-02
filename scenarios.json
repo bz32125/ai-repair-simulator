@@ -34,8 +34,7 @@
           "tools": [
             "screwdriver_phillips",
             "screwdriver_flat"
-          ],
-          "label_mk": "Земи одвртки (крстеста и рамна)"
+          ]
         },
         {
           "id": "get_hammer",
@@ -48,8 +47,7 @@
           "label_sq": "Merr çekiçin",
           "tools": [
             "hammer"
-          ],
-          "label_mk": "Земи чекан"
+          ]
         },
         {
           "id": "remove_rose_cover",
@@ -64,8 +62,7 @@
           "del": [
             "screws_hidden"
           ],
-          "label_sq": "Hiq rozetën me kaçavidën e sheshtë",
-          "label_mk": "Тргни ја розетната со рамната одвртка"
+          "label_sq": "Hiq rozetën me kaçavidën e sheshtë"
         },
         {
           "id": "hold_handles_level",
@@ -75,8 +72,7 @@
             "handles_level"
           ],
           "del": [],
-          "label_sq": "Mbaji të dyja dorezat (nga të dyja anët e derës) drejt",
-          "label_mk": "Држи ги двете кваки (од двете страни на вратата) исправено"
+          "label_sq": "Mbaji të dyja dorezat (nga të dyja anët e derës) drejt"
         },
         {
           "id": "tighten_screws",
@@ -96,9 +92,7 @@
             "handle_loose"
           ],
           "label_sq": "Shtrëngo vidat e rozetës",
-          "safety_msg_sq": "Nëse i shtrëngon vidat pa i mbajtur dorezat drejt, doreza mbetet e shtrembër dhe mekanizmi ngec.",
-          "label_mk": "Затегни ги шрафовите на розетната",
-          "safety_msg_mk": "Ако ги затегнеш шрафовите без да ги држиш кваките исправено, кваката останува накривена и механизмот заглавува."
+          "safety_msg_sq": "Nëse i shtrëngon vidat pa i mbajtur dorezat drejt, doreza mbetet e shtrembër dhe mekanizmi ngec."
         },
         {
           "id": "hit_with_hammer",
@@ -113,9 +107,7 @@
           "add": [],
           "del": [],
           "label_sq": "Godite dorezën me çekiç që të rrijë në vend",
-          "safety_msg_sq": "Goditja e dëmton bravën dhe derën. Dorezat nuk rregullohen me forcë.",
-          "label_mk": "Удри ја кваката со чекан за да застане на место",
-          "safety_msg_mk": "Ударот ја оштетува бравата и вратата. Кваките не се поправаат со сила."
+          "safety_msg_sq": "Goditja e dëmton bravën dhe derën. Dorezat nuk rregullohen me forcë."
         },
         {
           "id": "put_cover_back",
@@ -130,8 +122,7 @@
           "del": [
             "screws_visible"
           ],
-          "label_sq": "Vendose rozetën përsëri",
-          "label_mk": "Врати ја розетната"
+          "label_sq": "Vendose rozetën përsëri"
         },
         {
           "id": "get_allen_key_small",
@@ -144,8 +135,7 @@
           "tools": [
             "allen_key"
           ],
-          "label_sq": "Merr një çelës Imbus të vogël (zakonisht 2–3 mm)",
-          "label_mk": "Земи мал имбус клуч (обично 2–3 мм)"
+          "label_sq": "Merr një çelës Imbus të vogël (zakonisht 2–3 mm)"
         },
         {
           "id": "tighten_grub_screw",
@@ -159,8 +149,7 @@
           ],
           "del": [],
           "source": "Lever-on-rose fitting guides: 'tighten the grub screw into the spindle using the Allen key'",
-          "label_sq": "Nëse doreza ka një vidë të vogël Imbus poshtë qafës, shtrëngoje mbi boshtin katror",
-          "label_mk": "Ако кваката има мал имбус шраф под вратот, затегни го на четвртестата оска"
+          "label_sq": "Nëse doreza ka një vidë të vogël Imbus poshtë qafës, shtrëngoje mbi boshtin katror"
         },
         {
           "id": "test_handle",
@@ -174,14 +163,11 @@
             "handle_tested"
           ],
           "del": [],
-          "label_sq": "Provoje dorezën: hape dhe mbylle derën disa herë",
-          "label_mk": "Провери ја кваката: отвори ја и затвори ја вратата неколку пати"
+          "label_sq": "Provoje dorezën: hape dhe mbylle derën disa herë"
         }
       ],
       "title_sq": "Shtrëngo dorezën e lirë të derës",
       "description_sq": "Doreza e derës lëviz dhe varet poshtë. Vidat janë të fshehura nën kapakun e rrumbullakët (rozetën) pas dorezës.",
-      "title_mk": "Затегни ја лабавата квака на вратата",
-      "description_mk": "Кваката на вратата се клати и виси надолу. Шрафовите се скриени под розетната (тркалезната плочка зад кваката).",
       "sources": [
         "https://graceandgloryhome.co.uk/wp-content/uploads/2025/01/Concealed_Lever_On_Rose_-_Fitting_Guide.pdf",
         "https://www.handles4u.co.uk/how_to/fit_levers_on_rose"
@@ -214,8 +200,7 @@
           "label_sq": "Merr kaçavidën kryq",
           "tools": [
             "screwdriver_phillips"
-          ],
-          "label_mk": "Земи крстеста одвртка"
+          ]
         },
         {
           "id": "get_hammer",
@@ -228,8 +213,7 @@
           "label_sq": "Merr çekiçin",
           "tools": [
             "hammer"
-          ],
-          "label_mk": "Земи чекан"
+          ]
         },
         {
           "id": "open_door",
@@ -241,8 +225,7 @@
           "del": [
             "door_closed"
           ],
-          "label_sq": "Hape derën e dollapit plotësisht",
-          "label_mk": "Отвори ја вратата на шкафот целосно"
+          "label_sq": "Hape derën e dollapit plotësisht"
         },
         {
           "id": "support_door",
@@ -254,8 +237,7 @@
             "door_supported"
           ],
           "del": [],
-          "label_sq": "Mbaje derën me dorë (ose kërko ndihmë)",
-          "label_mk": "Придржи ја вратата со рака (или побарај помош)"
+          "label_sq": "Mbaje derën me dorë (ose kërko ndihmë)"
         },
         {
           "id": "tighten_mounting_screws",
@@ -271,8 +253,7 @@
           "del": [
             "mounting_screws_loose"
           ],
-          "label_sq": "Shtrëngo vidat që e mbajnë pllakën e menteshës te dollapi",
-          "label_mk": "Затегни ги шрафовите што ја држат плочката на шарката за шкафот"
+          "label_sq": "Shtrëngo vidat që e mbajnë pllakën e menteshës te dollapi"
         },
         {
           "id": "remove_mounting_screws",
@@ -292,9 +273,7 @@
             "hinges_secure"
           ],
           "label_sq": "Hiq plotësisht vidat e menteshës",
-          "safety_msg_sq": "Pa e mbajtur derën, ajo bie, mund të thyhet ose të të lëndojë.",
-          "label_mk": "Извади ги целосно шрафовите на шарката",
-          "safety_msg_mk": "Ако не ја придржуваш, вратата паѓа, може да се скрши или да те повреди."
+          "safety_msg_sq": "Pa e mbajtur derën, ajo bie, mund të thyhet ose të të lëndojë."
         },
         {
           "id": "adjust_side_screw",
@@ -309,7 +288,6 @@
           ],
           "del": [],
           "label_sq": "Rrotullo vidën anësore të menteshës (majtas/djathtas)",
-          "label_mk": "Сврти ја страничната завртка на шарката (лево/десно)",
           "source": "Blum: 'Rotate front screw to increase or decrease door overlay (±2 mm)'"
         },
         {
@@ -327,7 +305,6 @@
             "door_sagging"
           ],
           "label_sq": "Rregullo lartësinë e derës te pllaka e menteshës",
-          "label_mk": "Подеси ја висината на вратата на плочката на шарката",
           "source": "Blum: 'Rotate cam screw on mounting plate to adjust door position (±2 mm)'"
         },
         {
@@ -343,9 +320,7 @@
           "add": [],
           "del": [],
           "label_sq": "Godite menteshën me çekiç",
-          "safety_msg_sq": "Menteshat e fshehura janë mekanizma të vegjël; goditja i thyen.",
-          "label_mk": "Удри ја шарката со чекан",
-          "safety_msg_mk": "Скриените шарки се мали механизми; ударот ги крши."
+          "safety_msg_sq": "Menteshat e fshehura janë mekanizma të vegjël; goditja i thyen."
         },
         {
           "id": "adjust_depth",
@@ -360,8 +335,7 @@
           ],
           "del": [],
           "source": "Blum Straight Arm Hinge Adjustments: 'Rotate rear spiral tech cam screw to adjust door gap (+3 mm, -2 mm)'",
-          "label_sq": "Rrotullo vidën e pasme të menteshës (thellësia) derisa dera të puthitet me dollapin",
-          "label_mk": "Врти го задниот шраф на шарката (длабочина) додека вратата не легне рамно со шкафот"
+          "label_sq": "Rrotullo vidën e pasme të menteshës (thellësia) derisa dera të puthitet me dollapin"
         },
         {
           "id": "close_and_check",
@@ -379,14 +353,11 @@
           "del": [
             "door_open"
           ],
-          "label_sq": "Mbylle derën dhe kontrollo hapësirat me derën fqinje",
-          "label_mk": "Затвори ја вратата и провери ги процепите со соседната врата"
+          "label_sq": "Mbylle derën dhe kontrollo hapësirat me derën fqinje"
         }
       ],
       "title_sq": "Rregullo derën e varur të dollapit",
       "description_sq": "Dera e dollapit të kuzhinës nuk mbyllet drejt: varet dhe fërkohet me derën fqinje. Ka mentesha të fshehura (evropiane) me vida rregulluese.",
-      "title_mk": "Поправи ја спуштената врата на шкафот",
-      "description_mk": "Вратата на кујнскиот шкаф не се затвора право: виси и се трие со соседната врата. Има скриени (европски) шарки со завртки за подесување.",
       "sources": [
         "https://cdn.shopify.com/s/files/1/0709/8495/8225/files/Blum_Straight_Arm_Hinge_Adjustments.pdf"
       ]
@@ -413,8 +384,7 @@
           "label_sq": "Merr detektorin e kabllove dhe tubave",
           "tools": [
             "detector"
-          ],
-          "label_mk": "Земи детектор за кабли и цевки"
+          ]
         },
         {
           "id": "scan_wall",
@@ -426,8 +396,7 @@
             "wall_scanned"
           ],
           "del": [],
-          "label_sq": "Kontrollo murin me detektor aty ku do të shposh",
-          "label_mk": "Провери го ѕидот со детекторот каде ќе дупчиш"
+          "label_sq": "Kontrollo murin me detektor aty ku do të shposh"
         },
         {
           "id": "get_level",
@@ -441,8 +410,7 @@
           "tools": [
             "tape_measure",
             "spirit_level"
-          ],
-          "label_mk": "Земи метар и либела"
+          ]
         },
         {
           "id": "mark_holes",
@@ -454,8 +422,7 @@
             "holes_marked"
           ],
           "del": [],
-          "label_sq": "Shëno vrimat me laps, duke përdorur nivelën",
-          "label_mk": "Обележи ги дупките со молив, користејќи ја либелата"
+          "label_sq": "Shëno vrimat me laps, duke përdorur nivelën"
         },
         {
           "id": "get_drill",
@@ -468,8 +435,7 @@
           "label_sq": "Merr shpuesen me majë për mur (beton)",
           "tools": [
             "drill"
-          ],
-          "label_mk": "Земи дупчалка со бургија за ѕид (бетон)"
+          ]
         },
         {
           "id": "drill_holes",
@@ -487,9 +453,7 @@
           ],
           "del": [],
           "label_sq": "Shpo vrimat",
-          "safety_msg_sq": "Pa e kontrolluar murin mund të shposh një kabllo elektrike (rrezik goditjeje nga rryma) ose një tub uji.",
-          "label_mk": "Издупчи ги дупките",
-          "safety_msg_mk": "Без проверка на ѕидот може да издупчиш електричен кабел (опасност од струен удар) или водоводна цевка."
+          "safety_msg_sq": "Pa e kontrolluar murin mund të shposh një kabllo elektrike (rrezik goditjeje nga rryma) ose një tub uji."
         },
         {
           "id": "insert_wall_plugs",
@@ -504,8 +468,7 @@
           "label_sq": "Fut tiplat në vrima",
           "tools": [
             "wall_plug"
-          ],
-          "label_mk": "Стави типли во дупките"
+          ]
         },
         {
           "id": "get_screwdriver",
@@ -518,8 +481,7 @@
           "label_sq": "Merr kaçavidën",
           "tools": [
             "screwdriver_phillips"
-          ],
-          "label_mk": "Земи одвртка"
+          ]
         },
         {
           "id": "screw_brackets",
@@ -537,9 +499,7 @@
           ],
           "del": [],
           "label_sq": "Vidhosi mbajtëset në mur",
-          "safety_msg_sq": "Pa tipla vidat nuk mbajnë në beton ose tullë; rafti bie me gjithçka mbi të.",
-          "label_mk": "Зашрафи ги држачите на ѕидот",
-          "safety_msg_mk": "Без типли шрафовите не држат во бетон или тула; полицата паѓа со сè што е на неа."
+          "safety_msg_sq": "Pa tipla vidat nuk mbajnë në beton ose tullë; rafti bie me gjithçka mbi të."
         },
         {
           "id": "place_shelf",
@@ -551,8 +511,7 @@
             "shelf_mounted"
           ],
           "del": [],
-          "label_sq": "Vendose raftin mbi mbajtëse dhe fiksoje",
-          "label_mk": "Стави ја полицата на држачите и прицврсти ја"
+          "label_sq": "Vendose raftin mbi mbajtëse dhe fiksoje"
         },
         {
           "id": "check_level",
@@ -565,14 +524,11 @@
             "shelf_level"
           ],
           "del": [],
-          "label_sq": "Kontrollo me nivelë që rafti është drejt",
-          "label_mk": "Провери со либелата дека полицата е права"
+          "label_sq": "Kontrollo me nivelë që rafti është drejt"
         }
       ],
       "title_sq": "Vendos raft në mur betoni ose tulle",
-      "description_sq": "Një raft me dy mbajtëse metalike duhet varur në murin e dhomës.",
-      "title_mk": "Постави полица на ѕид од бетон или тула",
-      "description_mk": "Полица со два метални држачи треба да се закачи на ѕидот во собата."
+      "description_sq": "Një raft me dy mbajtëse metalike duhet varur në murin e dhomës."
     },
     {
       "id": "chair_bolts",
@@ -602,8 +558,7 @@
           "del": [],
           "tools": [
             "allen_key"
-          ],
-          "label_mk": "Земи имбус клуч со вистинска големина"
+          ]
         },
         {
           "id": "get_hammer",
@@ -616,8 +571,7 @@
           "del": [],
           "tools": [
             "hammer"
-          ],
-          "label_mk": "Земи чекан"
+          ]
         },
         {
           "id": "turn_upside_down",
@@ -631,8 +585,7 @@
           ],
           "del": [
             "chair_upright"
-          ],
-          "label_mk": "Преврти го столот/масата наопаку на мека површина"
+          ]
         },
         {
           "id": "tighten_bolts",
@@ -649,7 +602,6 @@
           "del": [
             "bolts_loose"
           ],
-          "label_mk": "Затегни ја секоја завртка на ногарките вкрстено, малку по малку",
           "source": "IKEA: 'Get your allen keys … and tighten any and all joints you see'"
         },
         {
@@ -665,9 +617,7 @@
             "__never__"
           ],
           "safety_msg": "Hitting it cracks the wood or strips the bolt thread; the leg stays loose.",
-          "safety_msg_sq": "Goditja e çan drurin ose e prish filetën e bulonit; këmba mbetet e lirë.",
-          "label_mk": "Удри ја лабавата ногарка со чекан",
-          "safety_msg_mk": "Ударот го расцепува дрвото или го оштетува навојот на завртката; ногарката останува лабава."
+          "safety_msg_sq": "Goditja e çan drurin ose e prish filetën e bulonit; këmba mbetet e lirë."
         },
         {
           "id": "turn_upright",
@@ -681,8 +631,7 @@
           ],
           "del": [
             "chair_upside"
-          ],
-          "label_mk": "Исправи го повторно"
+          ]
         },
         {
           "id": "test_chair",
@@ -696,12 +645,9 @@
             "chair_tested"
           ],
           "del": [],
-          "label_mk": "Провери: притисни на секој агол, не смее да се клати. Ако сè уште се клати само затоа што подот е нерамен, залепи филцени подлошки под пократката ногарка",
           "source": "IKEA Wobbly furniture: floor protectors 'can help level the furniture and remove the wobble'"
         }
       ],
-      "title_mk": "Поправи стол или маса што се клати (ногарки со завртки)",
-      "description_mk": "Стол или маса за монтирање чии ногарки се држат со имбус завртки; завртките се олабавиле.",
       "sources": [
         "https://www.ikea.com/nl/en/circular/repair/wobbly-furniture-pub174a5140/"
       ]
@@ -732,8 +678,7 @@
           "del": [],
           "tools": [
             "wood_glue"
-          ],
-          "label_mk": "Земи лепак за дрво"
+          ]
         },
         {
           "id": "get_clamp",
@@ -746,8 +691,7 @@
           "del": [],
           "tools": [
             "clamp"
-          ],
-          "label_mk": "Земи стега (или ремен)"
+          ]
         },
         {
           "id": "open_joint",
@@ -761,8 +705,7 @@
           ],
           "del": [
             "joint_loose"
-          ],
-          "label_mk": "Внимателно раздели го лабавиот спој"
+          ]
         },
         {
           "id": "clean_joint",
@@ -774,8 +717,7 @@
           "add": [
             "joint_clean"
           ],
-          "del": [],
-          "label_mk": "Изстругај го стариот лепак од двата дела"
+          "del": []
         },
         {
           "id": "apply_glue",
@@ -788,8 +730,7 @@
           "add": [
             "glue_applied"
           ],
-          "del": [],
-          "label_mk": "Нанеси лепак за дрво во дупката и на типлата"
+          "del": []
         },
         {
           "id": "close_joint",
@@ -804,8 +745,7 @@
           ],
           "del": [
             "joint_open"
-          ],
-          "label_mk": "Состави го спојот повторно"
+          ]
         },
         {
           "id": "clamp_joint",
@@ -818,8 +758,7 @@
           "add": [
             "clamped"
           ],
-          "del": [],
-          "label_mk": "Стегни го спојот и избриши го вишокот лепак"
+          "del": []
         },
         {
           "id": "wait_dry",
@@ -831,8 +770,7 @@
           "add": [
             "glue_dry"
           ],
-          "del": [],
-          "label_mk": "Почекај колку што пишува на лепакот (често 24 часа)"
+          "del": []
         },
         {
           "id": "sit_on_chair",
@@ -849,13 +787,9 @@
             "glue_dry"
           ],
           "safety_msg": "Before the glue is dry the joint opens again and you can fall.",
-          "safety_msg_sq": "Para se të thahet ngjitësi, nyja hapet përsëri dhe mund të biesh.",
-          "label_mk": "Седни на столот за да го провериш",
-          "safety_msg_mk": "Пред лепакот да се исуши, спојот повторно се отвора и може да паднеш."
+          "safety_msg_sq": "Para se të thahet ngjitësi, nyja hapet përsëri dhe mund të biesh."
         }
       ],
-      "title_mk": "Повторно залепи ја лабавата ногарка на дрвениот стол",
-      "description_mk": "Стол од масивно дрво чиј спој на ногарката (типла) се олабавил; нема завртки.",
       "sources": [
         "https://gorillatough.com/pro-tips/how-long-should-i-clamp-wood-glue"
       ]
@@ -892,8 +826,7 @@
           ],
           "del": [
             "drawer_full"
-          ],
-          "label_mk": "Испразни ја фиоката"
+          ]
         },
         {
           "id": "pull_out",
@@ -912,9 +845,7 @@
             "drawer_empty"
           ],
           "safety_msg": "A full drawer is heavy: it falls on your feet and the contents break.",
-          "safety_msg_sq": "Sirtari plot është i rëndë: bie mbi këmbë dhe sendet brenda thyhen.",
-          "label_mk": "Извади ја фиоката, кревајќи го малку предниот дел",
-          "safety_msg_mk": "Полната фиока е тешка: паѓа врз нозете и работите внатре се кршат."
+          "safety_msg_sq": "Sirtari plot është i rëndë: bie mbi këmbë dhe sendet brenda thyhen."
         },
         {
           "id": "force_drawer",
@@ -929,9 +860,7 @@
             "__never__"
           ],
           "safety_msg": "Forcing it bends or breaks the runners.",
-          "safety_msg_sq": "Forcimi i shtrembëron ose i thyen shinat.",
-          "label_mk": "Турни ја силно заглавената фиока",
-          "safety_msg_mk": "Со сила лизгачите се криват или кршат."
+          "safety_msg_sq": "Forcimi i shtrembëron ose i thyen shinat."
         },
         {
           "id": "align_wheels",
@@ -946,8 +875,7 @@
           ],
           "del": [
             "drawer_off_track"
-          ],
-          "label_mk": "Стави ги тркалцата на фиоката во лизгачите на шкафот"
+          ]
         },
         {
           "id": "push_in",
@@ -962,8 +890,7 @@
           ],
           "del": [
             "drawer_out"
-          ],
-          "label_mk": "Турни ја фиоката внатре полека"
+          ]
         },
         {
           "id": "test_drawer",
@@ -976,8 +903,7 @@
           "add": [
             "drawer_tested"
           ],
-          "del": [],
-          "label_mk": "Отвори ја и затвори ја целосно неколку пати"
+          "del": []
         },
         {
           "id": "refill",
@@ -992,12 +918,9 @@
           ],
           "del": [
             "drawer_empty"
-          ],
-          "label_mk": "Врати ги работите внатре"
+          ]
         }
       ],
-      "title_mk": "Врати ја фиоката на нејзините лизгачи",
-      "description_mk": "Фиока со лизгачи со тркалца излегла од лизгачите: стои накривено и тешко се отвора.",
       "sources": [
         "https://static.wrenkitchens.com/pdf/assembly_guides/drawer_removal_guide.pdf"
       ]

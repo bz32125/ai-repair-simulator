@@ -15,9 +15,8 @@ from __future__ import annotations
 
 from text_recognizer import tokens
 
-BROKEN = ["thyer", "thyhe", "carë", "care", "çarë", "mungo", "këput", "keput", "скрш", "напук", "недос", "искрш", "пукна"]
-STOP = {stem[:5] for stem in ["nuk", "është", "eshte", "dhe", "por", "ose", "nga", "ka", "të", "te", "një", "sirtarit",
-                              "не", "се", "од", "или", "но", "на", "и"]}
+BROKEN = ["thyer", "thyhe", "carë", "care", "çarë", "mungo", "këput", "keput"]
+STOP = {stem[:5] for stem in ["nuk", "është", "eshte", "dhe", "por", "ose", "nga", "ka", "të", "te", "një", "sirtarit"]}
 
 
 def _stems(text: str) -> set[str]:
@@ -47,7 +46,7 @@ def broken(text: str, vision: dict | None):
 def choose_answer(text: str, answers: list[dict], lang: str, min_overlap: int = 2):
     """Index of the answer whose words the user already used, or None."""
     user = _stems(text)
-    overlaps = [len(user & (_stems(a["text"]["sq"]) | _stems(a["text"]["mk"]))) for a in answers]
+    overlaps = [len(user & _stems(a["text"]["sq"])) for a in answers]
     best = max(range(len(answers)), key=lambda i: overlaps[i])
     others = [o for i, o in enumerate(overlaps) if i != best]
     if overlaps[best] >= min_overlap and all(overlaps[best] > o for o in others):

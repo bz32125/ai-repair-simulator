@@ -19,7 +19,7 @@ import os
 
 MODEL = "claude-opus-5-5"
 OBJECTS = ["door_handle", "cabinet_door", "chair_table", "drawer", "wall_shelf", "other"]
-LANG_NAME = {"sq": "Albanian", "mk": "Macedonian"}
+LANG_NAME = {"sq": "Albanian"}
 
 PHOTO_SCHEMA = {
     "type": "object",
@@ -192,7 +192,7 @@ def answer_questions(questions: list[dict], description: str, photo: tuple[bytes
                    + "; ".join(f"{i}={o}" for i, o in enumerate(q["options"])) for q in questions)
     content.append({"type": "text", "text": (
         "You help a home-repair assistant skip questions the user has already answered. The user described "
-        "a problem (in Albanian or Macedonian, maybe dialect) and may have added a photo of the broken object "
+        "a problem (in Albanian, maybe dialect or with Macedonian loanwords) and may have added a photo of the broken object "
         "and the product manual (any language).\n"
         f"User's description: {description}\n\nQuestions:\n{qs}\n\n"
         "For each question give the option index ONLY if the description, the photo or the manual clearly "

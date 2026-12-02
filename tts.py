@@ -3,8 +3,7 @@
 Order of engines, the first that works is used:
   1. Edge TTS (Microsoft neural voices, free, no key, needs internet):
      Albanian  sq-AL-IlirNeural       (male)
-     Macedonian mk-MK-AleksandarNeural (male)
-     These are the only male neural voices that exist for the two languages.
+     This is the only male neural voice that exists for Albanian.
   2. gTTS (Google Translate voice): Albanian only, and the voice is female.
   3. The browser's own speech engine (Web Speech API), only if the computer has a voice
      for the language. The app shows this as a button.
@@ -18,7 +17,6 @@ import threading
 
 EDGE_VOICES = {
     "sq": {"male": "sq-AL-IlirNeural", "female": "sq-AL-AnilaNeural"},
-    "mk": {"male": "mk-MK-AleksandarNeural", "female": "mk-MK-MarijaNeural"},
 }
 GTTS_LANG = {"sq": "sq"}
 
@@ -103,10 +101,10 @@ def mp3(text: str, lang: str) -> bytes | None:
 
 def browser_speech_html(text: str, lang: str, label: str) -> str:
     """A small button that reads the text with the browser's speech engine (prefers a male voice)."""
-    code = {"sq": "sq-AL", "mk": "mk-MK"}[lang]
+    code = {"sq": "sq-AL"}[lang]
     return f"""
 <button style="padding:6px 12px;border-radius:6px;border:1px solid #888;cursor:pointer"
  onclick='const u=new SpeechSynthesisUtterance({json.dumps(text)});u.lang="{code}";
  const v=speechSynthesis.getVoices().filter(x=>x.lang.startsWith("{code[:2]}"));
- const m=v.find(x=>/male|ilir|aleksandar/i.test(x.name)&&!/female/i.test(x.name));
+ const m=v.find(x=>/male|ilir/i.test(x.name)&&!/female/i.test(x.name));
  if(m||v[0])u.voice=m||v[0];speechSynthesis.cancel();speechSynthesis.speak(u);'>🔊 {label}</button>"""

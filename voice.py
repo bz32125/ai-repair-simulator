@@ -1,10 +1,10 @@
-"""Voice input: speech-to-text in Albanian / Macedonian, and matching a spoken answer to a button.
+"""Voice input: speech-to-text in Albanian, and matching a spoken answer to a button.
 
 Speech-to-text engines (the first that works is used):
   1. OpenAI Whisper API (gpt-4o-transcribe, then whisper-1), only if an OpenAI API key is given.
      Best quality for Albanian.
   2. Google Web Speech (free, no key, needs internet) through the SpeechRecognition package,
-     language sq-AL / mk-MK. This is the default, so the app works without any extra key.
+     language sq-AL. This is the default, so the app works without any extra key.
 
 st.audio_input gives a WAV file, which both engines accept directly (no ffmpeg needed).
 """
@@ -15,7 +15,7 @@ import re
 
 import auto_answer
 
-GOOGLE_LANG = {"sq": "sq-AL", "mk": "mk-MK"}
+GOOGLE_LANG = {"sq": "sq-AL"}
 WHISPER_MODELS = ("gpt-4o-transcribe", "whisper-1")
 OPENAI_URL = "https://api.openai.com/v1/audio/transcriptions"
 
@@ -66,11 +66,10 @@ def transcribe(wav: bytes, lang: str, openai_key: str | None = None) -> tuple[st
 
 
 # ------------------------------------------------------------------ spoken answer -> button
-YES = {"po", "patjetër", "sigurisht", "posi", "ja", "да", "секако", "точно"}
-NO = {"jo", "nuk", "s'ka", "aspak", "не", "нема", "никако"}
+YES = {"po", "patjetër", "sigurisht", "posi", "ja", "pa", "ok"}
+NO = {"jo", "nuk", "s'ka", "aspak", "sjo"}
 ORDINALS = {  # exact numbers, or word stems ("parë", "para", "pari" all start with "par")
     "sq": [("1", "një", "par"), ("2", "dy", "dyt"), ("3", "tre", "tri", "tret"), ("4", "katër")],
-    "mk": [("1", "еден", "една", "прв"), ("2", "два", "две", "втор"), ("3", "три", "трет"), ("4", "четири", "четвр")],
 }
 
 
@@ -102,7 +101,7 @@ def ordinal(text: str, n_options: int, lang: str) -> int | None:
 def match_option(text: str, options: list[str], lang: str, yes_no_question: bool = False) -> int | None:
     """Index of the option the user said, or None when it is not clear (the app then asks again).
 
-    1. yes/no questions: "po"/"jo" ("да"/"не").
+    1. yes/no questions: "po"/"jo".
     2. "the first / second / 2": ordinals.
     3. word overlap with the option text (same stemming as auto_answer), unique best only.
     """
@@ -113,5 +112,5 @@ def match_option(text: str, options: list[str], lang: str, yes_no_question: bool
     i = ordinal(text, len(options), lang)
     if i is not None:
         return i
-    answers = [{"text": {"sq": o, "mk": o}} for o in options]
+    answers = [{"text": {"sq": o}} for o in options]
     return auto_answer.choose_answer(text, answers, lang, min_overlap=1)

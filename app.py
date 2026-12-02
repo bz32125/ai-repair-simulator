@@ -1,4 +1,7 @@
-"""AI Repair Assistant: Streamlit prototype, in Albanian (sq) and Macedonian (mk).
+"""AI Repair Assistant: Streamlit prototype, in Albanian.
+
+Repair terms that many people know only in Macedonian are explained in brackets,
+e.g. "sirtari (fioka)", see glossary.py and knowledge/glossary.json.
 
 Run:  pip install -r requirements.txt && streamlit run app.py
 Optional: set ANTHROPIC_API_KEY (or paste it in the sidebar) to turn on the vision model,
@@ -11,7 +14,7 @@ Pipeline:
                -> 3-5 clarifying questions (decision tree)
                -> tools (rules) -> repair steps (A*, BFS for comparison) -> text-to-speech
   voice assistant: microphone -> speech-to-text (Whisper / Google) -> same pipeline;
-                   questions and steps are read aloud with a male voice (Edge TTS Ilir / Aleksandar)
+                   questions and steps are read aloud with a male voice (Edge TTS Ilir)
   manuals: built-in guides + uploaded PDFs -> TF-IDF retrieval -> LLM answer with citations (RAG)
 """
 import json
@@ -24,26 +27,27 @@ import streamlit.components.v1 as components
 
 import aggregate
 import auto_answer
+import glossary
 import llm
 import manuals
 import photo_classifier
 import planner
 import text_recognizer
 import tts
+import ui_style
 import voice
 
 ROOT = Path(__file__).parent
 KB = ROOT / "knowledge"
 
-UI = {
-    "sq": {
+U = {
         "subtitle": "Ndihmë hap pas hapi për riparime të thjeshta në shtëpi. Prototip.",
-        "tabs": ["Asistenti", "Manualet", "Tips & Tricks", "Kategoritë", "Mjetet", "Si punon AI"],
+        "tabs": ["🔧 Asistenti", "📘 Manualet", "💡 Këshilla", "🗂️ Kategoritë", "🧰 Mjetet", "🧠 Si punon IA"],
         "describe": "Përshkruaje problemin dhe, nëse mundesh, ngarko një foto.",
         "photo": "Foto e objektit (opsionale)", "placeholder": "P.sh. 'Doreza e derës lëviz dhe varet poshtë'",
         "restart": "Fillo nga e para", "other": "Problem tjetër",
         "unknown": "Nuk jam i sigurt për objektin. Cili është?", "object": "Objekti",
-        "tools": "Mjetet që të duhen:", "steps": "Hapat:", "dont": "Mos bëj:",
+        "tools": "Mjetet që të duhen:", "steps": "Hapat:", "dont": "⚠️ Mos bëj:",
         "how": "Si e njoha objektin?", "why": "Pse këta hapa? (si mendon AI)",
         "why_text": "Pyetjet diagnostikuese ({nq}, prej tyre {na_auto} të përgjigjura vetë nga teksti/foto) e çuan te skenari `{sid}`. Planner-i A* gjeti {n} hapa duke hapur {na} gjendje; BFS do të hapte {nb}. Hapat e rrezikshëm përjashtohen nga plani.",
         "kinds": {"safety": "🛡️ Siguri", "dangerous_myth": "⚠️ Mit i rrezikshëm", "trick": "💡 Truk"},
@@ -69,42 +73,12 @@ UI = {
         "voice_gtts": "🔊 Edge TTS nuk u arrit; po përdor gTTS (zë femre).",
         "voice_browser": "🔊 Asnjë shërbim zëri nuk u arrit; përdor zërin e browser-it.",
         "say": "Dëgjo", "found_obj": "E gjeta: {obj}.", "steps_intro": "Ja hapat.", "q_tools_say": "A i ke këto mjete: {t}?",
-    },
-    "mk": {
-        "subtitle": "Помош чекор по чекор за едноставни поправки во домот. Прототип.",
-        "tabs": ["Асистент", "Прирачници", "Совети и трикови", "Категории", "Алати", "Како работи AI"],
-        "describe": "Опиши го проблемот и, ако можеш, прикачи фотографија.",
-        "photo": "Фотографија од предметот (опционално)", "placeholder": "На пр. „Кваката на вратата се клати и виси надолу“",
-        "restart": "Почни одново", "other": "Друг проблем",
-        "unknown": "Не сум сигурен за предметот. Кој е?", "object": "Предмет",
-        "tools": "Потребни алати:", "steps": "Чекори:", "dont": "Не прави:",
-        "how": "Како го препознав предметот?", "why": "Зошто овие чекори? (како размислува AI)",
-        "why_text": "Дијагностичките прашања ({nq}, од нив {na_auto} одговорени автоматски од текстот/фотографијата) доведоа до сценариото `{sid}`. Планерот A* најде {n} чекори отворајќи {na} состојби; BFS би отворил {nb}. Опасните чекори се исклучени од планот.",
-        "kinds": {"safety": "🛡️ Безбедност", "dangerous_myth": "⚠️ Опасен мит", "trick": "💡 Трик"},
-        "safe_only": "Прикажи само безбедни совети", "myth": "Не го пробувај ова. Се објаснува само за да разбереш зошто е опасно.",
-        "source": "Извор", "mode_assistant": "Асистентот дава чекори за поправка.", "mode_info": "Само совети и информации.",
-        "search": "Барај алат", "done": "Браво! Поправката е завршена. ✅", "listen": "Слушни ги чекорите",
-        "vision": "Анализа на фотографијата (vision модел)", "brand": "Марка", "model_": "Модел", "ocr": "Текст прочитан од фотографијата (OCR)",
-        "damage": "Оштетување", "manual_add": "📘 Додај прирачник (опционално): PDF, фотографија од страница или текст, на кој било јазик", "manual_paste": "…или залепи го текстот на прирачникот тука", "from_manual": "📘 Од твојот прирачник", "manual_no_ai": "Без API клуч: ги прикажувам најсличните делови од прирачникот, но само ако има текст и е на истиот јазик како прашањето.", "auto": "✔ од текстот/фотографијата, без прашање", "manual_found": "Пронајден прирачник во библиотеката", "manual_link": "Барај го официјалниот прирачник за овој модел", "no_key": "Без API клуч: фотографијата не се анализира со vision модел; препознавањето е од текстот.",
-        "agg": "Спојување на резултатите", "text_src": "Текст (TF-IDF)", "photo_src": "Фотографија", "combined": "Резултат",
-        "man_intro": "Прикачи PDF прирачник за уредот (опционално) и постави прашање. Пребарувањето е во упатствата на апликацијата и во прирачниците што ги прикачуваш.",
-        "man_upload": "Прирачници (PDF, TXT, MD)", "man_q": "Твоето прашање", "man_answer": "Одговор од AI", "man_passages": "Пронајдени делови од прирачниците",
-        "man_none": "Ништо поврзано не е пронајдено. Пробај со други зборови или прикачи прирачник.",
-        "settings": "Поставки за AI", "key": "Anthropic API клуч (опционално)", "method": "Метод на спојување",
-        "methods": {"weighted": "Пондериран просек", "product": "Производ (Naive Bayes)", "vote": "Мнозинско гласање"},
-        "ai_on": "Vision + LLM: активно", "ai_off": "Vision + LLM: неактивно (само локални алгоритми)", "error": "Грешка од AI",
-        "voice": "🎙️ Гласовен асистент", "voice_on": "🎙️ Зборувај преку микрофон", "voice_out": "🔊 Асистентот зборува (машки глас)", "autoplay": "Читај ги прашањата гласно автоматски",
-        "openai_key": "OpenAI API клуч (опционално, за Whisper)", "stt_whisper": "Препознавање говор: Whisper (OpenAI)",
-        "stt_google": "Препознавање говор: Google Web Speech (бесплатно, без клуч)",
-        "mic_describe": "🎙️ Зборувај: опиши го проблемот", "mic_answer": "🎙️ Одговори со глас",
-        "heard": "🎙️ Слушнав", "not_understood": "Не те разбрав добро. Пробај повторно или притисни едно од копчињата.",
-        "silence": "Не слушнав ништо. Зборувај поблиску до микрофонот и пробај повторно.",
-        "stt_error": "Препознавањето говор не работеше (потребен е интернет)", "voice_edge": "🔊 Глас: {v} (машки, Edge TTS)",
-        "voice_gtts": "🔊 Edge TTS не е достапен; нема резервен глас за македонски.",
-        "voice_browser": "🔊 Ниеден говорен сервис не е достапен; се користи гласот на прелистувачот.",
-        "say": "Слушни", "found_obj": "Го најдов: {obj}.", "steps_intro": "Еве ги чекорите.", "q_tools_say": "Дали ги имаш овие алати: {t}?",
-    },
+        "step1": "1 · Përshkruaje problemin", "step2": "2 · Pyetje të shkurtra", "step3": "3 · Hapat e riparimit",
+        "advanced": "⚙️ Cilësime të avancuara", "glossary": "📖 Fjalorth: shqip → maqedonisht",
+        "glossary_intro": "Shumë pjesë dhe mjete i njohim më shumë me emrin maqedonas. Në aplikacion, emri maqedonas del në kllapa.",
+        "manual_more": "📘 Shto manualin e prodhuesit (opsionale)",
 }
+lang = "sq"
 
 
 @st.cache_data
@@ -138,7 +112,7 @@ def field(item, name, lang):
 
 def tools_for(plan, lang):
     ids = list(dict.fromkeys(t for a in plan for t in a.get("tools", [])))
-    return [TOOLS[i]["name"][lang] + f" ({TOOLS[i]['en']})" for i in ids if i in TOOLS]
+    return [TOOLS[i]["name"][lang] + f" ({TOOLS[i]['mk_term']})" for i in ids if i in TOOLS]
 
 
 def show_manual_guidance(manual, problem, sc, lang):
@@ -260,21 +234,20 @@ def voice_feedback():
         st.caption(f"{U['heard']}: «{ss_.heard}»")
 
 
-# ---------------------------------------------------------------- sidebar
-st.set_page_config(page_title="AI Repair Assistant", page_icon="🔧")
-lang = st.sidebar.radio("Gjuha / Јазик", ["sq", "mk"], format_func=lambda x: {"sq": "Shqip", "mk": "Македонски"}[x])
-U = UI[lang]
-st.sidebar.subheader(U["settings"])
-api_key = st.sidebar.text_input(U["key"], type="password") or None
-method = st.sidebar.selectbox(U["method"], list(U["methods"]), format_func=lambda m: U["methods"][m])
-AI_ON = llm.available(api_key)
-st.sidebar.caption(U["ai_on"] if AI_ON else U["ai_off"])
+# ---------------------------------------------------------------- page, sidebar
+st.set_page_config(page_title="AI Repair Assistant", page_icon="🔧", layout="centered")
+ui_style.apply()
 st.sidebar.subheader(U["voice"])
 VOICE_ON = st.sidebar.toggle(U["voice_on"], value=True)  # microphone input
 VOICE_OUT = st.sidebar.toggle(U["voice_out"], value=False)  # spoken answers only when the user chooses them
 AUTOPLAY = st.sidebar.toggle(U["autoplay"], value=True, disabled=not VOICE_OUT)
-openai_key = (st.sidebar.text_input(U["openai_key"], type="password", disabled=not VOICE_ON)
-              or os.environ.get("OPENAI_API_KEY") or None)
+with st.sidebar.expander(U["advanced"]):
+    api_key = st.text_input(U["key"], type="password") or None
+    method = st.selectbox(U["method"], list(U["methods"]), format_func=lambda m: U["methods"][m])
+    openai_key = (st.text_input(U["openai_key"], type="password", disabled=not VOICE_ON)
+                  or os.environ.get("OPENAI_API_KEY") or None)
+AI_ON = llm.available(api_key)
+st.sidebar.caption(U["ai_on"] if AI_ON else U["ai_off"])
 if VOICE_ON:
     st.sidebar.caption(U["stt_whisper"] if openai_key else U["stt_google"])
 if VOICE_OUT:
@@ -286,8 +259,7 @@ if VOICE_OUT:
     else:
         st.sidebar.caption(U["voice_edge"].format(v=tts.edge_voice(lang).split("-")[2].replace("Neural", "")))
 
-st.title("🔧 AI Repair Assistant")
-st.caption(U["subtitle"])
+ui_style.hero("🔧 AI Repair Assistant", U["subtitle"])
 tab_ai, tab_man, tab_tips, tab_cats, tab_tools, tab_how = st.tabs(U["tabs"])
 
 # ---------------------------------------------------------------- assistant
@@ -296,16 +268,17 @@ with tab_ai:
     ss.setdefault("stage", "describe")
 
     if ss.stage == "describe":
-        with st.chat_message("assistant"):
-            st.write(U["describe"])
-        photo = st.file_uploader(U["photo"], type=["jpg", "jpeg", "png", "webp"])
-        manual_files = st.file_uploader(U["manual_add"], type=["pdf", "jpg", "jpeg", "png", "webp", "txt", "md"],
-                                        accept_multiple_files=True)
-        manual_text = st.text_area(U["manual_paste"], height=80)
-        if photo and not AI_ON and not photo_classifier.available():
-            st.caption(U["no_key"])
-        text = st.chat_input(U["placeholder"])
-        spoken_text = listen(U["mic_describe"], "mic_describe")
+        with st.container(border=True):
+            ui_style.section(U["step1"], U["describe"])
+            text = st.chat_input(U["placeholder"])
+            photo = st.file_uploader(U["photo"], type=["jpg", "jpeg", "png", "webp"])
+            if photo and not AI_ON and not photo_classifier.available():
+                st.caption(U["no_key"])
+            spoken_text = listen(U["mic_describe"], "mic_describe")
+        with st.expander(U["manual_more"]):
+            manual_files = st.file_uploader(U["manual_add"], type=["pdf", "jpg", "jpeg", "png", "webp", "txt", "md"],
+                                            accept_multiple_files=True)
+            manual_text = st.text_area(U["manual_paste"], height=80)
         if spoken_text:
             text, ss.heard = spoken_text, spoken_text
         voice_feedback()
@@ -353,14 +326,15 @@ with tab_ai:
 
     if ss.stage == "unsafe":
         with st.chat_message("assistant"):
-            st.error(DIAG["unsafe_message"][lang])
+            st.error(glossary.annotate(DIAG["unsafe_message"][lang]))
             speak(DIAG["unsafe_message"][lang], lang, U["say"], autoplay=True)
-        st.button(U["restart"], on_click=reset)
+        st.button(U["restart"], on_click=reset, type="primary")
 
     elif ss.stage == "pick":
         with st.chat_message("assistant"):
             st.write(U["unknown"])
             names = [o["name"][lang] for o in DIAG["objects"].values()]
+            st.caption(" · ".join(glossary.annotate(n) for n in names))
             speak(U["unknown"] + " " + ", ".join(names) + "?", lang, U["say"], autoplay=True)
             picked = None
             for i, (oid, obj) in enumerate(DIAG["objects"].items()):
@@ -378,7 +352,8 @@ with tab_ai:
     elif ss.stage == "diagnose":
         obj = DIAG["objects"][ss.obj]
         with st.chat_message("assistant"):
-            st.write(f"{U['object']}: **{obj['name'][lang]}**")
+            st.markdown(f"#### {U['step2']}")
+            st.write(f"{U['object']}: **{glossary.annotate(obj['name'][lang])}**")
             with st.expander(U["how"]):
                 v = ss.get("vision")
                 if v:
@@ -451,7 +426,7 @@ with tab_ai:
 
             for q, a, src in ss.path:
                 tag = f" _({U['auto']})_" if src == "auto" else ""
-                st.write(f"• {q[lang]} → *{a[lang]}*{tag}")
+                st.write(f"• {glossary.annotate(q[lang])} → *{a[lang]}*{tag}")
             voice_feedback()
 
             # the first spoken question also says which object was recognized
@@ -459,7 +434,7 @@ with tab_ai:
             node = ss.node
             if ss.pre < len(PRE):  # general questions first: safety, broken parts
                 pq = PRE[ss.pre]
-                st.write(f"**{pq['q'][lang]}**")
+                ui_style.question(glossary.annotate(pq['q'][lang]))
                 speak(intro + pq["q"][lang], lang, U["say"], autoplay=True)
                 c1, c2 = st.columns(2)
                 choice = 0 if c1.button(DIAG["yes_no"][0][lang], key=f"pre_{ss.pre}_yes") else None
@@ -479,12 +454,12 @@ with tab_ai:
                     ss.pre += 1
                     st.rerun()
             elif "q" in node:
-                st.write(f"**{node['q'][lang]}**")
+                ui_style.question(glossary.annotate(node['q'][lang]))
                 opts = [a["text"][lang] for a in node["answers"]]
                 speak(intro + node["q"][lang] + " " + "; ".join(opts) + "?", lang, U["say"], autoplay=True)
                 choice = None
                 for i, ans in enumerate(node["answers"]):
-                    if st.button(ans["text"][lang], key=f"ans_{len(ss.path)}_{i}"):
+                    if st.button(glossary.annotate(ans["text"][lang]), key=f"ans_{len(ss.path)}_{i}", width="stretch"):
                         choice = i
                 if choice is None:
                     choice = voice_pick(f"mic_ans_{len(ss.path)}", opts)
@@ -494,7 +469,7 @@ with tab_ai:
                     ss.node = ans["next"]
                     st.rerun()
             elif "refer" in node:
-                st.info(node["refer"][lang])
+                st.info(glossary.annotate(node["refer"][lang]))
                 speak(node["refer"][lang], lang, U["say"], autoplay=True)
             else:
                 sc = SCENARIOS[node["scenario"]]
@@ -502,9 +477,8 @@ with tab_ai:
                 _, n_bfs = planner.bfs(sc)
                 tool_names = tools_for(plan, lang)
                 if ss.tools_ok is None and tool_names:  # last question: does the user have the tools?
-                    st.write(f"**{DIAG['tools_question'][lang]}**")
-                    for t in tool_names:
-                        st.write(f"- {t}")
+                    ui_style.question(DIAG['tools_question'][lang])
+                    ui_style.chips(tool_names)
                     short = ", ".join(t.split(" (")[0] for t in tool_names)
                     speak(intro + U["q_tools_say"].format(t=short), lang, U["say"], autoplay=True)
                     choice = None
@@ -518,15 +492,19 @@ with tab_ai:
                         ss.tools_ok = choice == 0
                         st.rerun()
                 else:
-                    st.success(field(sc, "title", lang))
+                    st.markdown(f"#### {U['step3']}")
+                    seen = set()
+                    st.success(glossary.annotate(field(sc, "title", lang), seen))
                     if ss.tools_ok is False:
                         st.info(DIAG["tools_missing"][lang])
-                    st.write(U["tools"])
-                    for t in tool_names:
-                        st.write(f"- {t}")
-                    st.write(U["steps"])
+                    if tool_names:
+                        st.markdown(f"**{U['tools']}**")
+                        ui_style.chips(tool_names)
+                    st.markdown(f"**{U['steps']}**")
                     labels = [field(a, "label", lang) for a in plan]
-                    done = [st.checkbox(f"{i}. {lab}", key=f"step_{sc['id']}_{i}") for i, lab in enumerate(labels, 1)]
+                    with st.container(border=True):
+                        done = [st.checkbox(f"{i}. {glossary.annotate(lab, seen)}", key=f"step_{sc['id']}_{i}")
+                                for i, lab in enumerate(labels, 1)]
                     if all(done):
                         st.balloons()
                         st.success(U["done"])
@@ -536,17 +514,17 @@ with tab_ai:
                     if warnings:
                         st.write(U["dont"])
                         for a in warnings:
-                            st.warning(f"{field(a, 'label', lang)}: {field(a, 'safety_msg', lang)}")
+                            st.warning(f"**{glossary.annotate(field(a, 'label', lang), seen)}**: {field(a, 'safety_msg', lang)}")
                     if ss.get("manual"):
                         st.subheader(U["from_manual"])
                         show_manual_guidance(ss.manual, ss.text, sc, lang)
                     with st.expander(U["why"]):
                         st.write(U["why_text"].format(nq=len(ss.path), na_auto=sum(1 for p in ss.path if p[2] == "auto"), sid=sc["id"], n=len(plan), na=n_astar, nb=n_bfs))
-        st.button(U["other"], on_click=reset)
+        st.button(U["other"], on_click=reset, type="primary")
 
 # ---------------------------------------------------------------- manuals (RAG)
 with tab_man:
-    st.write(U["man_intro"])
+    ui_style.section("📘 " + U["tabs"][1].split(" ", 1)[1], U["man_intro"])
     pdfs = st.file_uploader(U["man_upload"], type=["pdf", "txt", "md"], accept_multiple_files=True)
     chunks = manuals.builtin_chunks() + manuals.library_chunks()
     for f in pdfs or []:
@@ -587,23 +565,31 @@ with tab_tips:
         with st.expander(f"{U['kinds'].get(tip['kind'], '')} · {tip['title'][lang]}"):
             if tip["kind"] == "dangerous_myth":
                 st.error(U["myth"])
-            st.write(tip["body"][lang])
+            st.write(glossary.annotate(tip["body"][lang]))
             st.caption(f"{U['source']}: {tip['source']}")
 
 with tab_cats:
     for c in CATS:
-        st.subheader(c["name"][lang])
-        if c.get("warning"):
-            st.warning(c["warning"][lang])
-        st.write(U["mode_assistant"] if c["mode"] == "assistant" else U["mode_info"])
-        for tip in (t for t in TIPS if t["category"] == c["id"]):
-            st.write(f"- {tip['title'][lang]}")
+        with st.container(border=True):
+            st.markdown(f"#### {glossary.annotate(c['name'][lang])}")
+            if c.get("warning"):
+                st.warning(c["warning"][lang])
+            st.caption(U["mode_assistant"] if c["mode"] == "assistant" else U["mode_info"])
+            for tip in (t for t in TIPS if t["category"] == c["id"]):
+                st.write(f"- {tip['title'][lang]}")
 
 with tab_tools:
     q = st.text_input(U["search"]).lower()
     for t in TOOLS.values():
-        if not q or q in (t["name"]["sq"] + t["name"]["mk"] + t["en"]).lower():
-            st.write(f"**{t['name'][lang]}** ({t['en']}): {t['use'][lang]}")
+        if not q or q in (t["name"]["sq"] + t["mk_term"] + t["en"]).lower():
+            with st.container(border=True):
+                st.markdown(f"**{t['name'][lang]}** ({t['mk_term']})")
+                st.write(glossary.annotate(t["use"][lang]))
+                st.caption(f"English: {t['en']}")
+    with st.expander(U["glossary"]):
+        st.caption(U["glossary_intro"])
+        st.dataframe([{"Shqip": g["sq"], "Maqedonisht": g["mk"]} for g in glossary.terms()], hide_index=True,
+                     width="stretch")
 
 with tab_how:
     doc = ROOT / "docs" / f"how_ai_works_{lang}.md"

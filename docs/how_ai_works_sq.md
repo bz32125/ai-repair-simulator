@@ -66,7 +66,7 @@ Teksti futet në të njëjtën rrjedhë si teksti i shkruar (porta e sigurisë, 
 
 **Përgjigjet me zë te pyetjet:** fjalia e folur lidhet me një nga butonat: "po"/"jo" për pyetjet po/jo, numrat rendorë ("e dyta", "2"), ose mbivendosja e fjalëve me tekstin e butonit (të njëjtat rrënjë si te TF-IDF). Nëse nuk është e qartë cilin buton do, asistenti **nuk hamendëson**: thotë "Nuk të kuptova" dhe pyet përsëri, që pema e vendimit të mbetet e saktë.
 
-**Dalja me zë (text-to-speech), zë burri:** çdo pyetje sqaruese dhe hapat përfundimtarë lexohen automatikisht me zërin neural **Ilir** (`sq-AL-IlirNeural`, Microsoft Edge TTS, falas). Për maqedonisht: **Aleksandar** (`mk-MK-AleksandarNeural`). Këta janë të vetmit zëra neuralë meshkuj që ekzistojnë për këto gjuhë. Nëse shërbimi nuk arrihet, rezerva është gTTS (zë femre, vetëm shqip) dhe pastaj zëri i browser-it.
+**Dalja me zë (text-to-speech), zë burri:** çdo pyetje sqaruese dhe hapat përfundimtarë lexohen automatikisht me zërin neural **Ilir** (`sq-AL-IlirNeural`, Microsoft Edge TTS, falas). Ky është i vetmi zë neural mashkull që ekziston për shqipen. Nëse shërbimi nuk arrihet, rezerva është gTTS (zë femre, vetëm shqip) dhe pastaj zëri i browser-it.
 
 **Kufizimet (thënë hapur):** të dy shërbimet e zërit kërkojnë internet; Google Web Speech është një shërbim falas jo-zyrtar dhe mund të gabojë me dialektet ose zhurmën; Ilir tingëllon i pastër për fjali të thjeshta, por ndonjëherë thekson gabim emrat e huaj të mjeteve.
 

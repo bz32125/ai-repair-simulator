@@ -3,11 +3,11 @@
 Written from scratch (no scikit-learn) so every step can be explained:
 1. normalize: lowercase, ë->e, ç->c (users often type without these letters)
 2. tokenize into words, drop very short words
-3. stem: keep the first 5 letters (dollapi, dollapit -> dolla; фиоката, фиока -> фиока)
+3. stem: keep the first 5 letters (dollapi, dollapit -> dolla; sirtari, sirtarin -> sirta)
 4. TF-IDF: a word is important if it is frequent in one object's texts and rare in others
 5. cosine similarity between the user's text and each object's vector -> best object
 
-Works for Albanian and Macedonian at the same time.
+Albanian only; common Macedonian loanwords (fioka, šarka, kvaka) are keywords too.
 """
 from __future__ import annotations
 
@@ -57,7 +57,7 @@ class TfidfRecognizer:
 def training_docs(exclude: int | None = None) -> dict[str, list[str]]:
     diag = json.loads((KB / "diagnosis.json").read_text(encoding="utf-8"))
     examples = json.loads((KB / "examples.json").read_text(encoding="utf-8"))["examples"]
-    docs = {oid: [" ".join(o["keywords"]), o["name"]["sq"], o["name"]["mk"]] for oid, o in diag["objects"].items()}
+    docs = {oid: [" ".join(o["keywords"]), o["name"]["sq"]] for oid, o in diag["objects"].items()}
     for i, ex in enumerate(examples):
         if i != exclude:
             docs[ex["object"]].append(ex["text"])
