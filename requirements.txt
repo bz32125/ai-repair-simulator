@@ -4,6 +4,5 @@ edge-tts         # male neural voice: sq-AL-IlirNeural, mk-MK-AleksandarNeural (
 gTTS             # fallback text-to-speech in Albanian (female voice, needs internet)
 SpeechRecognition  # free speech-to-text (Google Web Speech, sq-AL / mk-MK); Whisper is used if OPENAI_API_KEY is set
 pypdf            # reading uploaded PDF manuals
-# photo classifier (optional until the dataset exists):
-# torch
-# torchvision
+tensorflow       # photo classifier (MobileNetV3-Small); the app works without it (text only)
+pillow

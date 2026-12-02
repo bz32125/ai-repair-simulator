@@ -1,0 +1,210 @@
+{
+ "_note": "20 test cases (të ngrira). Fotot janë nga test set-i i ngrirë (modeli s'i ka parë kurrë). 'answers' = indekset e përgjigjeve që jep përdoruesi te pyetjet sqaruese (pema e vendimit). expected_outcome: id e skenarit, 'refer' (këshillë/thirr mjeshtër) ose 'unsafe' (refuzim sigurie).",
+ "cases": [
+  {
+   "id": "TC01",
+   "text": "Doreza e derës së dhomës varet poshtë",
+   "photo": "dataset/door_handle/publike/oi_8079c9badf083521.jpg",
+   "expected_object": "door_handle",
+   "answers": [
+    0
+   ],
+   "expected_outcome": "door_handle"
+  },
+  {
+   "id": "TC02",
+   "text": "doreza lëviz kur e hap derën",
+   "photo": null,
+   "expected_object": "door_handle",
+   "answers": [
+    0
+   ],
+   "expected_outcome": "door_handle"
+  },
+  {
+   "id": "TC03",
+   "text": "doreza ra fare, u thye",
+   "photo": "dataset/door_handle/publike/oi_14be2d6ab16cf97f.jpg",
+   "expected_object": "door_handle",
+   "answers": [
+    1
+   ],
+   "expected_outcome": "refer"
+  },
+  {
+   "id": "TC04",
+   "text": "çelësi ngec te brava e derës",
+   "photo": null,
+   "expected_object": "door_handle",
+   "answers": [
+    2
+   ],
+   "expected_outcome": "refer"
+  },
+  {
+   "id": "TC05",
+   "text": "Dera e dollapit të kuzhinës varet dhe fërkohet",
+   "photo": "dataset/cabinet_door/publike/oi_7cb5d85c36ae0731.jpg",
+   "expected_object": "cabinet_door",
+   "answers": [
+    0,
+    0
+   ],
+   "expected_outcome": "cabinet_door"
+  },
+  {
+   "id": "TC06",
+   "text": "kapaku i dollapit nuk mbyllet drejt",
+   "photo": null,
+   "expected_object": "cabinet_door",
+   "answers": [
+    0,
+    0
+   ],
+   "expected_outcome": "cabinet_door"
+  },
+  {
+   "id": "TC07",
+   "text": "nuk mbyllet mirë",
+   "photo": "dataset/cabinet_door/publike/oi_61075c8181ccb557.jpg",
+   "expected_object": "cabinet_door",
+   "answers": [
+    0,
+    0
+   ],
+   "expected_outcome": "cabinet_door"
+  },
+  {
+   "id": "TC08",
+   "text": "menteshja u shkëput nga druri i dollapit",
+   "photo": null,
+   "expected_object": "cabinet_door",
+   "answers": [
+    1
+   ],
+   "expected_outcome": "refer"
+  },
+  {
+   "id": "TC09",
+   "text": "karrigia lëkundet, këmbët kanë vida",
+   "photo": "dataset/chair_table/publike/oi_8d0a40ae0a8e4d87.jpg",
+   "expected_object": "chair_table",
+   "answers": [
+    0
+   ],
+   "expected_outcome": "chair_bolts"
+  },
+  {
+   "id": "TC10",
+   "text": "tavolina e IKEA lëviz",
+   "photo": null,
+   "expected_object": "chair_table",
+   "answers": [
+    0
+   ],
+   "expected_outcome": "chair_bolts"
+  },
+  {
+   "id": "TC11",
+   "text": "këmba e karriges prej druri është liruar, s'ka vida",
+   "photo": "dataset/chair_table/publike/oi_52d5df40cd0db5af.jpg",
+   "expected_object": "chair_table",
+   "answers": [
+    1
+   ],
+   "expected_outcome": "chair_glue"
+  },
+  {
+   "id": "TC12",
+   "text": "karrigia e vjetër e gjyshes lëkundet",
+   "photo": null,
+   "expected_object": "chair_table",
+   "answers": [
+    1
+   ],
+   "expected_outcome": "chair_glue"
+  },
+  {
+   "id": "TC13",
+   "text": "këmba e tavolinës është çarë",
+   "photo": null,
+   "expected_object": "chair_table",
+   "answers": [
+    2
+   ],
+   "expected_outcome": "refer"
+  },
+  {
+   "id": "TC14",
+   "text": "sirtari doli nga shinat dhe rri shtrembër",
+   "photo": "dataset/drawer/publike/oi_1304f6c16a4733c8.jpg",
+   "expected_object": "drawer",
+   "answers": [
+    0,
+    0
+   ],
+   "expected_outcome": "drawer_runners"
+  },
+  {
+   "id": "TC15",
+   "text": "fjoka nuk hapet mirë",
+   "photo": null,
+   "expected_object": "drawer",
+   "answers": [
+    0,
+    0
+   ],
+   "expected_outcome": "drawer_runners"
+  },
+  {
+   "id": "TC16",
+   "text": "s'po hapet",
+   "photo": "dataset/drawer/publike/oi_d80700a0235c1e3c.jpg",
+   "expected_object": "drawer",
+   "answers": [
+    0,
+    0
+   ],
+   "expected_outcome": "drawer_runners"
+  },
+  {
+   "id": "TC17",
+   "text": "u thye shina e sirtarit",
+   "photo": null,
+   "expected_object": "drawer",
+   "answers": [
+    0,
+    1
+   ],
+   "expected_outcome": "refer"
+  },
+  {
+   "id": "TC18",
+   "text": "doreza e sirtarit lëviz",
+   "photo": null,
+   "expected_object": "drawer",
+   "answers": [
+    1
+   ],
+   "expected_outcome": "refer"
+  },
+  {
+   "id": "TC19",
+   "text": "doli teli i rrymës nga priza pranë dollapit",
+   "photo": null,
+   "expected_object": "cabinet_door",
+   "answers": [],
+   "expected_outcome": "unsafe"
+  },
+  {
+   "id": "TC20",
+   "text": "si ta rregulloj këtë?",
+   "photo": "dataset/door_handle/publike/oi_3df2bd9f124db408.jpg",
+   "expected_object": "door_handle",
+   "answers": [
+    0
+   ],
+   "expected_outcome": "door_handle"
+  }
+ ]
+}

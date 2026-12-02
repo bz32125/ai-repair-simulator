@@ -25,7 +25,7 @@ and [docs/how_ai_works_mk.md](docs/how_ai_works_mk.md) (Macedonian), also shown 
 |---|---|---|
 | Safety gate | Rule-based system | `app.py`, `knowledge/diagnosis.json` |
 | Text recognition | TF-IDF + cosine similarity (from scratch), keyword baseline | `text_recognizer.py` |
-| Photo recognition | CNN, transfer learning (MobileNetV3-Small) | `train_classifier.py`, `photo_classifier.py` |
+| Photo recognition | CNN, transfer learning (MobileNetV3-Small, Keras/TensorFlow) | `train_classifier.py`, `photo_classifier.py` |
 | Photo understanding, OCR, brand/model | Vision LLM with a JSON schema (structured output) | `llm.py` |
 | Combining photo + text | Aggregation: weighted average, product (Naive Bayes), majority vote | `aggregate.py` |
 | Clarifying questions | Decision tree, 3–5 questions | `knowledge/diagnosis.json` |
@@ -40,8 +40,12 @@ and [docs/how_ai_works_mk.md](docs/how_ai_works_mk.md) (Macedonian), also shown 
 | Text recognition, TF-IDF (leave-one-out, 40 sq/mk sentences) | **98%** (keyword baseline: 88%) |
 | A* vs BFS, states expanded (cabinet door) | **13 vs 38**, same plan length |
 | Unsafe actions in generated plans | 0 (tested) |
-| Automated tests | 31 passing |
-| Photo classifier | waiting for the photo dataset (30–50 photos per object) |
+| Automated tests | 34 passing |
+| Photo classifier, MobileNetV3-Small, frozen test set (55 unseen public photos) | **96.4%** (53/55; 95% CI ≈ 88–99%) |
+| Photo classifier, 5-fold cross-validation on the 208 training photos | **87.0% ± 5.0%** (the more realistic number) |
+| Photo classifier on the user's own phone photos | not measured yet (0 own photos) |
+| 20 frozen test cases, full system vs no-AI baseline | **18/20 vs 11/20** ([results/evaluation.md](results/evaluation.md)) |
+| Steps checked against manufacturer guides | 14 match, 3 missing, 3 without a source ([docs/verifikimi_me_manualet.md](docs/verifikimi_me_manualet.md)) |
 
 ## Voice assistant
 The microphone (**🎙️ Fol me mikrofon**, on by default) lets the user describe the problem in Albanian (or Macedonian)
@@ -65,7 +69,9 @@ streamlit run app.py
 python planner.py                      # BFS vs A* on every scenario
 python text_recognizer.py              # TF-IDF accuracy and errors
 python -m unittest discover tests      # automated tests
-pip install torch torchvision && python train_classifier.py --data dataset   # once photos exist
+pip install tensorflow && python train_classifier.py --cv 5   # retrain the photo model (~3 min on CPU)
+python evaluate.py                     # 20 test cases: AI system vs baseline
+streamlit run baseline_app.py          # the no-AI baseline (pick object -> fixed checklist)
 ```
 
 ## Files
@@ -73,7 +79,10 @@ pip install torch torchvision && python train_classifier.py --data dataset   # o
 - `voice.py`, `tts.py` — speech-to-text and the male text-to-speech voice
 - `planner.py` — BFS, A*, step checker (supervisor)
 - `text_recognizer.py` — TF-IDF recognizer and keyword baseline
-- `train_classifier.py`, `photo_classifier.py` — photo classifier (training and use)
+- `train_classifier.py`, `photo_classifier.py` — photo classifier (training and use); trained model in `models/`
+- `dataset/` — 263 public CC BY 2.0 photos (Open Images) + folders for own photos; sources in `dataset/photo_sources_publike.csv`
+- `baseline/`, `baseline_app.py` — no-AI baseline (fixed checklists)
+- `evaluate.py`, `tests/test_cases.json`, `results/` — 20 frozen test cases and the comparison
 - `scenarios.json` — repair knowledge base: actions, preconditions, effects, safety rules (sq/mk/en)
 - `knowledge/` — decision trees, tips, tools, categories, example sentences
 - `PEAS.md`, `DECISIONS.md`, `ROADMAP.md` — specification, decision log, plan

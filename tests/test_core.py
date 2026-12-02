@@ -368,3 +368,32 @@ class LlmQuestionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EvaluationSetTests(unittest.TestCase):
+    """The 20 frozen test cases and the no-AI baseline are well formed (no TensorFlow needed)."""
+
+    def test_twenty_cases_with_valid_answers(self):
+        import evaluate
+        cases = json.loads((ROOT / "tests" / "test_cases.json").read_text(encoding="utf-8"))["cases"]
+        self.assertEqual(len(cases), 20)
+        for c in cases:
+            if c["expected_outcome"] == "unsafe":
+                continue
+            self.assertEqual(evaluate.walk_tree(c["expected_object"], c["answers"]), c["expected_outcome"], c["id"])
+            if c["photo"]:
+                self.assertTrue((ROOT / c["photo"]).exists(), c["id"])
+
+    def test_test_photos_are_never_training_photos(self):
+        import train_classifier
+        cases = json.loads((ROOT / "tests" / "test_cases.json").read_text(encoding="utf-8"))["cases"]
+        for c in cases:
+            if c["photo"]:
+                self.assertTrue(train_classifier.is_test(c["photo"]), c["id"])
+
+    def test_baseline_steps_match_ai_scenarios(self):
+        from baseline import baseline
+        for oid in baseline.objects():
+            cl = baseline.checklist(oid)
+            self.assertIn(cl["covers"], SCEN, oid)
+            self.assertGreaterEqual(len(cl["steps"]), 4, oid)
