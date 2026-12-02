@@ -41,11 +41,13 @@ and [docs/how_ai_works_mk.md](docs/how_ai_works_mk.md) (Macedonian), also shown 
 | A* vs BFS, states expanded (cabinet door) | **13 vs 38**, same plan length |
 | Unsafe actions in generated plans | 0 (tested) |
 | Automated tests | 34 passing |
+| Macedonian text | reviewed by a second AI model (6 fixes); still needs a native speaker |
 | Photo classifier, MobileNetV3-Small, frozen test set (55 unseen public photos) | **96.4%** (53/55; 95% CI ≈ 88–99%) |
 | Photo classifier, 5-fold cross-validation on the 208 training photos | **87.0% ± 5.0%** (the more realistic number) |
 | Photo classifier on the user's own phone photos | not measured yet (0 own photos) |
 | 20 frozen test cases, full system vs no-AI baseline | **18/20 vs 11/20** ([results/evaluation.md](results/evaluation.md)) |
-| Steps checked against manufacturer guides | 14 match, 3 missing, 3 without a source ([docs/verifikimi_me_manualet.md](docs/verifikimi_me_manualet.md)) |
+| Text recognition on 40 unseen sentences written by another AI model (`python evaluate_text.py`) | **88%** TF-IDF vs 72% keyword baseline (not real users yet) |
+| Steps checked against manufacturer guides | 14 match, 3 missing steps added, 3 without a source ([docs/verifikimi_me_manualet.md](docs/verifikimi_me_manualet.md)) |
 
 ## Voice assistant
 The microphone (**🎙️ Fol me mikrofon**, on by default) lets the user describe the problem in Albanian (or Macedonian)

@@ -134,11 +134,41 @@
           "label_mk": "Врати ја розетната"
         },
         {
+          "id": "get_allen_key_small",
+          "label": "Get a small Allen key (usually 2-3 mm)",
+          "pre": [],
+          "add": [
+            "has_allen_key"
+          ],
+          "del": [],
+          "tools": [
+            "allen_key"
+          ],
+          "label_sq": "Merr një çelës Imbus të vogël (zakonisht 2–3 mm)",
+          "label_mk": "Земи мал имбус клуч (обично 2–3 мм)"
+        },
+        {
+          "id": "tighten_grub_screw",
+          "label": "If the handle has a small grub screw under its neck, tighten it onto the square spindle",
+          "pre": [
+            "has_allen_key",
+            "handle_tight"
+          ],
+          "add": [
+            "grub_screw_tight"
+          ],
+          "del": [],
+          "source": "Lever-on-rose fitting guides: 'tighten the grub screw into the spindle using the Allen key'",
+          "label_sq": "Nëse doreza ka një vidë të vogël Imbus poshtë qafës, shtrëngoje mbi boshtin katror",
+          "label_mk": "Ако кваката има мал имбус шраф под вратот, затегни го на четвртестата оска"
+        },
+        {
           "id": "test_handle",
           "label": "Test the handle: open and close the door several times",
           "pre": [
             "handle_tight",
-            "cover_on"
+            "cover_on",
+            "grub_screw_tight"
           ],
           "add": [
             "handle_tested"
@@ -151,7 +181,11 @@
       "title_sq": "Shtrëngo dorezën e lirë të derës",
       "description_sq": "Doreza e derës lëviz dhe varet poshtë. Vidat janë të fshehura nën kapakun e rrumbullakët (rozetën) pas dorezës.",
       "title_mk": "Затегни ја лабавата квака на вратата",
-      "description_mk": "Кваката на вратата се клати и виси надолу. Шрафовите се скриени под розетната (тркалезната плочка зад кваката)."
+      "description_mk": "Кваката на вратата се клати и виси надолу. Шрафовите се скриени под розетната (тркалезната плочка зад кваката).",
+      "sources": [
+        "https://graceandgloryhome.co.uk/wp-content/uploads/2025/01/Concealed_Lever_On_Rose_-_Fitting_Guide.pdf",
+        "https://www.handles4u.co.uk/how_to/fit_levers_on_rose"
+      ]
     },
     {
       "id": "cabinet_door",
@@ -275,7 +309,8 @@
           ],
           "del": [],
           "label_sq": "Rrotullo vidën anësore të menteshës (majtas/djathtas)",
-          "label_mk": "Сврти ја страничната завртка на шарката (лево/десно)"
+          "label_mk": "Сврти ја страничната завртка на шарката (лево/десно)",
+          "source": "Blum: 'Rotate front screw to increase or decrease door overlay (±2 mm)'"
         },
         {
           "id": "adjust_height",
@@ -292,7 +327,8 @@
             "door_sagging"
           ],
           "label_sq": "Rregullo lartësinë e derës te pllaka e menteshës",
-          "label_mk": "Подеси ја висината на вратата на плочката на шарката"
+          "label_mk": "Подеси ја висината на вратата на плочката на шарката",
+          "source": "Blum: 'Rotate cam screw on mounting plate to adjust door position (±2 mm)'"
         },
         {
           "id": "hit_hinge",
@@ -312,12 +348,29 @@
           "safety_msg_mk": "Скриените шарки се мали механизми; ударот ги крши."
         },
         {
+          "id": "adjust_depth",
+          "label": "Turn the rear hinge screw (depth) until the door sits flush with the cabinet",
+          "pre": [
+            "has_screwdriver",
+            "door_open",
+            "hinges_secure"
+          ],
+          "add": [
+            "depth_ok"
+          ],
+          "del": [],
+          "source": "Blum Straight Arm Hinge Adjustments: 'Rotate rear spiral tech cam screw to adjust door gap (+3 mm, -2 mm)'",
+          "label_sq": "Rrotullo vidën e pasme të menteshës (thellësia) derisa dera të puthitet me dollapin",
+          "label_mk": "Врти го задниот шраф на шарката (длабочина) додека вратата не легне рамно со шкафот"
+        },
+        {
           "id": "close_and_check",
           "label": "Close the door and check the gaps with the neighbouring door",
           "pre": [
             "door_open",
             "side_gap_ok",
-            "height_ok"
+            "height_ok",
+            "depth_ok"
           ],
           "add": [
             "door_tested",
@@ -333,7 +386,10 @@
       "title_sq": "Rregullo derën e varur të dollapit",
       "description_sq": "Dera e dollapit të kuzhinës nuk mbyllet drejt: varet dhe fërkohet me derën fqinje. Ka mentesha të fshehura (evropiane) me vida rregulluese.",
       "title_mk": "Поправи ја спуштената врата на шкафот",
-      "description_mk": "Вратата на кујнскиот шкаф не се затвора право: виси и се трие со соседната врата. Има скриени (европски) шарки со завртки за подесување."
+      "description_mk": "Вратата на кујнскиот шкаф не се затвора право: виси и се трие со соседната врата. Има скриени (европски) шарки со завртки за подесување.",
+      "sources": [
+        "https://cdn.shopify.com/s/files/1/0709/8495/8225/files/Blum_Straight_Arm_Hinge_Adjustments.pdf"
+      ]
     },
     {
       "id": "wall_shelf",
@@ -593,7 +649,8 @@
           "del": [
             "bolts_loose"
           ],
-          "label_mk": "Затегни ја секоја завртка на ногарките вкрстено, малку по малку"
+          "label_mk": "Затегни ја секоја завртка на ногарките вкрстено, малку по малку",
+          "source": "IKEA: 'Get your allen keys … and tighten any and all joints you see'"
         },
         {
           "id": "hit_leg",
@@ -610,7 +667,7 @@
           "safety_msg": "Hitting it cracks the wood or strips the bolt thread; the leg stays loose.",
           "safety_msg_sq": "Goditja e çan drurin ose e prish filetën e bulonit; këmba mbetet e lirë.",
           "label_mk": "Удри ја лабавата ногарка со чекан",
-          "safety_msg_mk": "Ударот го пука дрвото или го оштетува навојот на завртката; ногарката останува лабава."
+          "safety_msg_mk": "Ударот го расцепува дрвото или го оштетува навојот на завртката; ногарката останува лабава."
         },
         {
           "id": "turn_upright",
@@ -629,8 +686,8 @@
         },
         {
           "id": "test_chair",
-          "label": "Test it: press on each corner, it must not wobble",
-          "label_sq": "Provoje: shtyp në çdo cep, nuk duhet të lëkundet",
+          "label": "Test it: press on each corner, it must not wobble. If it still rocks only because the floor is uneven, stick felt floor protectors under the short leg",
+          "label_sq": "Provoje: shtyp në çdo cep, nuk duhet të lëkundet. Nëse lëkundet ende vetëm sepse dyshemeja është e pabarabartë, ngjit mbrojtëse (feltër) nën këmbën më të shkurtër",
           "pre": [
             "chair_upright",
             "bolts_tight"
@@ -639,11 +696,15 @@
             "chair_tested"
           ],
           "del": [],
-          "label_mk": "Провери: притисни на секој агол, не смее да се клати"
+          "label_mk": "Провери: притисни на секој агол, не смее да се клати. Ако сè уште се клати само затоа што подот е нерамен, залепи филцени подлошки под пократката ногарка",
+          "source": "IKEA Wobbly furniture: floor protectors 'can help level the furniture and remove the wobble'"
         }
       ],
       "title_mk": "Поправи стол или маса што се клати (ногарки со завртки)",
-      "description_mk": "Стол или маса за монтирање чии ногарки се држат со имбус завртки; завртките се олабавиле."
+      "description_mk": "Стол или маса за монтирање чии ногарки се држат со имбус завртки; завртките се олабавиле.",
+      "sources": [
+        "https://www.ikea.com/nl/en/circular/repair/wobbly-furniture-pub174a5140/"
+      ]
     },
     {
       "id": "chair_glue",
@@ -744,7 +805,7 @@
           "del": [
             "joint_open"
           ],
-          "label_mk": "Спои го спојот повторно"
+          "label_mk": "Состави го спојот повторно"
         },
         {
           "id": "clamp_joint",
@@ -794,7 +855,10 @@
         }
       ],
       "title_mk": "Повторно залепи ја лабавата ногарка на дрвениот стол",
-      "description_mk": "Стол од масивно дрво чиј спој на ногарката (типла) се олабавил; нема завртки."
+      "description_mk": "Стол од масивно дрво чиј спој на ногарката (типла) се олабавил; нема завртки.",
+      "sources": [
+        "https://gorillatough.com/pro-tips/how-long-should-i-clamp-wood-glue"
+      ]
     },
     {
       "id": "drawer_runners",
@@ -850,7 +914,7 @@
           "safety_msg": "A full drawer is heavy: it falls on your feet and the contents break.",
           "safety_msg_sq": "Sirtari plot është i rëndë: bie mbi këmbë dhe sendet brenda thyhen.",
           "label_mk": "Извади ја фиоката, кревајќи го малку предниот дел",
-          "safety_msg_mk": "Полната фиока е тешка: паѓа на нозе и работите внатре се кршат."
+          "safety_msg_mk": "Полната фиока е тешка: паѓа врз нозете и работите внатре се кршат."
         },
         {
           "id": "force_drawer",
@@ -933,7 +997,10 @@
         }
       ],
       "title_mk": "Врати ја фиоката на нејзините лизгачи",
-      "description_mk": "Фиока со лизгачи со тркалца излегла од шините: стои накривено и тешко се отвора."
+      "description_mk": "Фиока со лизгачи со тркалца излегла од лизгачите: стои накривено и тешко се отвора.",
+      "sources": [
+        "https://static.wrenkitchens.com/pdf/assembly_guides/drawer_removal_guide.pdf"
+      ]
     }
   ]
 }

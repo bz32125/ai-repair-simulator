@@ -35,6 +35,8 @@
      "hold_handles_level",
      "tighten_screws",
      "put_cover_back",
+     "get_allen_key_small",
+     "tighten_grub_screw",
      "test_handle"
     ],
     "plan_valid": true,
@@ -70,6 +72,8 @@
      "hold_handles_level",
      "tighten_screws",
      "put_cover_back",
+     "get_allen_key_small",
+     "tighten_grub_screw",
      "test_handle"
     ],
     "plan_valid": true,
@@ -164,6 +168,7 @@
      "tighten_mounting_screws",
      "adjust_side_screw",
      "adjust_height",
+     "adjust_depth",
      "close_and_check"
     ],
     "plan_valid": true,
@@ -200,6 +205,7 @@
      "tighten_mounting_screws",
      "adjust_side_screw",
      "adjust_height",
+     "adjust_depth",
      "close_and_check"
     ],
     "plan_valid": true,
@@ -669,6 +675,8 @@
      "hold_handles_level",
      "tighten_screws",
      "put_cover_back",
+     "get_allen_key_small",
+     "tighten_grub_screw",
      "test_handle"
     ],
     "plan_valid": true,

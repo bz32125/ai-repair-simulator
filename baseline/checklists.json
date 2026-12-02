@@ -9,6 +9,7 @@
         "Hiq rozetën (kapakun e rrumbullakët) me kaçavidën e sheshtë",
         "Mbaji të dyja dorezat drejt, nga të dyja anët e derës",
         "Shtrëngo vidat e rozetës",
+        "Merr një çelës Imbus të vogël dhe shtrëngo vidën e vogël te qafa e dorezës (nëse ka)",
         "Vendose rozetën përsëri",
         "Provoje dorezën: hape dhe mbylle derën disa herë"
       ]
@@ -22,6 +23,7 @@
         "Shtrëngo vidat që e mbajnë pllakën e menteshës te dollapi",
         "Rrotullo vidën anësore të menteshës (majtas/djathtas)",
         "Rregullo lartësinë e derës te pllaka e menteshës",
+        "Rrotullo vidën e pasme të menteshës (thellësia) derisa dera të puthitet",
         "Mbylle derën dhe kontrollo hapësirat me derën fqinje"
       ]
     },
@@ -33,7 +35,7 @@
         "Ktheje karrigen/tavolinën përmbys mbi një sipërfaqe të butë",
         "Shtrëngo çdo bulon të këmbëve, pak nga pak",
         "Ktheje përsëri në këmbë",
-        "Provoje: shtyp në çdo cep, nuk duhet të lëkundet"
+        "Provoje: shtyp në çdo cep. Nëse lëkundet vetëm nga dyshemeja, ngjit mbrojtëse (feltër) nën këmbën e shkurtër"
       ]
     },
     "drawer": {

@@ -15,7 +15,7 @@ Burime: [Handles4U – How to fit levers on rose](https://www.handles4u.co.uk/ho
 | Hiq rozetën | "Remove outer rose and slide carefully off … to view fixing holes" | ✅ |
 | Mbaji dorezat drejt | "Ensure the handles are straight on both sides of the door" | ✅ |
 | Shtrëngo vidat e rozetës | "Tighten bolts ensuring threads do not cross. Replace the roses." | ✅ |
-| (mungon te ne) | Doreza mbahet te boshti (spindle) me një vidë të vogël Imbus (grub screw): "tighten the grub screw into the spindle using the Allen key" | ⚠️ shto hapin "kontrollo/shtrëngo vidën e vogël Imbus te doreza" |
+| (mungon te ne) | Doreza mbahet te boshti (spindle) me një vidë të vogël Imbus (grub screw): "tighten the grub screw into the spindle using the Allen key" | ✅ u shtua (`tighten_grub_screw`) |
 | Godite me çekiç (i ndaluar) | Asnjë burim s'e përmend; mbetet hap i ndaluar | ✅ |
 
 ## 2. Dera e dollapit (`cabinet_door`)
@@ -28,7 +28,7 @@ faqja [Blum CLIP top – assembly](https://www.blum.com/gb/en/products/hingesyst
 | Shtrëngo vidat e pllakës | "On non-cam mounting plates, loosen screws, adjust door and retighten screws" | ✅ |
 | Vida anësore | "Rotate front screw to increase or decrease door overlay (±2 mm)" | ✅ |
 | Lartësia te pllaka | "Rotate cam screw on mounting plate to adjust door position (±2 mm)" | ✅ |
-| (mungon te ne) | Thellësia: "Rotate rear spiral tech cam screw to adjust door gap (+3 mm, -2 mm)" | ⚠️ shto hapin opsional "vida e pasme = thellësia" |
+| (mungon te ne) | Thellësia: "Rotate rear spiral tech cam screw to adjust door gap (+3 mm, -2 mm)" | ✅ u shtua (`adjust_depth`) |
 | Mos e hiq menteshën plotësisht | Blum: dera hiqet me levën nën krah, pa vida ("Release the lever under the hinge arm") | ✅ |
 
 ## 3. Karrige/tavolinë me bulona (`chair_bolts`)
@@ -41,7 +41,7 @@ Burim prodhuesi: IKEA, [Wobbly furniture](https://www.ikea.com/nl/en/circular/re
 | Shtrëngo çdo bulon | "tighten any and all joints you see" ("righty tighty, lefty loosey") | ✅ |
 | Ktheje përmbys | IKEA s'e përmend (është shtesë e jona për rehati) | ❓ |
 | Provoje në çdo cep | "carefully check each leg … to find out which one is causing the wobble" | ✅ |
-| (mungon te ne) | Nëse prapë lëkundet: mbrojtëse dyshemeje (floor protectors) për ta niveluar | ⚠️ shto si këshillë |
+| (mungon te ne) | Nëse prapë lëkundet: mbrojtëse dyshemeje (floor protectors) për ta niveluar | ✅ u shtua te hapi i provës (`test_chair`) |
 
 ## 4. Karrige druri e ngjitur (`chair_glue`)
 Burim prodhuesi: Gorilla Glue, [How long should I clamp wood glue?](https://gorillatough.com/pro-tips/how-long-should-i-clamp-wood-glue).
@@ -64,7 +64,7 @@ Hettich (prodhues shinash FR) e përshkruan vetëm përgjithësisht ("straightfo
 | Zbraze sirtarin | S'përmendet (shtesë sigurie e jona) | ❓ |
 
 ## Përfundimi
-- 14 hapa përputhen me burim, 3 hapa janë shtesa tonat pa burim prodhuesi (ktheje përmbys, gërvisht ngjitësin, zbraze sirtarin), dhe 3 hapa mungojnë te ne (vida Imbus e dorezës, thellësia e menteshës, mbrojtëse dyshemeje).
+- 14 hapa përputhen me burim, 3 hapa janë shtesa tonat pa burim prodhuesi (ktheje përmbys, gërvisht ngjitësin, zbraze sirtarin), dhe 3 hapa që mungonin (vida Imbus e dorezës, thellësia e menteshës, mbrojtëse dyshemeje) **u shtuan** në `scenarios.json`, me fushën `source` që tregon burimin.
 - Asnjë hap i planit nuk bie ndesh me udhëzimet. Hapat e ndaluar (çekiçi, heqja e menteshës, ulja para se të thahet ngjitësi) mbeten të ndaluar.
 - Manuali `manuals/ikea_malm_403.604.65_sample.md` është shembull testi, JO dokument zyrtar i IKEA-s; nuk u përdor si dëshmi.
 - Skenari `wall_shelf` (raft në mur) nuk është ndër 4 objektet e projektit dhe nuk u verifikua.
