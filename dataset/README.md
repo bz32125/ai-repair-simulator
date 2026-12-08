@@ -6,7 +6,9 @@
 | chair_table (karrige/tavolinë) | 47 | 14 | 61 | 0 |
 | door_handle (dorezë dere) | 69 | 13 | 82 | 0 |
 | drawer (sirtar) | 48 | 16 | 64 | 0 |
-| **Gjithsej** | 208 | 55 | **263** | 0 |
+| railing (parmak shkallësh, edhe me xham) | 41 | 8 | 49 | 0 |
+| wall_socket (prizë/çelës drite, vetëm për sigurinë) | 33 | 10 | 43 | 0 |
+| **Gjithsej** | 282 | 73 | **355** | 0 |
 
 ## Burimi dhe licenca
 - Të gjitha fotot publike vijnë nga **Google Open Images V7** (foto nga Flickr), secila me licencë **CC BY 2.0**.

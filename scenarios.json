@@ -1054,6 +1054,134 @@
       "prechecks_sq": [
         "A e di nëse shinat kanë rrota apo janë shina me sfera (teleskopike)?"
       ]
+    },
+    {
+      "id": "railing_loose",
+      "category": "stairs",
+      "title": "Tighten a loose stair railing or glass balustrade clamp",
+      "title_sq": "Shtrëngo parmakun ose kapëset e xhamit të shkallëve",
+      "description": "The handrail or glass panel moves because the clamp/bracket bolts loosened. The glass itself is intact.",
+      "description_sq": "Parmaku ose xhami lëviz sepse vidat e kapëseve/mbajtëseve janë liruar. Vetë xhami është i plotë.",
+      "initial": [
+        "railing_loose"
+      ],
+      "goal": [
+        "clamps_tight",
+        "railing_tested"
+      ],
+      "actions": [
+        {
+          "id": "get_allen_key",
+          "label": "Get the Allen key that fits the clamp bolts",
+          "label_sq": "Merr çelësin Imbus që i përshtatet vidave të kapëses",
+          "pre": [],
+          "add": [
+            "has_allen_key"
+          ],
+          "del": [],
+          "tools": [
+            "allen_key"
+          ]
+        },
+        {
+          "id": "inspect_glass",
+          "label": "Check the glass and the clamps for cracks",
+          "label_sq": "Kontrollo xhamin dhe kapëset: a ka çarje?",
+          "pre": [],
+          "add": [
+            "glass_ok"
+          ],
+          "del": [],
+          "check_sq": "A është xhami pa asnjë çarje, as te skajet pranë kapëseve?",
+          "check_fail_sq": "Ndalo këtu: xhami i çarë nuk shtrëngohet. Mos u mbështet dhe thirr xhamxhiun.",
+          "media_q": "glass balustrade clamp inspection"
+        },
+        {
+          "id": "find_loose",
+          "label": "Push gently to find which clamp or bracket moves",
+          "label_sq": "Shtyje lehtë parmakun për të gjetur cila kapëse ose mbajtëse lëviz",
+          "pre": [],
+          "add": [
+            "loose_found"
+          ],
+          "del": [],
+          "check_sq": "A e gjete kapësen ose mbajtësen që lëviz?",
+          "check_fail_sq": "Shtyje në pika të ndryshme dhe shiko ku lëviz metali në raport me xhamin ose murin.",
+          "media_q": "loose glass railing clamp"
+        },
+        {
+          "id": "support_glass",
+          "label": "Have someone hold the glass/handrail while you work",
+          "label_sq": "Kërko dikë ta mbajë xhamin/parmakun ndërsa punon",
+          "pre": [],
+          "add": [
+            "glass_supported"
+          ],
+          "del": [],
+          "check_sq": "A e mban dikush xhamin gjatë gjithë kohës?",
+          "check_fail_sq": "Mos vazhdo vetëm: një xham i liruar mund të rrëshqasë kur e lëviz vidën.",
+          "media_q": "glass balustrade installation two people"
+        },
+        {
+          "id": "tighten_clamp",
+          "label": "Tighten the clamp/bracket bolts a little at a time, crosswise",
+          "label_sq": "Shtrëngo vidat e kapëses/mbajtëses pak nga pak, në kryq",
+          "pre": [
+            "has_allen_key",
+            "loose_found",
+            "railing_loose"
+          ],
+          "add": [
+            "clamps_tight"
+          ],
+          "del": [
+            "railing_loose"
+          ],
+          "safety": [
+            "glass_ok",
+            "glass_supported"
+          ],
+          "safety_msg": "With cracked glass, or without someone holding it, the panel can slip and break.",
+          "safety_msg_sq": "Me xham të çarë, ose pa dikë që e mban, xhami mund të rrëshqasë dhe të thyhet.",
+          "check_sq": "A ndaloi kapësja së lëvizuri, pa u shtrënguar aq sa të shtypë xhamin?",
+          "check_fail_sq": "Nëse vida rrotullohet pa u kapur ose mbajtësja lëviz në mur, tipli është prishur: thirr mjeshtrin.",
+          "media_q": "how to tighten glass balustrade clamp"
+        },
+        {
+          "id": "overtighten",
+          "label": "Tighten as hard as you can with a lever",
+          "label_sq": "Shtrëngoje sa më fort, me levë",
+          "pre": [
+            "has_allen_key"
+          ],
+          "add": [],
+          "del": [],
+          "safety": [
+            "__never__"
+          ],
+          "safety_msg": "Over-tightening cracks tempered glass around the clamp.",
+          "safety_msg_sq": "Shtrëngimi i tepërt e çan xhamin rreth kapëses."
+        },
+        {
+          "id": "test_railing",
+          "label": "Test: push the railing firmly at several points",
+          "label_sq": "Provoje: shtyje parmakun fort në disa pika",
+          "pre": [
+            "clamps_tight"
+          ],
+          "add": [
+            "railing_tested"
+          ],
+          "del": [],
+          "check_sq": "A rri parmaku pa lëvizur kur e shtyn fort?",
+          "check_fail_sq": "Gjej kapësen tjetër që lëviz dhe përsërit hapat; nëse lëviz e gjithë shtylla, thirr mjeshtrin.",
+          "media_q": "test glass railing stability"
+        }
+      ],
+      "prechecks_sq": [
+        "A e ke mbyllur shkallën që të mos kalojë njeri ndërsa punon?",
+        "A ke dikë që të ndihmon ta mbajë xhamin?"
+      ]
     }
   ]
 }

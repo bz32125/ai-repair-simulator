@@ -62,7 +62,9 @@
         "šark",
         "shark",
         "sarka",
-        "plakar"
+        "plakar",
+        "reviz",
+        "kapak"
       ],
       "tree": {
         "q": {
@@ -255,6 +257,57 @@
             "next": {
               "refer": {
                 "sq": "Për gips duhen tipla të veçanta. Ky rast nuk është ende në asistent."
+              }
+            }
+          }
+        ]
+      }
+    },
+    "railing": {
+      "name": {
+        "sq": "Parmak shkallësh / xhami i shkallëve"
+      },
+      "keywords": [
+        "parmak",
+        "korrimano",
+        "ograd",
+        "balustr",
+        "xham",
+        "shkall",
+        "kapëse",
+        "kapese",
+        "railing"
+      ],
+      "tree": {
+        "q": {
+          "sq": "Çfarë ndodh me parmakun?"
+        },
+        "answers": [
+          {
+            "text": {
+              "sq": "Lëviz / lëkundet kur e shtyn, por është i plotë"
+            },
+            "next": {
+              "scenario": "railing_loose"
+            }
+          },
+          {
+            "text": {
+              "sq": "Xhami është çarë ose i thyer"
+            },
+            "next": {
+              "refer": {
+                "sq": "Mos e prek dhe mos u mbështet te xhami i çarë. Mbaje larg fëmijët, shëno zonën dhe thirr një xhamxhi (staklar). Xhami i shkallëve ndërrohet vetëm nga profesionisti."
+              }
+            }
+          },
+          {
+            "text": {
+              "sq": "Mbajtësja ka dalë nga muri ose nga shkalla"
+            },
+            "next": {
+              "refer": {
+                "sq": "Kur mbajtësja del nga muri, vrimat dhe tiplat janë prishur. Kjo kërkon shpim të ri: thirr mjeshtrin dhe mos u mbështet te parmaku deri atëherë."
               }
             }
           }

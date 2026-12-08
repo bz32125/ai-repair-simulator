@@ -1,10 +1,10 @@
 {
  "summary": {
   "n_cases": 20,
-  "ai_correct": 18,
+  "ai_correct": 19,
   "baseline_correct": 11,
-  "ai_auto_object_correct": 17,
-  "ai_auto_object_wrong": 2,
+  "ai_auto_object_correct": 18,
+  "ai_auto_object_wrong": 1,
   "ai_asked_user_to_pick": 0,
   "n_object_cases": 19
  },
@@ -23,7 +23,7 @@
    "ai": {
     "photo_pred": [
      "door_handle",
-     0.996
+     1.0
     ],
     "text_pred": "door_handle",
     "auto_object": "door_handle",
@@ -99,8 +99,8 @@
    },
    "ai": {
     "photo_pred": [
-     "door_handle",
-     0.973
+     "railing",
+     0.603
     ],
     "text_pred": "door_handle",
     "auto_object": "door_handle",
@@ -156,7 +156,7 @@
    "ai": {
     "photo_pred": [
      "cabinet_door",
-     0.823
+     0.854
     ],
     "text_pred": "cabinet_door",
     "auto_object": "cabinet_door",
@@ -232,29 +232,30 @@
    },
    "ai": {
     "photo_pred": [
-     "drawer",
-     0.744
+     null,
+     0.589
     ],
     "text_pred": "cabinet_door",
-    "auto_object": "drawer",
+    "auto_object": "cabinet_door",
     "asked_to_pick": false,
-    "object": "drawer",
+    "object": "cabinet_door",
     "plan": [
-     "empty_drawer",
-     "pull_out",
-     "align_wheels",
-     "push_in",
-     "test_drawer",
-     "refill"
+     "get_screwdriver",
+     "open_door",
+     "tighten_mounting_screws",
+     "adjust_side_screw",
+     "adjust_height",
+     "adjust_depth",
+     "close_and_check"
     ],
     "plan_valid": true,
-    "outcome": "drawer_runners"
+    "outcome": "cabinet_door"
    },
    "baseline": {
     "object": "cabinet_door",
     "outcome": "cabinet_door"
    },
-   "ai_ok": false,
+   "ai_ok": true,
    "baseline_ok": true
   },
   {
@@ -297,7 +298,7 @@
    "ai": {
     "photo_pred": [
      "chair_table",
-     0.921
+     0.932
     ],
     "text_pred": "chair_table",
     "auto_object": "chair_table",
@@ -368,7 +369,7 @@
    "ai": {
     "photo_pred": [
      "chair_table",
-     0.871
+     0.922
     ],
     "text_pred": "chair_table",
     "auto_object": "chair_table",
@@ -473,8 +474,8 @@
    },
    "ai": {
     "photo_pred": [
-     "drawer",
-     0.677
+     null,
+     0.596
     ],
     "text_pred": "drawer",
     "auto_object": "drawer",
@@ -548,8 +549,8 @@
    },
    "ai": {
     "photo_pred": [
-     "cabinet_door",
-     0.603
+     null,
+     0.502
     ],
     "text_pred": "drawer",
     "auto_object": "drawer",
@@ -663,7 +664,7 @@
    "ai": {
     "photo_pred": [
      "door_handle",
-     0.929
+     0.835
     ],
     "text_pred": null,
     "auto_object": "door_handle",

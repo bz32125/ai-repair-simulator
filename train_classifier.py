@@ -31,7 +31,7 @@ from PIL import Image, ImageOps
 
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 ROOT = Path(__file__).parent
-CLASSES = ["cabinet_door", "chair_table", "door_handle", "drawer"]
+CLASSES = ["cabinet_door", "chair_table", "door_handle", "drawer", "railing", "wall_socket"]
 SIZE = 224
 SEED = 42
 
@@ -72,6 +72,8 @@ def build_model(n_classes, weights="imagenet"):
     x = layers.RandomRotation(0.05)(x)
     x = layers.RandomZoom(0.15)(x)
     x = layers.RandomContrast(0.2)(x)
+    x = layers.RandomBrightness(0.2, value_range=(0, 255))(x)  # home photos: dim or bright rooms
+    x = layers.RandomTranslation(0.1, 0.1)(x)  # the object is not always in the centre
     x = base(x, training=False)
     x = layers.Dropout(0.3)(x)
     out = layers.Dense(n_classes, activation="softmax")(x)

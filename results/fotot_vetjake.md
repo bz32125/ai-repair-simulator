@@ -28,3 +28,20 @@
 1. Edhe 32 foto që të kemi 10 për objekt: cabinet_door +7, door_handle +8, chair_table +8, drawer +9.
 2. 10–20 foto "jashtë fushës" (priza, tuba, dritare, shkallë, mure) për një klasë të 5-të `other`, që modeli të mësojë të thotë "nuk e di".
 3. Pastaj: rritrajnim me një pjesë të fotove vetjake dhe testim në pjesën tjetër (`python train_classifier.py --extra-test test_vetjake`).
+
+## Përditësim: modeli me 6 klasa (2026-12-08, më vonë)
+U shtuan 2 klasa nga Open Images (CC BY 2.0): `railing` (49 foto parmakësh) dhe `wall_socket` (43 foto prizash/çelësash). Kapaku i gypave të ujit trajtohet si "derë dollapi" (i njëjti mekanizëm: mentesha + vida).
+Cross-validation 88.3% ± 4.3%, test i ngrirë 90.4% (66/73). Komanda: `python train_classifier.py --cv 5 --extra-test test_vetjake`.
+
+| Foto | Objekti i vërtetë | Modeli tha | Siguria | Rezultati |
+|---|---|---|---|---|
+| cabinet_door ×3 | derë dollapi | cabinet_door | — | ✅ ×3 |
+| chair_table ×2 | tavolinë / karrige | chair_table | — | ✅ ×2 |
+| door_handle/besnik_001 | dorezë në derë gri | cabinet_door | 0.90 | ❌ |
+| door_handle/besnik_002 | dorezë + bravë | door_handle | 0.46 | 🟡 e saktë, nën prag |
+| drawer/besnik_001 | sirtar i hapur | chair_table | 0.39 | ❌ nën prag: pyet përdoruesin |
+| railing/besnik_001 | parmak xhami | cabinet_door | 0.86 | ❌ |
+| wall_socket/besnik_001 | prizë në mur | drawer | 0.39 | ❌ nën prag |
+
+**Rezultati: 6/10 (60%).** Te fotot publike modeli bën 90%, te fotot e shtëpisë 60%: kjo quhet *domain shift* (ndryshim i domenit): fotot e Flickr-it nuk duken si fotot e telefonit në shtëpi.
+Zgjidhja: ~10 foto vetjake për çdo objekt te `dataset/<klasa>/vetjake/` dhe rritrajnim. Deri atëherë na mbrojnë hapi "A është ky objekti?" dhe porta e sigurisë (priza → gjithmonë mesazh sigurie).

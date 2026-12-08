@@ -114,6 +114,7 @@ TOOLS = {t["id"]: t for t in load("tools.json")["tools"]}
 CATS = load("categories.json")["categories"]
 SCENARIOS = planner.load_scenarios()
 OBJECTS = list(DIAG["objects"])
+ELECTRIC_CLASSES = {"wall_socket"}  # photo classes that always go to the safety message
 PRE = DIAG["pre_questions"]
 
 
@@ -435,6 +436,7 @@ with tab_ai:
             if manual_text.strip():
                 ss.manual.append({"kind": "text", "data": manual_text, "media_type": "text/plain", "name": "tekst"})
             photo_pred, ss.vision, ss.ai_error, ss.llm_answers = None, None, None, None
+            photo_electric = False
             ss.photo = (photo.getvalue(), photo.type) if photo is not None else None
             if photo is not None:
                 if AI_ON:
@@ -446,8 +448,10 @@ with tab_ai:
                         ss.ai_error = str(e)
                 if photo_pred is None:
                     obj, conf = photo_classifier.predict(photo)
+                    photo_electric = obj in ELECTRIC_CLASSES  # the photo model saw a socket/switch: safety first
                     photo_pred = (obj, conf) if obj in OBJECTS else None
-            unsafe = is_unsafe(text) or bool(ss.vision and ss.vision["involves_electricity_gas_or_water"])
+            unsafe = (is_unsafe(text) or bool(ss.vision and ss.vision["involves_electricity_gas_or_water"])
+                      or (photo is not None and photo_electric))
             if unsafe:
                 ss.stage = "unsafe"
             else:

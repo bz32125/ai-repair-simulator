@@ -72,6 +72,18 @@
         "title": "Wall Plugs - the most secure method in brick, plaster or concrete",
         "action": "drill_holes"
       }
+    ],
+    "railing_loose": [
+      {
+        "id": "JF_GPXp7AhM",
+        "title": "How To Fix Glass Railing brackets",
+        "action": "tighten_clamp"
+      },
+      {
+        "id": "r-Rl1p82FiY",
+        "title": "How to Fix a Loose Banister or handrail",
+        "action": "test_railing"
+      }
     ]
   }
 }

@@ -43,10 +43,10 @@ A detailed explanation of every AI step is in [docs/how_ai_works_sq.md](docs/how
 | A* vs BFS, states expanded (cabinet door) | **13 vs 38**, same plan length |
 | Unsafe actions in generated plans | 0 (tested) |
 | Automated tests | 55 passing |
-| Photo classifier, MobileNetV3-Small, frozen test set (55 unseen public photos) | **96.4%** (53/55; 95% CI ≈ 88–99%) |
-| Photo classifier, 5-fold cross-validation on the 208 training photos | **87.0% ± 5.0%** (the more realistic number) |
-| Photo classifier on the user's own phone photos | not measured yet (0 own photos) |
-| 20 frozen test cases, full system vs no-AI baseline | **18/20 vs 11/20** ([results/evaluation.md](results/evaluation.md)) |
+| Photo classifier, MobileNetV3-Small, 6 classes, frozen test set (73 unseen public photos) | **90.4%** (66/73) |
+| Photo classifier, 5-fold cross-validation on the 282 training photos | **88.3% ± 4.3%** (the more realistic number) |
+| Photo classifier on the user's own phone photos (test only, 10 photos) | **6/10** (domain shift, see [results/fotot_vetjake.md](results/fotot_vetjake.md)) |
+| 20 frozen test cases, full system vs no-AI baseline | **19/20 vs 11/20** ([results/evaluation.md](results/evaluation.md)) |
 | Text recognition on 40 unseen sentences written by another AI model (`python evaluate_text.py`) | **85%** TF-IDF vs 78% keyword baseline (not real users yet) |
 | Steps checked against manufacturer guides | 14 match, 3 missing steps added, 3 without a source ([docs/verifikimi_me_manualet.md](docs/verifikimi_me_manualet.md)) |
 
@@ -102,7 +102,7 @@ streamlit run baseline_app.py          # the no-AI baseline (pick object -> fixe
 - `planner.py` — BFS, A*, step checker (supervisor)
 - `text_recognizer.py` — TF-IDF recognizer and keyword baseline
 - `train_classifier.py`, `photo_classifier.py` — photo classifier (training and use); trained model in `models/`
-- `dataset/` — 263 public CC BY 2.0 photos (Open Images) + folders for own photos; sources in `dataset/photo_sources_publike.csv`
+- `dataset/` — 355 public CC BY 2.0 photos (6 classes) (Open Images) + folders for own photos; sources in `dataset/photo_sources_publike.csv`
 - `baseline/`, `baseline_app.py` — no-AI baseline (fixed checklists)
 - `evaluate.py`, `tests/test_cases.json`, `results/` — 20 frozen test cases and the comparison
 - `scenarios.json` — repair knowledge base: actions, preconditions, effects, safety rules (sq/en)

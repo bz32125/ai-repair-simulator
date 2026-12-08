@@ -100,6 +100,26 @@
       "object": "wall_shelf",
       "lang": "sq",
       "text": "duhet të shpoj murin për një raft"
+    },
+    {
+      "object": "railing",
+      "lang": "sq",
+      "text": "Xhami i shkallëve lëviz kur mbështetem"
+    },
+    {
+      "object": "railing",
+      "lang": "sq",
+      "text": "parmaku i shkallëve lëkundet"
+    },
+    {
+      "object": "railing",
+      "lang": "sq",
+      "text": "korrimanoja është lirshme"
+    },
+    {
+      "object": "railing",
+      "lang": "sq",
+      "text": "kapëset e xhamit te shkallët janë liruar"
     }
   ]
 }
