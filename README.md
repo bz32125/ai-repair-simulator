@@ -42,7 +42,7 @@ A detailed explanation of every AI step is in [docs/how_ai_works_sq.md](docs/how
 | Text recognition, TF-IDF (leave-one-out, 20 Albanian sentences) | **100%** (keyword baseline: 90%) |
 | A* vs BFS, states expanded (cabinet door) | **13 vs 38**, same plan length |
 | Unsafe actions in generated plans | 0 (tested) |
-| Automated tests | 49 passing |
+| Automated tests | 51 passing |
 | Photo classifier, MobileNetV3-Small, frozen test set (55 unseen public photos) | **96.4%** (53/55; 95% CI ≈ 88–99%) |
 | Photo classifier, 5-fold cross-validation on the 208 training photos | **87.0% ± 5.0%** (the more realistic number) |
 | Photo classifier on the user's own phone photos | not measured yet (0 own photos) |
@@ -60,6 +60,8 @@ A detailed explanation of every AI step is in [docs/how_ai_works_sq.md](docs/how
 - **General problems get an AI search:** when the object is not one of ours or the case is not in the assistant, the user can press
   🔎 *Kërko me IA*: Claude searches the web and answers in Albanian with the links it used. Without an API key the app shows the
   library results and ready search links (YouTube, iFixit, Google). The safety gate runs first.
+- **The user confirms the object (besnik's request):** after the photo/text recognition the app asks "E njoha objektin: X. A është ky?"
+  with the confidence; only after "Po" do the diagnostic questions start; "Jo" opens the list of objects.
 - **"Focus on hyperloop" (unclear note):** read as *hyperlinks*: every step, guide and AI answer links to its source.
   To confirm with the professor.
 

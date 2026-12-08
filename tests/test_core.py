@@ -92,12 +92,28 @@ class RecognizerTests(unittest.TestCase):
 
 
 class AppTests(unittest.TestCase):
-    def run_app(self, lang, text):
+    def run_app(self, lang, text, confirm=True):
         from streamlit.testing.v1 import AppTest
         at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
         at.chat_input[0].set_value(text).run()
         self.assertFalse(at.exception)
+        if confirm and any(b.key == "confirm_yes" for b in at.button):  # "Is this the object?" -> yes
+            at.button(key="confirm_yes").click().run()
+            self.assertFalse(at.exception)
         return at
+
+    def test_object_is_confirmed_before_the_questions(self):
+        at = self.run_app("sq", "Sirtari ka dalë nga shinat", confirm=False)
+        self.assertIn("Sirtar", " ".join(m.value for m in at.markdown))
+        self.assertFalse([b for b in at.button if b.key and b.key.startswith("pre_")])  # no questions yet
+        at.button(key="confirm_yes").click().run()
+        self.assertTrue([b for b in at.button if b.key and b.key.startswith("pre_")])
+
+    def test_wrong_object_goes_to_the_list(self):
+        at = self.run_app("sq", "Sirtari ka dalë nga shinat", confirm=False)
+        at.button(key="confirm_no").click().run()
+        self.assertFalse(at.exception)
+        self.assertTrue([b for b in at.button if b.key and b.key.startswith("pick_")])
 
     def test_safety_gate(self):
         for lang, text in [("sq", "teli i prizës nuk ka rrymë"), ("sq", "bojleri nuk ndizet, a ta hap?")]:
@@ -150,6 +166,7 @@ class AppTests(unittest.TestCase):
                   "Safety: fix the chest to the wall with the safety brackets.")
         at.text_area[0].set_value(manual).run()
         at.chat_input[0].set_value("Sirtari ka dalë nga shinat").run()
+        at.button(key="confirm_yes").click().run()
         for key in ["pre_0_no", "pre_1_no", "ans_3_0"]:
             at.button(key=key).click().run()
         self.assertFalse(at.exception)

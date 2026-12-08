@@ -79,6 +79,9 @@ U = {
         "advanced": "⚙️ Cilësime të avancuara", "glossary": "📖 Fjalorth: shqip → maqedonisht",
         "glossary_intro": "Shumë pjesë dhe mjete i njohim më shumë me emrin maqedonas. Në aplikacion, emri maqedonas del në kllapa.",
         "manual_more": "📘 Shto manualin e prodhuesit (opsionale)",
+        "confirm_q": "E njoha objektin: **{obj}**. A është ky?", "confirm_conf": "Sa i sigurt jam: {p:.0%} (nga {src})",
+        "confirm_yes": "✅ Po, është ky", "confirm_no": "❌ Jo, është tjetër", "confirm_say": "E njoha: {obj}. A është ky objekti?",
+        "src_names": {"text": "teksti", "photo": "foto"},
         "prechecks": "✅ Para se të fillosh, kontrollo:", "check": "Kontroll", "check_ok": "Mirë, vazhdo me hapin tjetër.",
         "check_wait": "Përgjigju pyetjes së kontrollit që hapi të llogaritet i kryer.",
         "media_title": "🎬 Material multimedial dhe burimet", "example_photo": "Shembull: si duket objekti",
@@ -427,7 +430,7 @@ with tab_ai:
                 confident = best is not None and dist[best] >= 0.35
                 ss.obj = best if confident else None
                 ss.node = DIAG["objects"][best]["tree"] if confident else None
-                ss.stage = "diagnose" if confident else "pick"
+                ss.stage = "confirm" if confident else "pick"  # the user confirms the object first
             st.rerun()
 
     if "text" in ss:
@@ -441,6 +444,31 @@ with tab_ai:
             st.error(glossary.annotate(DIAG["unsafe_message"][lang]))
             speak(DIAG["unsafe_message"][lang], lang, U["say"], autoplay=True)
         st.button(U["restart"], on_click=reset, type="primary")
+
+    elif ss.stage == "confirm":  # human in the loop: the user confirms the recognized object before any question
+        obj = DIAG["objects"][ss.obj]
+        with st.chat_message("assistant"):
+            if ss.get("photo"):
+                st.image(ss.photo[0], width=220)
+            st.markdown(U["confirm_q"].format(obj=glossary.annotate(obj["name"][lang])))
+            agg = ss.get("agg") or {}
+            if agg.get("combined"):
+                src = " + ".join(U["src_names"][x] for x in agg.get("used", []))
+                st.caption(U["confirm_conf"].format(p=agg["combined"][ss.obj], src=src))
+            speak(U["confirm_say"].format(obj=obj["name"][lang]), lang, U["say"], autoplay=True)
+            c1, c2 = st.columns(2)
+            choice = 0 if c1.button(U["confirm_yes"], key="confirm_yes", type="primary") else None
+            if c2.button(U["confirm_no"], key="confirm_no"):
+                choice = 1
+            if choice is None:
+                choice = voice_pick("mic_confirm", [U["confirm_yes"], U["confirm_no"]], yes_no=True)
+            voice_feedback()
+            if choice == 0:
+                ss.stage = "diagnose"
+                st.rerun()
+            if choice == 1:
+                ss.obj, ss.node, ss.stage = None, None, "pick"
+                st.rerun()
 
     elif ss.stage == "pick":
         with st.chat_message("assistant"):
