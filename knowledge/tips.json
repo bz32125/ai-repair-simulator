@@ -72,6 +72,198 @@
         "sq": "Ngjit një letër të palosur (si xhep) poshtë vendit ku shpon; pluhuri bie aty. Para se të shposh, kontrollo murin me detektor për kabllo dhe tuba."
       },
       "source": "To be verified"
+    },
+    {
+      "id": "swollen_battery",
+      "category": "elektronike",
+      "kind": "safety",
+      "title": {
+        "sq": "Bateria e fryrë (telefon, laptop)"
+      },
+      "body": {
+        "sq": "Nëse ekrani ose kapaku po ngrihet, ose pajisja nuk rri drejt në tavolinë, bateria mund të jetë fryrë. Mos e karko, mos e shtyp, mos e shpo dhe mos e hap vetë. Fike, mbaje larg gjërave që digjen dhe dërgoje te servisi ose te pika e riciklimit të baterive."
+      },
+      "source": "[iFixit: What to do with a swollen battery](https://www.ifixit.com/Wiki/What_to_do_with_a_swollen_battery)"
+    },
+    {
+      "id": "wet_phone_no_rice",
+      "category": "elektronike",
+      "kind": "trick",
+      "title": {
+        "sq": "Telefoni ra në ujë: pa oriz"
+      },
+      "body": {
+        "sq": "Fike menjëherë dhe mos e karko. Fshije, ktheje me portin (vrimën e karikuesit) poshtë dhe trokit lehtë që të dalë uji. Lëre të thahet në ajër, në vend me ventilim. Mos e fut në oriz: kokrrat e vogla mund të hyjnë brenda në port. Mos e thaj me fen të nxehtë."
+      },
+      "source": "[MacRumors: Apple says don't put a wet iPhone in rice](https://www.macrumors.com/how-to/do-not-put-wet-iphone-in-rice/)"
+    },
+    {
+      "id": "keyboard_spill",
+      "category": "elektronike",
+      "kind": "trick",
+      "title": {
+        "sq": "Derdhe lëng mbi tastierë"
+      },
+      "body": {
+        "sq": "Fike ose shkëpute menjëherë. Ktheje tastierën përmbys që të dalë lëngu dhe fshije. Lëre të thahet të paktën 24 orë para se ta ndezësh. Te laptopi: fike dhe hiqe karikuesin menjëherë, pastaj ktheje përmbys në formë 'V'."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
+    },
+    {
+      "id": "charging_port_clean",
+      "category": "elektronike",
+      "kind": "trick",
+      "title": {
+        "sq": "Telefoni s'karikohet mirë: pastro portin"
+      },
+      "body": {
+        "sq": "Shpesh porti mbushet me pluhur nga xhepi. Fike telefonin dhe pastroje lehtë me një dhëmbëz druri ose plastike. Mos përdor gjilpërë ose metal: mund ta dëmtojë kontaktet."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
+    },
+    {
+      "id": "laptop_overheat",
+      "category": "elektronike",
+      "kind": "trick",
+      "title": {
+        "sq": "Laptopi nxehet shumë"
+      },
+      "body": {
+        "sq": "Mos e mbaj mbi jastëk ose shtrat: i zë vrimat e ajrit. Pastro vrimat e ventilimit me ajër të kompresuar (fryj me shkurtime të vogla, me laptopin të fikur). Nëse ventilatori bën zhurmë të fortë, mund të duhet pastrim nga brenda në servis."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
+    },
+    {
+      "id": "outdoor_tap_winter",
+      "category": "jashte",
+      "kind": "safety",
+      "title": {
+        "sq": "Rubineti i jashtëm para dimrit"
+      },
+      "body": {
+        "sq": "Para ngricave mbyll valvulën e ujit që shkon te rubineti i oborrit dhe zbraze rubinetin. Uji që ngrin në tub zgjerohet dhe mund ta plasë tubin. Nëse s'e di ku është valvula, pyet hidraulikun."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
+    },
+    {
+      "id": "gate_hinge_rust",
+      "category": "jashte",
+      "kind": "trick",
+      "title": {
+        "sq": "Menteshat e portës së oborrit ndryshken"
+      },
+      "body": {
+        "sq": "Pastro ndryshkun me furçë teli, fshije pluhurin, hidh vaj lubrifikues dhe pastaj lyeje me bojë kundër ndryshkut. Përsërite çdo vjeshtë."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
+    },
+    {
+      "id": "outdoor_stainless_screws",
+      "category": "jashte",
+      "kind": "trick",
+      "title": {
+        "sq": "Vida për jashtë: inoks"
+      },
+      "body": {
+        "sq": "Për gardh, ballkon ose mobilje oborri përdor vida inoks (çelik inox) ose të galvanizuara. Vidat e zakonshme ndryshken shpejt dhe lënë njolla në dru."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
+    },
+    {
+      "id": "balcony_drain",
+      "category": "jashte",
+      "kind": "trick",
+      "title": {
+        "sq": "Ballkoni mban ujë"
+      },
+      "body": {
+        "sq": "Kontrollo vrimat e kullimit të ballkonit dhe pastroji nga gjethet dhe dheu, sidomos në vjeshtë. Uji që qëndron dëmton pllakat dhe murin poshtë."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
+    },
+    {
+      "id": "sticky_wood_drawer",
+      "category": "mobilje",
+      "kind": "trick",
+      "title": {
+        "sq": "Sirtari i drurit ngec"
+      },
+      "body": {
+        "sq": "Hiqe sirtarin dhe fërko një qiri ose copë sapuni të thatë mbi shinat e drurit, aty ku fërkohen. Sirtari rrëshqet më lehtë. Për shina metalike përdor silikon spray, jo vaj."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
+    },
+    {
+      "id": "felt_pads",
+      "category": "mobilje",
+      "kind": "trick",
+      "title": {
+        "sq": "Karriget gërvishtin dyshemenë"
+      },
+      "body": {
+        "sq": "Ngjit ndjesa (felt pads) nën këmbët e karrigeve dhe tavolinave. Ndërroji kur të konsumohen ose të mbushen me pluhur."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
+    },
+    {
+      "id": "door_rubs_frame",
+      "category": "brenda",
+      "kind": "trick",
+      "title": {
+        "sq": "Dera fërkohet te korniza lart"
+      },
+      "body": {
+        "sq": "Shpesh mjafton të shtrëngosh vidat e menteshës së sipërme, ato në kornizë. Nëse vida rrotullohet pa u kapur, vendos një vidë pak më të gjatë që kapet në dru më thellë."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
+    },
+    {
+      "id": "handle_grub_screw",
+      "category": "brenda",
+      "kind": "trick",
+      "title": {
+        "sq": "Doreza e derës bie ose rrotullohet"
+      },
+      "body": {
+        "sq": "Shumë doreza kanë një vidë të vogël Imbus në anë ose poshtë dorezës. Shtrëngoje me çelës Imbus të vogël. Kjo zakonisht mjafton para se të hapësh tërë mekanizmin."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
+    },
+    {
+      "id": "right_screwdriver_size",
+      "category": "mjete",
+      "kind": "trick",
+      "title": {
+        "sq": "Kaçavida e madhësisë së duhur"
+      },
+      "body": {
+        "sq": "Kaçavida duhet ta mbushë plotësisht kokën e vidës. Për vida kryq, PH2 është më e zakonshmja, ndërsa PH1 është për vida të vogla. Me kaçavidë të gabuar e ha kokën e vidës."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
+    },
+    {
+      "id": "drill_tiles_tape",
+      "category": "mjete",
+      "kind": "trick",
+      "title": {
+        "sq": "Shpimi në pllaka pa u plasaritur"
+      },
+      "body": {
+        "sq": "Ngjit shirit letre (masking tape) ku do të shposh, që maja të mos rrëshqasë. Fillo ngadalë, pa goditje (funksioni 'hammer' i fikur), me majë për pllaka ose xham."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
+    },
+    {
+      "id": "breaker_keeps_tripping",
+      "category": "elektrike",
+      "kind": "safety",
+      "title": {
+        "sq": "Siguresa bie vazhdimisht"
+      },
+      "body": {
+        "sq": "Kjo është shenjë mbrojtjeje: diçka është e mbingarkuar ose ka defekt. Mos e mbaj me forcë dhe mos e zëvendëso me siguresë më të madhe. Shkëpute pajisjen e fundit që e ndeze. Nëse bie përsëri edhe pa të, thirr elektricistin."
+      },
+      "source": "Praktikë e zakonshme e mjeshtërve; për t'u verifikuar"
     }
   ]
 }

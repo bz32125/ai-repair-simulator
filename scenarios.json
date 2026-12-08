@@ -600,6 +600,10 @@
       "prechecks_sq": [
         "A e di çfarë muri është (beton, tullë apo gips-karton)?",
         "A e ke kontrolluar që nuk ka prizë apo çelës drite mbi/poshtë vendit?"
+      ],
+      "sources": [
+        "https://www.diy.com/ideas-advice/how-to-fit-wall-plugs/CC_npcart_400142.art",
+        "https://www.wickes.co.uk/how-to-guides/decorating/put-up-a-shelf"
       ]
     },
     {
@@ -1181,6 +1185,9 @@
       "prechecks_sq": [
         "A e ke mbyllur shkallën që të mos kalojë njeri ndërsa punon?",
         "A ke dikë që të ndihmon ta mbajë xhamin?"
+      ],
+      "sources": [
+        "https://www.dciron.co.uk/cdn/shop/files/Glass_Clamp_Installation_Guide.pdf"
       ]
     },
     {
@@ -1316,6 +1323,10 @@
       "prechecks_sq": [
         "A e di ku është kutia e siguresave?",
         "A ke tester pa kontakt (tester për rrymë)?"
+      ],
+      "sources": [
+        "https://www.ifixit.com/Guide/Electric+Outlet+Cover+Replacement/139009",
+        "https://www.homesandgardens.com/solved/how-to-fix-loose-outlets"
       ]
     }
   ]
