@@ -14,6 +14,7 @@ The safety gate (rules) in app.py runs before this, exactly as for the main assi
 """
 from __future__ import annotations
 
+import ifixit
 import llm
 import media
 import translate
@@ -69,7 +70,8 @@ def web_answer(question: str, api_key: str | None = None, query_en: str | None =
     return _parse(response)
 
 
-def search(question: str, api_key: str | None = None, use_ai: bool = True, index=None) -> dict:
+def search(question: str, api_key: str | None = None, use_ai: bool = True, index=None,
+           use_ifixit: bool = True) -> dict:
     """Everything the app shows for a general question.
 
     The question is first translated into English (translate.py): YouTube, iFixit and the AI web
@@ -82,6 +84,7 @@ def search(question: str, api_key: str | None = None, use_ai: bool = True, index
     result = {"local": (index or media.MediaIndex()).search(question, k=4),
               "links": media.fallback_links(question, query_en),
               "query_en": query_en, "translated_by": how,
+              "ifixit": ifixit.search_guides(query_en) if use_ifixit else [],
               "answer": None, "sources": [], "error": None, "mode": "local"}
     if use_ai and available(api_key):
         try:

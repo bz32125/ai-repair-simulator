@@ -160,3 +160,30 @@ class TranslateTest(unittest.TestCase):
         self.assertIn("how+to+repair+a+keyboard", links[0]["url"])
         self.assertIn("keyboard", links[1]["url"])
         self.assertIn("tastiera", links[3]["url"])  # Google keeps the user's own words
+
+
+class IfixitTest(unittest.TestCase):
+    SAMPLE = {"results": [
+        {"dataType": "guide", "guideid": 1, "title": "Keyboard Key Replacement", "url": "https://www.ifixit.com/Guide/x/1",
+         "image": {"thumbnail": "t.jpg", "standard": "s.jpg"}, "difficulty": "Easy", "summary": "Replace a key"},
+        {"dataType": "wiki", "title": "Keyboard", "url": "https://www.ifixit.com/Device/Keyboard"}]}
+
+    def test_only_guides_with_link_photo_and_difficulty(self):
+        import ifixit
+        guides = ifixit.parse_results(self.SAMPLE)
+        self.assertEqual(len(guides), 1)
+        self.assertEqual(guides[0]["thumb"], "s.jpg")
+        self.assertEqual(guides[0]["difficulty"], "e lehtë")
+
+    def test_offline_gives_empty_list(self):
+        import ifixit
+        with mock.patch.object(ifixit, "_get", side_effect=OSError("offline")):
+            self.assertEqual(ifixit.search_guides("keyboard key"), [])
+
+    def test_search_uses_the_english_query(self):
+        import ifixit
+        with mock.patch.object(ifixit, "_get", return_value=self.SAMPLE) as get, \
+             mock.patch.object(ai_search.translate, "to_english", return_value=("replace keyboard key", "google")):
+            res = ai_search.search("si vendoset nje tast", use_ai=False)
+        self.assertIn("replace%20keyboard%20key", get.call_args[0][0])
+        self.assertEqual(res["ifixit"][0]["title"], "Keyboard Key Replacement")

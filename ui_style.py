@@ -119,6 +119,19 @@ def video_cards(videos):
                      unsafe_allow_html=True)
 
 
+def guide_cards(guides):
+    """iFixit guides: photo, title and difficulty, each a link to the full guide on iFixit."""
+    cols = st.columns(min(len(guides), 3))
+    for col, g in zip(cols, guides[:3]):
+        url, title = html.escape(g["url"], quote=True), html.escape(g["title"])
+        img = (f'<img src="{html.escape(g["thumb"], quote=True)}" alt="{title}" '
+               'style="width:100%;border-radius:12px;border:1px solid #EAD3B2">') if g.get("thumb") else ""
+        diff = f'<div style="font-size:.8rem;opacity:.75">Vështirësia: {html.escape(g["difficulty"])}</div>' if g.get("difficulty") else ""
+        col.markdown(f'<a href="{url}" target="_blank" rel="noopener">{img}</a>'
+                     f'<div style="font-size:.9rem;margin-top:.3rem"><a href="{url}" target="_blank" rel="noopener">🔧 {title}</a></div>{diff}',
+                     unsafe_allow_html=True)
+
+
 def chips(items):
     inner = "".join(f'<span class="chip">🧰 {html.escape(i)}</span>' for i in items)
     st.markdown(f'<div class="chips">{inner}</div>', unsafe_allow_html=True)

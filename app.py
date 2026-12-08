@@ -92,6 +92,8 @@ U = {
         "search_local": "Nga libraria e aplikacionit", "search_links": "Kërko vetë në internet",
         "search_ai": "🤖 Përgjigja e IA-së (nga interneti)", "search_ai_src": "Burimet që përdori IA-ja",
         "search_no_ai": "Kërkimi me IA në internet është joaktiv (pa API key). Po të tregoj librarinë dhe linqet e kërkimit.",
+        "search_ifixit": "🔧 Udhëzues nga iFixit (hap pas hapi, me foto)",
+        "ifixit_credit": "Udhëzuesit janë të iFixit.com, me licencë CC BY-NC-SA 3.0. Kliko për hapat e plotë.",
         "search_en": "🔤 Kërkova në anglisht (ka më shumë udhëzues): *{q}*",
         "search_none": "Nuk gjeta asgjë në librari për këtë problem.",
         "search_try_links": "Libraria jonë ka vetëm riparimet e aplikacionit. Provo këto linqe (me API key, IA kërkon vetë në internet):", "search_ai_btn": "🔎 Nuk është asnjë nga këto: kërko me IA",
@@ -217,6 +219,10 @@ def show_search(question, use_ai=True):
             st.warning(f"{U['error']}: {res['error']}")
         elif DEV:
             st.caption(U["search_no_ai"])
+    if res.get("ifixit"):  # live guides from iFixit (electronics and more), with credit and licence
+        st.markdown(f"**{U['search_ifixit']}**")
+        ui_style.guide_cards(res["ifixit"])
+        st.caption(U["ifixit_credit"])
     if not res["local"]:  # nothing of ours fits: say so and put the internet links first
         st.info(U["search_none"] + ("" if res["answer"] else " " + U["search_try_links"]))
         st.markdown(link_line(res["links"]))
