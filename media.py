@@ -132,8 +132,15 @@ STOP = {"nuk", "eshte", "është", "kam", "ka", "kemi", "nje", "një", "per", "p
         "how", "the", "fix", "repair", "and", "with", "what", "cka", "çka", "pse", "ku", "mua", "im", "ime", "tim"}
 
 
+# Generic repair verbs ("vendoset", "riparohet", "rregullohet"): they appear in almost every title, so alone
+# they made "si riparohet tastiera" match IKEA furniture. Removed by prefix, so every verb form goes.
+GENERIC = ("vendos", "ripar", "rregull", "ndreq", "ndrequ", "hiq", "install", "ne", "në", "mbi", "nje", "një")
+
+
 def content_words(text: str) -> str:
-    return " ".join(w for w in text.split() if w.lower().strip(".,!?;:") not in STOP)
+    words = (w.lower().strip(".,!?;:()\"'") for w in text.split())
+    return " ".join(w for w in words if w and w not in STOP and not any(w == g or (len(g) > 3 and w.startswith(g))
+                                                                    for g in GENERIC))
 
 
 class MediaIndex:

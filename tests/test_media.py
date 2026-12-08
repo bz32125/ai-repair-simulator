@@ -120,3 +120,10 @@ class AiSearchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GenericWordsTest(unittest.TestCase):
+    def test_generic_verbs_do_not_match_unrelated_items(self):
+        ix = media.MediaIndex()
+        self.assertEqual(ix.search("si vendoset nje tast ne tastiere, si riparohet tastiera"), [])
+        self.assertTrue(ix.search("si vendoset raftin ne mur"))  # the object word still matches
