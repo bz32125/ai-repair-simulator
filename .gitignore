@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 # the trained model (models/classifier.keras, ~4 MB) is committed so the app works after git pull
 models/*.pt
+test_vetjake/

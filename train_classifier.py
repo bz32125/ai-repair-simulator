@@ -27,7 +27,7 @@ import os
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 ROOT = Path(__file__).parent
@@ -50,7 +50,7 @@ def list_photos(data_dir):
 
 
 def load_image(path):
-    im = Image.open(path).convert("RGB")
+    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")  # phone photos: honour the EXIF rotation
     im = im.resize((SIZE, SIZE), Image.BILINEAR)  # the whole photo, slightly squeezed: no part is cut off
     return np.asarray(im, dtype=np.float32)  # 0..255, MobileNetV3 in Keras rescales inside the model
 

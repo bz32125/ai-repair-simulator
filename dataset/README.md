@@ -26,7 +26,7 @@ prandaj fotot e testit nuk lëvizin kurrë, edhe kur shtohen foto të reja. Mode
 ## Kufizimet (sinqerisht)
 - Fotot publike janë kryesisht nga SHBA/Europa Perëndimore dhe shpesh mobilje antike ose dyqane; nuk ngjajnë gjithmonë me banesat tona.
 - `cabinet_door` dhe `drawer` ngatërrohen lehtë (shumë komo kanë edhe dyer edhe sirtarë): 2 gabimet e testit janë pikërisht këto.
-- Ende **0 foto vetjake**. Saktësia në foto të bëra me telefon në shtëpi mund të jetë më e ulët; duhet matur (shih më poshtë).
+- **2026-12-08: 11 foto vetjake të para** (8 të 4 objekteve + 3 jashtë fushës), përdorur vetëm si test: 6/8 të sakta, shih [results/fotot_vetjake.md](../results/fotot_vetjake.md). Fotot nuk janë në repo (repo është publik), por te Besniku dhe te dosja e projektit. Saktësia në foto të bëra me telefon në shtëpi mund të jetë më e ulët; duhet matur (shih më poshtë).
 
 ## Fotot vetjake që mungojnë
 - **Minimumi: 20 foto për objekt (80 gjithsej)**, ideal 30 (120): 10–20 në `dataset/<klasa>/vetjake/` për trajnim
