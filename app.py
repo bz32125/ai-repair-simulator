@@ -50,7 +50,10 @@ U = {
         "menu": "Menyja", "home": "🏠 Kreu",
         "home_title": "Rregulloje vetë, hap pas hapi",
         "home_sub": "Përshkruaje problemin ose ngarko një foto: IA e njeh objektin, të pyet çka ka ndodhur dhe të jep hapat, mjetet dhe videot.",
-        "home_cta": "🔧 Fillo riparimin", "tile_open": "Hape →", "home_what": "Çfarë do të rregullosh?",
+        "home_cta": "🔧 Fillo riparimin", "tile_open": "Hape →", "tabs_home": "🛋️ Shtëpia", "tile_home": "Dyer, sirtarë, karrige, parmakë… dhe udhëzues iFixit për shtëpinë",
+        "home_intro": "Riparimet e shtëpisë në një vend: objektet që i njeh IA jonë dhe udhëzuesit e iFixit për gjëra të tjera të shtëpisë.",
+        "home_ours": "Objektet që i njeh asistenti ynë", "home_obj_desc": "Pyetje sqaruese → hapat, mjetet dhe videot",
+        "home_obj_btn": "Fillo →", "home_more": "Më shumë për shtëpinë (udhëzues nga iFixit)", "home_what": "Çfarë do të rregullosh?",
         "tile_ai": "Foto + përshkrim → pyetje → hapat e riparimit", "tile_search": "Video, foto dhe udhëzues për çdo problem",
         "tile_tech": "Telefon, laptop, konzolë, pajisje shtëpiake (iFixit)", "tile_man": "Pyet manualin e pajisjes sate",
         "tile_tips": "Truke të vogla dhe rregulla sigurie", "tile_cats": "Mobilje, brenda, jashtë, elektrike…",
@@ -139,6 +142,8 @@ TOOLS = {t["id"]: t for t in load("tools.json")["tools"]}
 CATS = load("categories.json")["categories"]
 SCENARIOS = planner.load_scenarios()
 OBJECTS = list(DIAG["objects"])
+OBJ_ICON = {"door_handle": "🚪", "cabinet_door": "🗄️", "chair_table": "🪑", "drawer": "🗃️", "wall_shelf": "📚",
+            "railing": "🪜", "wall_socket": "🔌"}
 SOCKET = "wall_socket"  # the only electrical object: cover screw only, its own tree checks for danger first
 PRE = DIAG["pre_questions"]
 
@@ -196,7 +201,7 @@ def close_guide(title, where):
     st.session_state["tech_success"] = (where, title)
     st.session_state.pop("ifx_open", None)
     for k in list(st.session_state):
-        if isinstance(k, str) and (k.startswith(("tech_l", "tech_g_", "tech_failed_"))):
+        if isinstance(k, str) and (k.startswith(("tech_l", "tech_g_", "tech_failed_", "home_l", "home_g_"))):
             del st.session_state[k]
     st.session_state["tech_top"] = None
 
@@ -209,7 +214,7 @@ def show_success(where):
         st.balloons()
 
 
-def show_ifixit_guide(guideid, like=None, top=None):
+def show_ifixit_guide(guideid, like=None, top=None, where=None):
     """An iFixit guide inside our app: safety first, tools as photo links, steps with photos, credit."""
     try:
         with st.spinner("📖 …"):
@@ -243,7 +248,7 @@ def show_ifixit_guide(guideid, like=None, top=None):
                 col.image(img, width="stretch")
     ui_style.question(U["tech_done"])
     c1, c2 = st.columns(2)
-    c1.button(DIAG["yes_no"][0][lang], key=f"tech_yes_{guideid}", type="primary", on_click=close_guide, args=(g["title"], like or "tech"))
+    c1.button(DIAG["yes_no"][0][lang], key=f"tech_yes_{guideid}", type="primary", on_click=close_guide, args=(g["title"], where or like or ("home" if top == "Household" else "tech")))
     if c2.button(DIAG["yes_no"][1][lang], key=f"tech_no_{guideid}") or st.session_state.get(f"tech_failed_{guideid}"):
         st.session_state[f"tech_failed_{guideid}"] = True
         st.info(U["tech_not_fixed"])
@@ -522,7 +527,8 @@ if DEV and VOICE_OUT:
 # Every section is its own page (like the category pages of a repair website). The menu is in the
 # sidebar (☰ opens/closes it); the home page shows the same sections as tiles.
 PAGES = {  # id: (tab label, short description for the home tile)
-    "ai": (U["tabs"][0], U["tile_ai"]), "search": (U["tabs"][1], U["tile_search"]),
+    "ai": (U["tabs"][0], U["tile_ai"]), "home_repairs": (U["tabs_home"], U["tile_home"]),
+    "search": (U["tabs"][1], U["tile_search"]),
     "tech": (U["tabs"][2], U["tile_tech"]), "man": (U["tabs"][3], U["tile_man"]),
     "tips": (U["tabs"][4], U["tile_tips"]), "cats": (U["tabs"][5], U["tile_cats"]),
     "tools": (U["tabs"][6], U["tile_tools"]),
@@ -868,37 +874,64 @@ if show("search"):
         show_search(sq)
 
 # ---------------------------------------------------------------- technology: iFixit guides
+def ifixit_browser(top, prefix):
+    """iFixit drill-down: category -> sub-category … -> guide -> the guide's steps in our app."""
+    name, node = top, None
+    for level in range(5):  # Phone -> iPhone -> iPhone 12 -> ...
+        try:
+            node = tech_category(name)
+        except Exception:  # noqa: BLE001
+            st.warning(U["tech_offline"])
+            st.markdown(f"[iFixit: {name}](https://www.ifixit.com/Device/{name.replace(' ', '_')})")
+            return
+        if not node["children"]:
+            break
+        sub = st.selectbox(U["tech_level"].format(name=node["title"] or name), node["children"], index=None,
+                           placeholder=U["tech_choose"], key=f"{prefix}l{level}_{name}")
+        if not sub:
+            break
+        name = sub
+    if node["guides"]:
+        titles = {g["guideid"]: g["title"] for g in node["guides"]}
+        gid = st.selectbox(U["tech_guide"], list(titles), index=None, format_func=titles.get,
+                           placeholder=U["tech_choose"], key=f"{prefix}g_{name}")
+        if gid:
+            show_ifixit_guide(gid, top=top)
+    elif not node["children"]:
+        st.info(U["tech_none"])
+
+
+def start_object(oid):
+    """'Fillo' on one of our own objects: open the assistant at its first question, without typing."""
+    reset()
+    ss = st.session_state
+    ss.text, ss.path, ss.pre, ss.tools_ok, ss.manual, ss.photo = DIAG["objects"][oid]["name"][lang], [], 0, None, [], None
+    ss.vision, ss.ai_error, ss.llm_answers = None, None, None
+    ss.obj, ss.node, ss.stage = oid, DIAG["objects"][oid]["tree"], "diagnose"
+    go("ai")
+
+
+if show("home_repairs"):
+    ui_style.section(U["tabs_home"], U["home_intro"])
+    ui_style.divider_title(U["home_ours"])
+    objs = list(DIAG["objects"].items())
+    for row in range(0, len(objs), 3):
+        cols = st.columns(3)
+        for col, (oid, obj) in zip(cols, objs[row:row + 3]):
+            with col:
+                ui_style.tile(f"obj_{oid}", OBJ_ICON.get(oid, "🔧"), obj["name"][lang], U["home_obj_desc"],
+                              U["home_obj_btn"], start_object, (oid,))
+    ui_style.divider_title(U["home_more"])
+    show_success("home")
+    ifixit_browser("Household", "home_")
+
 if show("tech"):
     ui_style.section(U["tabs"][2], U["tech_intro"])
     show_success("tech")
-    top = st.selectbox(U["tech_top"], list(ifixit.TOP), index=None, format_func=ifixit.TOP.get,
-                       placeholder=U["tech_choose"], key="tech_top")
+    top = st.selectbox(U["tech_top"], [t for t in ifixit.TOP if t != "Household"], index=None,
+                       format_func=ifixit.TOP.get, placeholder=U["tech_choose"], key="tech_top")
     if top:
-        name, node = top, None
-        for level in range(5):  # Phone -> iPhone -> iPhone 12 -> ...
-            try:
-                node = tech_category(name)
-            except Exception:  # noqa: BLE001
-                st.warning(U["tech_offline"])
-                st.markdown(f"[iFixit: {name}](https://www.ifixit.com/Device/{name.replace(' ', '_')})")
-                node = None
-                break
-            if not node["children"]:
-                break
-            sub = st.selectbox(U["tech_level"].format(name=node["title"] or name), node["children"], index=None,
-                               placeholder=U["tech_choose"], key=f"tech_l{level}_{name}")
-            if not sub:
-                break
-            name = sub
-        if node is not None:
-            if node["guides"]:
-                titles = {g["guideid"]: g["title"] for g in node["guides"]}
-                gid = st.selectbox(U["tech_guide"], list(titles), index=None, format_func=titles.get,
-                                   placeholder=U["tech_choose"], key=f"tech_g_{name}")
-                if gid:
-                    show_ifixit_guide(gid, top=top)
-            elif not node["children"]:
-                st.info(U["tech_none"])
+        ifixit_browser(top, "tech_")
 
 # ---------------------------------------------------------------- manuals (RAG)
 if show("man"):

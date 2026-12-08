@@ -28,14 +28,16 @@ a {{ color: {NAVY_2}; }}
 /* header: Streamlit's own top bar becomes the navy site header; the ☰ button (open/close menu) is orange */
 header[data-testid="stHeader"] {{ background: {NAVY}; height: 3.6rem; box-shadow: 0 2px 10px rgba(20,33,61,.25); }}
 header[data-testid="stHeader"] * {{ color: #fff; }}
-.site-header {{ position: fixed; top: 0; left: 0; right: 0; height: 3.6rem; z-index: 999991; pointer-events: none;
-        display: flex; align-items: center; gap: 1rem; padding-left: 4.2rem; color: #fff; }}
-.site-header .brand {{ font-weight: 800; font-size: 1.25rem; letter-spacing: .2px; }}
-.site-header .tag {{ font-size: .85rem; opacity: .75; }}
-@media (max-width: 640px) {{ .site-header .tag {{ display: none; }} }}
-/* when the menu is open, the brand moves right of it */
-@media (min-width: 900px) {{
-  .stApp:has(section[data-testid="stSidebar"][data-collapsed="false"]) .site-header {{ padding-left: calc(var(--sbw, 300px) + 1.6rem); }}
+/* the name sits in the middle of the bar, so it never covers the ☰ button (left) or the open menu */
+.site-header {{ position: fixed; top: 0; left: 50%; transform: translateX(-50%); height: 3.6rem; z-index: 999991;
+        pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        color: #fff; white-space: nowrap; }}
+.site-header .brand {{ font-weight: 800; font-size: 1.2rem; letter-spacing: .2px; }}
+.site-header .tag {{ font-size: .75rem; opacity: .7; }}
+@media (max-width: 1100px) {{ .site-header .tag {{ display: none; }} }}
+/* on a phone the open menu covers the page: hide the name then */
+@media (max-width: 900px) {{
+  .stApp:has(section[data-testid="stSidebar"][data-collapsed="false"]) .site-header {{ display: none; }}
 }}
 div[data-testid="stExpandSidebarButton"], div[data-testid="stSidebarCollapsedControl"] button,
 button[data-testid="stExpandSidebarButton"], div[data-testid="stSidebarCollapseButton"] button {{

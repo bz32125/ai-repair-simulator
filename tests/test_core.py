@@ -505,3 +505,15 @@ class EvaluationSetTests(unittest.TestCase):
             cl = baseline.checklist(oid)
             self.assertIn(cl["covers"], SCEN, oid)
             self.assertGreaterEqual(len(cl["steps"]), 4, oid)
+
+
+class HomeSectionTest(unittest.TestCase):
+    def test_home_section_starts_the_assistant_for_one_object(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+        at.query_params["page"] = "home_repairs"
+        at.run()
+        self.assertFalse(at.exception)
+        at.button(key="tile_obj_drawer").click().run()  # "Fillo" on the drawer card
+        self.assertFalse(at.exception)
+        self.assertTrue([b for b in at.button if b.key and b.key.startswith("pre_")])  # first question shown
