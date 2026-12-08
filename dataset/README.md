@@ -2,13 +2,14 @@
 
 | Klasa | Publike: trajnim | Publike: test i ngrirë | Gjithsej publike | Vetjake |
 |---|---|---|---|---|
-| cabinet_door (derë dollapi) | 44 | 12 | 56 | 0 |
-| chair_table (karrige/tavolinë) | 47 | 14 | 61 | 0 |
-| door_handle (dorezë dere) | 69 | 13 | 82 | 0 |
-| drawer (sirtar) | 48 | 16 | 64 | 0 |
-| railing (parmak shkallësh, edhe me xham) | 41 | 8 | 49 | 0 |
-| wall_socket (prizë/çelës drite, vetëm për sigurinë) | 33 | 10 | 43 | 0 |
-| **Gjithsej** | 282 | 73 | **355** | 0 |
+| cabinet_door (derë dollapi) | 44 | 12 | 56 | 8 trajnim (5 objekte) + 7 test |
+| chair_table (karrige/tavolinë) | 47 | 14 | 61 | 4 test |
+| door_handle (dorezë dere) | 69 | 13 | 82 | 2 test |
+| drawer (sirtar) | 48 | 16 | 64 | 5 trajnim (3 objekte) + 2 test |
+| railing (parmak shkallësh, edhe me xham) | 41 | 8 | 49 | 1 test |
+| wall_socket (prizë/çelës drite) | 33 | 10 | 43 | 1 test |
+| other (asnjë nga këto: vaskë, lavaman, frigorifer, shtrat…) | 62 | 18 | 80 | 4 trajnim (2 objekte) + 2 test |
+| **Gjithsej** | 344 | 91 | **435** | 17 trajnim + 19 test |
 
 ## Burimi dhe licenca
 - Të gjitha fotot publike vijnë nga **Google Open Images V7** (foto nga Flickr), secila me licencë **CC BY 2.0**.
@@ -35,3 +36,5 @@ prandaj fotot e testit nuk lëvizin kurrë, edhe kur shtohen foto të reja. Mode
   dhe **10 për objekt në një dosje të veçantë** `test_vetjake/<klasa>/` që modeli s'i sheh kurrë.
 - Bëji nga kënde, drita dhe distanca të ndryshme; objekti të zërë pjesën më të madhe të fotos.
 - Pastaj: `python train_classifier.py --extra-test test_vetjake` jep saktësinë e vërtetë në fotot e tua.
+
+- **2026-12-08 (mbrëmje):** 25 foto vetjake të reja + klasa `other`. Fotot vetjake ndahen **sipas objektit** (emri `besnik_objNN_k.jpg`): trajnimi te `dataset/<klasa>/vetjake/`, testi te `test_vetjake/<klasa>/`. Asnjë foto vetjake nuk është në git (repo publik); GPS/EXIF u hoq.

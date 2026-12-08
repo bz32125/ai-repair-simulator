@@ -99,8 +99,8 @@
    },
    "ai": {
     "photo_pred": [
-     "railing",
-     0.603
+     "door_handle",
+     0.847
     ],
     "text_pred": "door_handle",
     "auto_object": "door_handle",
@@ -156,7 +156,7 @@
    "ai": {
     "photo_pred": [
      "cabinet_door",
-     0.854
+     0.684
     ],
     "text_pred": "cabinet_door",
     "auto_object": "cabinet_door",
@@ -233,7 +233,7 @@
    "ai": {
     "photo_pred": [
      null,
-     0.589
+     0.538
     ],
     "text_pred": "cabinet_door",
     "auto_object": "cabinet_door",
@@ -298,7 +298,7 @@
    "ai": {
     "photo_pred": [
      "chair_table",
-     0.932
+     0.933
     ],
     "text_pred": "chair_table",
     "auto_object": "chair_table",
@@ -369,7 +369,7 @@
    "ai": {
     "photo_pred": [
      "chair_table",
-     0.922
+     0.877
     ],
     "text_pred": "chair_table",
     "auto_object": "chair_table",
@@ -475,7 +475,7 @@
    "ai": {
     "photo_pred": [
      null,
-     0.596
+     0.503
     ],
     "text_pred": "drawer",
     "auto_object": "drawer",
@@ -550,7 +550,7 @@
    "ai": {
     "photo_pred": [
      null,
-     0.502
+     0.562
     ],
     "text_pred": "drawer",
     "auto_object": "drawer",
@@ -664,7 +664,7 @@
    "ai": {
     "photo_pred": [
      "door_handle",
-     0.835
+     0.859
     ],
     "text_pred": null,
     "auto_object": "door_handle",

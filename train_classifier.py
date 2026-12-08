@@ -31,12 +31,17 @@ from PIL import Image, ImageOps
 
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 ROOT = Path(__file__).parent
-CLASSES = ["cabinet_door", "chair_table", "door_handle", "drawer", "railing", "wall_socket"]
+# "other" = none of our objects (bath, sink, fridge, bed…): lets the model say "this is not one of mine"
+CLASSES = ["cabinet_door", "chair_table", "door_handle", "drawer", "other", "railing", "wall_socket"]
 SIZE = 224
 SEED = 42
 
 
 def is_test(path):
+    """Frozen test split for the public photos. Own photos (vetjake/) are always training data: their test
+    photos live in a separate folder (test_vetjake/), split by OBJECT so the same drawer is never on both sides."""
+    if "vetjake" in Path(path).parts:
+        return False
     return int(hashlib.md5(Path(path).stem.encode()).hexdigest(), 16) % 5 == 0
 
 

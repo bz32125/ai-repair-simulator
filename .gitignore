@@ -3,3 +3,6 @@ __pycache__/
 # the trained model (models/classifier.keras, ~4 MB) is committed so the app works after git pull
 models/*.pt
 test_vetjake/
+# own photos show besnik's home and the repo is public: they stay out of git (copies in the project folder)
+dataset/*/vetjake/*
+!dataset/*/vetjake/_LEXO.txt
