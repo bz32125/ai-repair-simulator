@@ -74,7 +74,8 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] p {{ color: 
 .hero p {{ margin: 0; color: #D7DCE6; font-size: 1.08rem; max-width: 640px; }}
 .divider-title {{ display: flex; align-items: center; gap: 1rem; margin: 1.6rem 0 1rem; font-weight: 700; color: {NAVY}; }}
 .divider-title::before, .divider-title::after {{ content: ""; flex: 1; height: 1px; background: {LINE}; }}
-.crumb {{ font-size: .9rem; color: {MUTED}; margin-bottom: .6rem; }}
+.crumb {{ font-size: .9rem; color: {MUTED}; margin: 0; }}
+.st-key-back button {{ min-height: 2.3rem; padding: .3rem .8rem; border-width: 1px; }}
 .crumb b {{ color: {NAVY}; }}
 
 /* home tiles: one card per section, like category tiles on a repair site */

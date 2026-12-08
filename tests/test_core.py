@@ -517,3 +517,16 @@ class HomeSectionTest(unittest.TestCase):
         at.button(key="tile_obj_drawer").click().run()  # "Fillo" on the drawer card
         self.assertFalse(at.exception)
         self.assertTrue([b for b in at.button if b.key and b.key.startswith("pre_")])  # first question shown
+
+
+class BackButtonTest(unittest.TestCase):
+    def test_back_returns_to_the_previous_page(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()  # home page
+        at.button(key="nav_tips").click().run()
+        at.button(key="nav_tools").click().run()
+        at.button(key="back").click().run()
+        self.assertEqual(at.session_state["page"], "tips")
+        at.button(key="back").click().run()
+        self.assertEqual(at.session_state["page"], "home")
+        self.assertFalse(at.exception)

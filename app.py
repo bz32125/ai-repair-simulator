@@ -47,7 +47,7 @@ KB = ROOT / "knowledge"
 
 U = {
         "subtitle": "Ndihmë hap pas hapi për riparime të thjeshta në shtëpi. Prototip.",
-        "menu": "Menyja", "home": "🏠 Kreu",
+        "menu": "Menyja", "back": "← Kthehu", "home": "🏠 Kreu",
         "home_title": "Rregulloje vetë, hap pas hapi",
         "home_sub": "Përshkruaje problemin ose ngarko një foto: IA e njeh objektin, të pyet çka ka ndodhur dhe të jep hapat, mjetet dhe videot.",
         "home_cta": "🔧 Fillo riparimin", "tile_open": "Hape →", "tabs_home": "🛋️ Shtëpia", "tile_home": "Dyer, sirtarë, karrige, parmakë… dhe udhëzues iFixit për shtëpinë",
@@ -540,6 +540,16 @@ if "page" not in st.session_state:
 
 
 def go(page):
+    if page != st.session_state.page:
+        st.session_state.setdefault("history", []).append(st.session_state.page)
+    st.session_state.page = page
+    st.query_params["page"] = page
+
+
+def back():
+    """← Kthehu: the page you came from (or the home page)."""
+    hist = st.session_state.get("history") or []
+    page = hist.pop() if hist else "home"
     st.session_state.page = page
     st.query_params["page"] = page
 
@@ -563,7 +573,10 @@ if PAGE == "home":
                 icon, title = label.split(" ", 1)
                 ui_style.tile(pid, icon, title, desc, U["tile_open"], go, (pid,))
 elif not ALL:
-    ui_style.breadcrumb(U["home"], PAGES.get(PAGE, (PAGE, ""))[0])
+    c_back, c_crumb = st.columns([1, 5], vertical_alignment="center")
+    c_back.button(U["back"], key="back", on_click=back, width="stretch")
+    with c_crumb:
+        ui_style.breadcrumb(U["home"], PAGES.get(PAGE, (PAGE, ""))[0])
 
 
 def show(page):
