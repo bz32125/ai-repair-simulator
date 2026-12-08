@@ -258,3 +258,21 @@ class IfixitGuideTest(unittest.TestCase):
             self.assertIn("Bravo", " ".join(m.value for m in at.success))
             self.assertNotIn("[sq] Pry up the corner.", " ".join(m.value for m in at.markdown))
             self.assertIsNone(at.selectbox(key="tech_top").value)
+
+
+class IfixitShorterQueriesTest(unittest.TestCase):
+    def test_queries_go_from_sentence_to_key_words(self):
+        import ifixit
+        self.assertEqual(ifixit.queries("The sink faucet is dripping"),
+                         ["The sink faucet is dripping", "sink faucet", "faucet", "sink"])
+
+    def test_retries_until_found(self):
+        import ifixit
+        calls = []
+
+        def get(path, timeout=5):
+            calls.append(path)
+            return IfixitTest.SAMPLE if "/search/faucet?" in path else {"results": []}
+        with mock.patch.object(ifixit, "_get", side_effect=get):
+            self.assertEqual(len(ifixit.search_guides("The sink faucet is dripping")), 1)
+        self.assertEqual(len(calls), 3)

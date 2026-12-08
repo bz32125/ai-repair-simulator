@@ -11,7 +11,7 @@
     "xham": "glass", "mur": "wall", "dysheme": "floor", "pllak": "tile", "biçikle": "bicycle", "bicikle": "bicycle",     "gom": "tire", "rrot": "wheel", "zinxhir": "chain", "patent": "zipper", "këpuc": "shoe", "kepuc": "shoe", "çant": "bag", "cant": "bag",
     "vendos": "replace", "ndërro": "replace", "ndrro": "replace", "ripar": "repair", "rregull": "fix", "ndreq": "fix",
     "hiq": "remove", "pastro": "clean", "ngec": "stuck", "lëviz": "loose", "leviz": "loose", "lirë": "loose", "lire": "loose",
-    "thyer": "broken", "prishur": "broken", "rrjedh": "leaking", "kërcet": "squeaking", "kercet": "squeaking", "nuk": "not",
+    "thyer": "broken", "prishur": "broken", "rrjedh": "leaking", "pikon": "dripping", "pikoj": "dripping", "kërcet": "squeaking", "kercet": "squeaking", "nuk": "not",
     "punon": "working", "hapet": "open", "mbyllet": "close", "ndizet": "turn on", "shkarkohet": "drains"
   }
 }

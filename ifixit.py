@@ -50,12 +50,37 @@ def parse_results(data) -> list[dict]:
     return out
 
 
-def search_guides(query_en: str, limit: int = 4) -> list[dict]:
-    """English query -> iFixit guides. Returns [] when offline or when iFixit has nothing."""
-    try:
-        return parse_results(_get(f"/search/{quote(query_en)}?filter=guide&limit={limit}"))[:limit]
-    except Exception:  # noqa: BLE001 - offline, blocked, rate-limited: the search links still work
-        return []
+# Words that make iFixit's search fail: it only returns guides that contain ALL the words,
+# so "The sink faucet is dripping" finds nothing, while "faucet" finds the faucet guides.
+FILLER = {"the", "a", "an", "is", "are", "my", "of", "in", "on", "to", "how", "do", "does", "i", "it", "its",
+          "and", "or", "with", "from", "not", "doesn't", "won't", "can't", "fix", "repair", "replace", "replacement",
+          "broken", "dripping", "leaking", "leaky", "leaks", "drips", "loose", "stuck", "working", "work", "what",
+          "why", "when", "for", "this", "that", "there", "has", "have", "be", "will", "at", "out", "up"}
+
+
+def queries(query_en: str) -> list[str]:
+    """From the full sentence down to its key words, e.g. "The sink faucet is dripping" ->
+    ["The sink faucet is dripping", "sink faucet", "faucet", "sink"] (longest words first)."""
+    words = [w.strip(".,!?;:()\"'").lower() for w in query_en.split()]
+    key = [w for w in words if w and w not in FILLER]
+    out = [query_en.strip()]
+    if key:
+        out.append(" ".join(key))
+        out += sorted(dict.fromkeys(key), key=len, reverse=True)
+    return list(dict.fromkeys(q for q in out if q))
+
+
+def search_guides(query_en: str, limit: int = 4, max_calls: int = 4) -> list[dict]:
+    """English query -> iFixit guides, trying shorter queries until something is found.
+    Returns [] when offline or when iFixit has nothing."""
+    for q in queries(query_en)[:max_calls]:
+        try:
+            found = parse_results(_get(f"/search/{quote(q)}?filter=guide&limit={limit}"))[:limit]
+        except Exception:  # noqa: BLE001 - offline, blocked, rate-limited: the search links still work
+            return []
+        if found:
+            return found
+    return []
 
 
 # ------------------------------------------------------------------ "📱 Teknologji" tab
