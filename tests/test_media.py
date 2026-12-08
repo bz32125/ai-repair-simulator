@@ -127,3 +127,36 @@ class GenericWordsTest(unittest.TestCase):
         ix = media.MediaIndex()
         self.assertEqual(ix.search("si vendoset nje tast ne tastiere, si riparohet tastiera"), [])
         self.assertTrue(ix.search("si vendoset raftin ne mur"))  # the object word still matches
+
+
+class TranslateTest(unittest.TestCase):
+    def setUp(self):
+        import translate
+        self.t = translate
+        translate.to_english.cache_clear()
+
+    def test_offline_word_list(self):
+        self.assertEqual(self.t.offline("si riparohet tastiera"), "repair keyboard")
+        self.assertIn("washing machine", self.t.offline("lavatriçja nuk punon"))
+
+    def test_google_answer_is_joined(self):
+        data = [[["How to repair ", "si riparohet ", None], ["the keyboard", "tastiera", None]], None, "sq"]
+        self.assertEqual(self.t.parse_google(data), "How to repair the keyboard")
+
+    def test_claude_first_then_google_then_offline(self):
+        with mock.patch.object(self.t.llm, "available", return_value=True), \
+             mock.patch.object(self.t, "_claude", return_value="how to replace a keyboard key"):
+            self.assertEqual(self.t.to_english("si vendoset nje tast", "k"), ("how to replace a keyboard key", "ai"))
+        with mock.patch.object(self.t.llm, "available", return_value=False), \
+             mock.patch.object(self.t, "_google", return_value="How to put a key on a keyboard"):
+            self.assertEqual(self.t.to_english("si vendoset nje tast")[1], "google")
+        self.t.to_english.cache_clear()
+        with mock.patch.object(self.t.llm, "available", return_value=False), \
+             mock.patch.object(self.t, "_google", side_effect=OSError("offline")):
+            self.assertEqual(self.t.to_english("si vendoset nje tast"), ("replace key", "offline"))
+
+    def test_youtube_and_ifixit_use_english(self):
+        links = media.fallback_links("si riparohet tastiera", "how to repair a keyboard")
+        self.assertIn("how+to+repair+a+keyboard", links[0]["url"])
+        self.assertIn("keyboard", links[1]["url"])
+        self.assertIn("tastiera", links[3]["url"])  # Google keeps the user's own words

@@ -92,6 +92,7 @@ U = {
         "search_local": "Nga libraria e aplikacionit", "search_links": "Kërko vetë në internet",
         "search_ai": "🤖 Përgjigja e IA-së (nga interneti)", "search_ai_src": "Burimet që përdori IA-ja",
         "search_no_ai": "Kërkimi me IA në internet është joaktiv (pa API key). Po të tregoj librarinë dhe linqet e kërkimit.",
+        "search_en": "🔤 Kërkova në anglisht (ka më shumë udhëzues): *{q}*",
         "search_none": "Nuk gjeta asgjë në librari për këtë problem.",
         "search_try_links": "Libraria jonë ka vetëm riparimet e aplikacionit. Provo këto linqe (me API key, IA kërkon vetë në internet):", "search_ai_btn": "🔎 Nuk është asnjë nga këto: kërko me IA",
         "search_refer_btn": "🔎 Kërko me IA për këtë rast", "general_note": "Ky problem nuk është në librarinë tonë të riparimeve. Kjo përgjigje vjen nga kërkimi.",
@@ -202,6 +203,8 @@ def show_search(question, use_ai=True):
         with st.spinner("🔎 …"):
             st.session_state[key] = ai_search.search(question, api_key, use_ai=use_ai, index=media_index())
     res = st.session_state[key]
+    if res.get("translated_by") not in (None, "none") and res["query_en"].lower() != question.strip().lower():
+        st.caption(U["search_en"].format(q=res["query_en"]))
     if res["answer"]:
         st.markdown(f"**{U['search_ai']}**")
         st.write(res["answer"])

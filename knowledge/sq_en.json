@@ -1,0 +1,17 @@
+{
+  "_note": "Offline fallback for translate.py: Albanian word prefix -> English. Used only when there is no API key and the free web translator cannot be reached. Longer prefixes are tried first.",
+  "words": {
+    "tastier": "keyboard", "tast": "key", "laptop": "laptop", "kompjuter": "computer", "telefon": "phone",
+    "ekran": "screen", "karikues": "charger", "bateri": "battery", "printer": "printer",
+    "lavatriç": "washing machine", "frigorifer": "fridge", "furr": "oven", "fshesë": "vacuum cleaner", "fshese": "vacuum cleaner",
+    "çezm": "faucet", "cezm": "faucet", "lavaman": "sink", "tualet": "toilet", "dush": "shower", "gyp": "pipe", "tub": "pipe",
+    "dritar": "window", "der": "door", "dorez": "door handle", "brav": "lock", "çelës": "key", "celes": "key",
+    "dollap": "cabinet", "sirtar": "drawer", "karrig": "chair", "tavolin": "table", "raft": "shelf", "krevat": "bed",
+    "divan": "sofa", "parmak": "railing", "shkall": "stairs", "mentesh": "hinge", "vida": "screw", "vidë": "screw", "vidat": "screw", "maus": "mouse", "kapak": "cover",
+    "xham": "glass", "mur": "wall", "dysheme": "floor", "pllak": "tile", "biçikle": "bicycle", "bicikle": "bicycle",     "gom": "tire", "rrot": "wheel", "zinxhir": "chain", "patent": "zipper", "këpuc": "shoe", "kepuc": "shoe", "çant": "bag", "cant": "bag",
+    "vendos": "replace", "ndërro": "replace", "ndrro": "replace", "ripar": "repair", "rregull": "fix", "ndreq": "fix",
+    "hiq": "remove", "pastro": "clean", "ngec": "stuck", "lëviz": "loose", "leviz": "loose", "lirë": "loose", "lire": "loose",
+    "thyer": "broken", "prishur": "broken", "rrjedh": "leaking", "kërcet": "squeaking", "kercet": "squeaking", "nuk": "not",
+    "punon": "working", "hapet": "open", "mbyllet": "close", "ndizet": "turn on", "shkarkohet": "drains"
+  }
+}

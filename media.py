@@ -167,11 +167,16 @@ class MediaIndex:
         return hits
 
 
-def fallback_links(query: str) -> list[dict]:
-    """Search links when nothing in our library fits: the user still gets somewhere useful."""
+def fallback_links(query: str, query_en: str | None = None) -> list[dict]:
+    """Search links when nothing in our library fits: the user still gets somewhere useful.
+
+    YouTube and iFixit get the English query (most repair guides are in English); photos and the
+    web search keep the user's own words (Google understands Albanian and gives local results)."""
+    en = query_en or query
     return [
-        {"type": "video", "title": "Video në YouTube", "url": youtube_url(query + " repair")},
-        {"type": "guide", "title": "Udhëzues në iFixit", "url": ifixit_url(query)},
+        {"type": "video", "title": "Video në YouTube", "url": youtube_url(en if "repair" in en.lower() or "fix" in en.lower()
+                                                                         else en + " repair")},
+        {"type": "guide", "title": "Udhëzues në iFixit", "url": ifixit_url(en)},
         {"type": "image", "title": "Foto", "url": images_url(query)},
         {"type": "guide", "title": "Kërko në internet", "url": web_url(query + " how to fix")},
     ]
