@@ -32,6 +32,9 @@ A detailed explanation of every AI step is in [docs/how_ai_works_sq.md](docs/how
 | Voice input | Speech-to-text: Google Web Speech (free, no key) or OpenAI Whisper (optional key); spoken answer → button by yes/no, ordinals and word overlap | `voice.py` |
 | Voice output | Text-to-speech, male neural voice: Edge TTS `sq-AL-IlirNeural`; fallback gTTS (female, sq) and browser speech | `tts.py` |
 | Repair steps | State-space search: BFS and A* (admissible heuristic) | `planner.py`, `scenarios.json` |
+| Control questions after each step | Rules: one check per step + advice when the check fails (`check_sq`, `check_fail_sq`) | `scenarios.json`, `app.py` |
+| Multimedia search (videos, photos, guides) | TF-IDF + cosine similarity over the media library and the steps | `media.py`, `knowledge/media.json` |
+| AI search for general problems | LLM + web search tool with cited links (optional key); without a key: library + search links | `ai_search.py` |
 
 ## Current results
 | Measure | Result |
@@ -39,13 +42,31 @@ A detailed explanation of every AI step is in [docs/how_ai_works_sq.md](docs/how
 | Text recognition, TF-IDF (leave-one-out, 20 Albanian sentences) | **100%** (keyword baseline: 90%) |
 | A* vs BFS, states expanded (cabinet door) | **13 vs 38**, same plan length |
 | Unsafe actions in generated plans | 0 (tested) |
-| Automated tests | 34 passing |
-| Photo classifier, MobileNetV3-Small, frozen test set (55 unseen public photos) | **96.4%** (53/55; 95% CI ≈ 88–99%) |
-| Photo classifier, 5-fold cross-validation on the 208 training photos | **87.0% ± 5.0%** (the more realistic number) |
-| Photo classifier on the user's own phone photos | not measured yet (0 own photos) |
-| 20 frozen test cases, full system vs no-AI baseline | **18/20 vs 11/20** ([results/evaluation.md](results/evaluation.md)) |
+| Automated tests | 55 passing |
+| Photo classifier, MobileNetV3-Small, 7 classes (incl. "other"), frozen test set (91 unseen public photos) | **91.2%** (83/91) |
+| Photo classifier, 5-fold cross-validation on the 361 training photos | **82.6% ± 2.0%** (the more realistic number) |
+| Photo classifier on the user's own phone photos (19 test photos, split by object) | **14/19** after adding 17 own training photos (12/19 before; see [results/fotot_vetjake.md](results/fotot_vetjake.md)) |
+| 20 frozen test cases, full system vs no-AI baseline | **19/20 vs 11/20** ([results/evaluation.md](results/evaluation.md)) |
 | Text recognition on 40 unseen sentences written by another AI model (`python evaluate_text.py`) | **85%** TF-IDF vs 78% keyword baseline (not real users yet) |
 | Steps checked against manufacturer guides | 14 match, 3 missing steps added, 3 without a source ([docs/verifikimi_me_manualet.md](docs/verifikimi_me_manualet.md)) |
+
+## After the presentation of 2026-12-08 (professor's notes)
+- **Multimedia material, so the system can search:** every step has a 🎬 video and 🖼️ photo search link, the scenario shows an
+  example photo from our dataset (with author and licence) and the manufacturer guides; a new tab **🔎 Kërko & Video** searches
+  the whole library with TF-IDF.
+- **Specific control questions:** after the user ticks a step, the app asks a control question (e.g. "A ndalon pllaka e menteshës
+  së lëvizuri?"). "Jo" shows what to do; the repair counts as finished only when every check is "Po". Each scenario also has
+  1–2 checks before starting.
+- **General problems get an AI search:** when the object is not one of ours or the case is not in the assistant, the user can press
+  🔎 *Kërko me IA*: Claude searches the web and answers in Albanian with the links it used. Without an API key the app shows the
+  library results and ready search links (YouTube, iFixit, Google). The safety gate runs first.
+- **The user confirms the object (besnik's request):** after the photo/text recognition the app asks "E njoha objektin: X. A është ky?"
+  with the confidence; only after "Po" do the diagnostic questions start; "Jo" opens the list of objects.
+- **Real videos with thumbnails, tools as photo links (besnik's request):** `knowledge/videos.json` has 2 real YouTube videos per
+  repair (found by web search), shown as clickable thumbnails with their title and on the step they show. When the app runs it
+  checks each video with YouTube oEmbed (no key); a removed video falls back to a search link. Every tool is a link that opens photos of it.
+- **"Focus on hyperloop" (unclear note):** read as *hyperlinks*: every step, guide and AI answer links to its source.
+  To confirm with the professor.
 
 ## Voice assistant
 The microphone (**🎙️ Fol me mikrofon**, on by default) lets the user describe the problem in Albanian
@@ -57,7 +78,8 @@ Voice needs internet (both speech services are online) and microphone permission
 ## Scope
 - Objects: door handle, cabinet door, chair/table (bolted or glued legs), drawer off its runners, wall shelf
 - Sections: Assistant, Tips & Tricks, Categories, Tools glossary (Albanian name + Macedonian name in brackets + English)
-- Electrical, gas and electronics repairs are **out of scope**: the assistant gives safety information only
+- **Technology tab:** phones, laptops, consoles, appliances… step-by-step guides live from the iFixit API (category → product → guide), translated into the user's language, shown with iFixit credit and CC BY-NC-SA 3.0. iFixit is a data source; the project's own AI methods are unchanged
+- Electrical, gas and electronics repairs are **out of scope**: the assistant gives safety information only. One exception: tightening the **cover-plate screw** of a wall socket, with the breaker off and checked with a tester (scenario `socket_cover`); sparks, burning smell, a loose socket body or no power always go to an electrician
   and tells the user to call a professional
 
 ## Run
@@ -81,7 +103,7 @@ streamlit run baseline_app.py          # the no-AI baseline (pick object -> fixe
 - `planner.py` — BFS, A*, step checker (supervisor)
 - `text_recognizer.py` — TF-IDF recognizer and keyword baseline
 - `train_classifier.py`, `photo_classifier.py` — photo classifier (training and use); trained model in `models/`
-- `dataset/` — 263 public CC BY 2.0 photos (Open Images) + folders for own photos; sources in `dataset/photo_sources_publike.csv`
+- `dataset/` — 435 public CC BY 2.0 photos (7 classes incl. "other") (Open Images) + folders for own photos; sources in `dataset/photo_sources_publike.csv`
 - `baseline/`, `baseline_app.py` — no-AI baseline (fixed checklists)
 - `evaluate.py`, `tests/test_cases.json`, `results/` — 20 frozen test cases and the comparison
 - `scenarios.json` — repair knowledge base: actions, preconditions, effects, safety rules (sq/en)

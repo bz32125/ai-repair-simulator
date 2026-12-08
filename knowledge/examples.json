@@ -100,6 +100,46 @@
       "object": "wall_shelf",
       "lang": "sq",
       "text": "duhet të shpoj murin për një raft"
+    },
+    {
+      "object": "railing",
+      "lang": "sq",
+      "text": "Xhami i shkallëve lëviz kur mbështetem"
+    },
+    {
+      "object": "railing",
+      "lang": "sq",
+      "text": "parmaku i shkallëve lëkundet"
+    },
+    {
+      "object": "railing",
+      "lang": "sq",
+      "text": "korrimanoja është lirshme"
+    },
+    {
+      "object": "railing",
+      "lang": "sq",
+      "text": "kapëset e xhamit te shkallët janë liruar"
+    },
+    {
+      "object": "wall_socket",
+      "lang": "sq",
+      "text": "kapaku i prizës ka rënë nga muri"
+    },
+    {
+      "object": "wall_socket",
+      "lang": "sq",
+      "text": "korniza e çelësit të dritës lëviz"
+    },
+    {
+      "object": "wall_socket",
+      "lang": "sq",
+      "text": "kapaku plastik i prizës është i liruar"
+    },
+    {
+      "object": "wall_socket",
+      "lang": "sq",
+      "text": "priza në kuzhinë ka kapakun të shtrembër"
     }
   ]
 }

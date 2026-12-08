@@ -62,7 +62,9 @@
         "šark",
         "shark",
         "sarka",
-        "plakar"
+        "plakar",
+        "reviz",
+        "kapak"
       ],
       "tree": {
         "q": {
@@ -260,6 +262,118 @@
           }
         ]
       }
+    },
+    "railing": {
+      "name": {
+        "sq": "Parmak shkallësh / xhami i shkallëve"
+      },
+      "keywords": [
+        "parmak",
+        "korrimano",
+        "ograd",
+        "balustr",
+        "xham",
+        "shkall",
+        "kapëse",
+        "kapese",
+        "railing"
+      ],
+      "tree": {
+        "q": {
+          "sq": "Çfarë ndodh me parmakun?"
+        },
+        "answers": [
+          {
+            "text": {
+              "sq": "Lëviz / lëkundet kur e shtyn, por është i plotë"
+            },
+            "next": {
+              "scenario": "railing_loose"
+            }
+          },
+          {
+            "text": {
+              "sq": "Xhami është çarë ose i thyer"
+            },
+            "next": {
+              "refer": {
+                "sq": "Mos e prek dhe mos u mbështet te xhami i çarë. Mbaje larg fëmijët, shëno zonën dhe thirr një xhamxhi (staklar). Xhami i shkallëve ndërrohet vetëm nga profesionisti."
+              }
+            }
+          },
+          {
+            "text": {
+              "sq": "Mbajtësja ka dalë nga muri ose nga shkalla"
+            },
+            "next": {
+              "refer": {
+                "sq": "Kur mbajtësja del nga muri, vrimat dhe tiplat janë prishur. Kjo kërkon shpim të ri: thirr mjeshtrin dhe mos u mbështet te parmaku deri atëherë."
+              }
+            }
+          }
+        ]
+      }
+    },
+    "wall_socket": {
+      "name": {
+        "sq": "Prizë / çelës drite (vetëm kapaku)"
+      },
+      "keywords": [
+        "priz",
+        "utičnic",
+        "uticnic",
+        "prekidač",
+        "prekidac",
+        "ndërprerës",
+        "nderpreres",
+        "socket",
+        "outlet"
+      ],
+      "tree": {
+        "q": {
+          "sq": "Çfarë problemi ka priza ose çelësi i dritës?"
+        },
+        "answers": [
+          {
+            "text": {
+              "sq": "Vetëm kapaku (korniza plastike) lëviz ose ka rënë; priza punon normalisht"
+            },
+            "next": {
+              "scenario": "socket_cover"
+            }
+          },
+          {
+            "text": {
+              "sq": "Ka erë djegieje, njolla të zeza, nxehet ose bën shkëndija"
+            },
+            "next": {
+              "refer": {
+                "sq": "Fik siguresën menjëherë dhe mos e përdor prizën. Kjo është shenjë e kontaktit të keq ose mbingarkesës dhe mund të shkaktojë zjarr. Thirr elektricistin (elektroinstalater) sa më shpejt."
+              }
+            }
+          },
+          {
+            "text": {
+              "sq": "E gjithë priza (mekanizmi) lëviz brenda murit ose ka dalë nga muri"
+            },
+            "next": {
+              "refer": {
+                "sq": "Kjo do të thotë që kapëset brenda murit janë liruar. Rregullimi kërkon hapjen e prizës pranë telave: vetëm elektricisti. Deri atëherë mos e përdor."
+              }
+            }
+          },
+          {
+            "text": {
+              "sq": "Nuk ka rrymë / nuk punon"
+            },
+            "next": {
+              "refer": {
+                "sq": "Kontrollo vetëm nëse ka rënë ndonjë siguresë në kutinë e siguresave dhe ngrije. Nëse bie përsëri ose s'është ajo, mos e hap prizën: thirr elektricistin."
+              }
+            }
+          }
+        ]
+      }
     }
   },
   "unsafe_keywords": [
@@ -268,8 +382,6 @@
     "teli",
     "telin",
     "telat",
-    "prizë",
-    "prize",
     "kabëll",
     "kabell",
     "siguresë",
@@ -278,7 +390,9 @@
     "bojler",
     "llamb",
     "elektrik",
-    "volt"
+    "volt",
+    "shkëndij",
+    "shkendij"
   ],
   "unsafe_message": {
     "sq": "Kjo duket si punë me rrymë ose gaz. Asistenti nuk jep udhëzime për këto riparime, sepse një gabim mund të jetë vdekjeprurës. Fik siguresën ose valvulën e gazit dhe thirr një profesionist. Shih seksionin 'Elektrike' për këshilla sigurie."
@@ -326,5 +440,8 @@
     {
       "sq": "Jo"
     }
-  ]
+  ],
+  "socket_warning": {
+    "sq": "⚡ Prizë: asistenti ndihmon VETËM me vidën e kapakut, me siguresë të fikur. Për çdo gjë tjetër (shkëndija, erë djegieje, tela) thirr elektricistin."
+  }
 }

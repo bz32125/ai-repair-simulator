@@ -44,7 +44,7 @@ def predict_all(file):
     if file is None or not available():
         return None
     import numpy as np
-    from PIL import Image
+    from PIL import Image, ImageOps
     from train_classifier import SIZE
     classes = json.loads(CLASSES.read_text())
     if _model is None:
@@ -53,7 +53,8 @@ def predict_all(file):
         except Exception:  # noqa: BLE001 - the app keeps working with text only
             return None
     data = file.getvalue() if hasattr(file, "getvalue") else Path(file).read_bytes()
-    im = Image.open(io.BytesIO(data)).convert("RGB").resize((SIZE, SIZE), Image.BILINEAR)
+    # phone photos are often stored sideways with an EXIF "rotate" flag: turn them upright first
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB").resize((SIZE, SIZE), Image.BILINEAR)
     p = _model.predict(np.asarray(im, dtype=np.float32)[None], verbose=0)[0]
     return {c: float(v) for c, v in zip(classes, p)}
 

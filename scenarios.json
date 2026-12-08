@@ -62,7 +62,10 @@
           "del": [
             "screws_hidden"
           ],
-          "label_sq": "Hiq rozetën me kaçavidën e sheshtë"
+          "label_sq": "Hiq rozetën me kaçavidën e sheshtë",
+          "check_sq": "A i sheh tani vidat poshtë rozetës?",
+          "check_fail_sq": "Rrotulloje rozetën kundër orës; disa rozeta vidhosen, nuk hiqen me kaçavidë.",
+          "media_q": "remove lever handle rose cover"
         },
         {
           "id": "hold_handles_level",
@@ -72,7 +75,10 @@
             "handles_level"
           ],
           "del": [],
-          "label_sq": "Mbaji të dyja dorezat (nga të dyja anët e derës) drejt"
+          "label_sq": "Mbaji të dyja dorezat (nga të dyja anët e derës) drejt",
+          "check_sq": "A janë të dyja dorezat në vijë horizontale (drejt)?",
+          "check_fail_sq": "Ngrije dorezën derisa të jetë drejt dhe mbaje aty, ose kërko dikë të ta mbajë.",
+          "media_q": "align door lever handles level"
         },
         {
           "id": "tighten_screws",
@@ -92,7 +98,10 @@
             "handle_loose"
           ],
           "label_sq": "Shtrëngo vidat e rozetës",
-          "safety_msg_sq": "Nëse i shtrëngon vidat pa i mbajtur dorezat drejt, doreza mbetet e shtrembër dhe mekanizmi ngec."
+          "safety_msg_sq": "Nëse i shtrëngon vidat pa i mbajtur dorezat drejt, doreza mbetet e shtrembër dhe mekanizmi ngec.",
+          "check_sq": "A ndalon doreza së lëvizuri kur e tund lehtë?",
+          "check_fail_sq": "Shtrëngo edhe pak; nëse vida rrotullohet pa u kapur, vrima është prishur: përdor vidë pak më të trashë.",
+          "media_q": "tighten loose door handle screws"
         },
         {
           "id": "hit_with_hammer",
@@ -122,7 +131,10 @@
           "del": [
             "screws_visible"
           ],
-          "label_sq": "Vendose rozetën përsëri"
+          "label_sq": "Vendose rozetën përsëri",
+          "check_sq": "A u fut rozeta plotësisht dhe nuk lëviz?",
+          "check_fail_sq": "Kontrollo që kapëset e rozetës të jenë në vijë me vrimat dhe shtyje sërish.",
+          "media_q": "snap rose cover back on door handle"
         },
         {
           "id": "get_allen_key_small",
@@ -149,7 +161,10 @@
           ],
           "del": [],
           "source": "Lever-on-rose fitting guides: 'tighten the grub screw into the spindle using the Allen key'",
-          "label_sq": "Nëse doreza ka një vidë të vogël Imbus poshtë qafës, shtrëngoje mbi boshtin katror"
+          "label_sq": "Nëse doreza ka një vidë të vogël Imbus poshtë qafës, shtrëngoje mbi boshtin katror",
+          "check_sq": "A ndalon doreza së rrëshqituri nga boshti katror?",
+          "check_fail_sq": "Shtrëngo vidën Imbus pak më shumë; nëse nuk ka vidë të tillë, kaloje këtë hap.",
+          "media_q": "tighten grub screw door handle allen key"
         },
         {
           "id": "test_handle",
@@ -163,7 +178,10 @@
             "handle_tested"
           ],
           "del": [],
-          "label_sq": "Provoje dorezën: hape dhe mbylle derën disa herë"
+          "label_sq": "Provoje dorezën: hape dhe mbylle derën disa herë",
+          "check_sq": "A kthehet doreza vetë lart dhe a mbyllet dera pa ngecur?",
+          "check_fail_sq": "Liroji pak vidat, drejtoji dorezat dhe shtrëngoji përsëri.",
+          "media_q": "door handle not springing back fix"
         }
       ],
       "title_sq": "Shtrëngo dorezën e lirë të derës",
@@ -171,6 +189,10 @@
       "sources": [
         "https://graceandgloryhome.co.uk/wp-content/uploads/2025/01/Concealed_Lever_On_Rose_-_Fitting_Guide.pdf",
         "https://www.handles4u.co.uk/how_to/fit_levers_on_rose"
+      ],
+      "prechecks_sq": [
+        "A e mban dera e hapur me diçka që të mos mbyllet ndërsa punon?",
+        "A e di nga cila anë e derës janë vidat?"
       ]
     },
     {
@@ -225,7 +247,10 @@
           "del": [
             "door_closed"
           ],
-          "label_sq": "Hape derën e dollapit plotësisht"
+          "label_sq": "Hape derën e dollapit plotësisht",
+          "check_sq": "A e sheh menteshën dhe vidat e saj?",
+          "check_fail_sq": "Hape derën deri në fund dhe ndriçoje me telefon.",
+          "media_q": "kitchen cabinet hinge screws"
         },
         {
           "id": "support_door",
@@ -237,7 +262,10 @@
             "door_supported"
           ],
           "del": [],
-          "label_sq": "Mbaje derën me dorë (ose kërko ndihmë)"
+          "label_sq": "Mbaje derën me dorë (ose kërko ndihmë)",
+          "check_sq": "A e mban dera peshën pa u ulur kur e liron vidën?",
+          "check_fail_sq": "Mbaje derën nga poshtë me dorë ose vendos një libër poshtë saj.",
+          "media_q": "support cabinet door while adjusting hinge"
         },
         {
           "id": "tighten_mounting_screws",
@@ -253,7 +281,10 @@
           "del": [
             "mounting_screws_loose"
           ],
-          "label_sq": "Shtrëngo vidat që e mbajnë pllakën e menteshës te dollapi"
+          "label_sq": "Shtrëngo vidat që e mbajnë pllakën e menteshës te dollapi",
+          "check_sq": "A ndalon pllaka e menteshës së lëvizuri?",
+          "check_fail_sq": "Nëse vida rrotullohet pa u kapur, futi një kunj druri me ngjitës në vrimë ose përdor vidë më të trashë.",
+          "media_q": "cabinet hinge screw stripped hole fix"
         },
         {
           "id": "remove_mounting_screws",
@@ -288,7 +319,10 @@
           ],
           "del": [],
           "label_sq": "Rrotullo vidën anësore të menteshës (majtas/djathtas)",
-          "source": "Blum: 'Rotate front screw to increase or decrease door overlay (±2 mm)'"
+          "source": "Blum: 'Rotate front screw to increase or decrease door overlay (±2 mm)'",
+          "check_sq": "A është hapësira anësore e barabartë nga lart deri poshtë?",
+          "check_fail_sq": "Rrotulloje vidën gjysmë rrotullimi në drejtimin tjetër dhe kontrollo përsëri.",
+          "media_q": "adjust cabinet door hinge side screw"
         },
         {
           "id": "adjust_height",
@@ -305,7 +339,10 @@
             "door_sagging"
           ],
           "label_sq": "Rregullo lartësinë e derës te pllaka e menteshës",
-          "source": "Blum: 'Rotate cam screw on mounting plate to adjust door position (±2 mm)'"
+          "source": "Blum: 'Rotate cam screw on mounting plate to adjust door position (±2 mm)'",
+          "check_sq": "A është dera në të njëjtën lartësi me derën fqinje?",
+          "check_fail_sq": "Lëvize derën me milimetra; mos e shtrëngo derisa lartësia të jetë e njëjtë.",
+          "media_q": "adjust cabinet door height hinge"
         },
         {
           "id": "hit_hinge",
@@ -335,7 +372,10 @@
           ],
           "del": [],
           "source": "Blum Straight Arm Hinge Adjustments: 'Rotate rear spiral tech cam screw to adjust door gap (+3 mm, -2 mm)'",
-          "label_sq": "Rrotullo vidën e pasme të menteshës (thellësia) derisa dera të puthitet me dollapin"
+          "label_sq": "Rrotullo vidën e pasme të menteshës (thellësia) derisa dera të puthitet me dollapin",
+          "check_sq": "A puthitet dera me dollapin pa u përplasur?",
+          "check_fail_sq": "Rrotulloje vidën e pasme në anën tjetër, pak nga pak.",
+          "media_q": "adjust cabinet hinge depth screw"
         },
         {
           "id": "close_and_check",
@@ -353,13 +393,20 @@
           "del": [
             "door_open"
           ],
-          "label_sq": "Mbylle derën dhe kontrollo hapësirat me derën fqinje"
+          "label_sq": "Mbylle derën dhe kontrollo hapësirat me derën fqinje",
+          "check_sq": "A mbyllet dera pa prekur derën fqinje dhe a janë hapësirat të barabarta?",
+          "check_fail_sq": "Kthehu te hapi i vidës anësore dhe rregulloje me gjysmë rrotullimi.",
+          "media_q": "cabinet door alignment check gaps"
         }
       ],
       "title_sq": "Rregullo derën e varur të dollapit",
       "description_sq": "Dera e dollapit të kuzhinës nuk mbyllet drejt: varet dhe fërkohet me derën fqinje. Ka mentesha të fshehura (evropiane) me vida rregulluese.",
       "sources": [
         "https://cdn.shopify.com/s/files/1/0709/8495/8225/files/Blum_Straight_Arm_Hinge_Adjustments.pdf"
+      ],
+      "prechecks_sq": [
+        "A e ke zbrazur raftin pranë derës, që të mos bjerë asgjë?",
+        "A e ke fotografuar menteshën para se të rrotullosh vida?"
       ]
     },
     {
@@ -396,7 +443,10 @@
             "wall_scanned"
           ],
           "del": [],
-          "label_sq": "Kontrollo murin me detektor aty ku do të shposh"
+          "label_sq": "Kontrollo murin me detektor aty ku do të shposh",
+          "check_sq": "A tregoi detektori që nuk ka kabllo apo tub aty ku do të shposh?",
+          "check_fail_sq": "Mos shpo aty. Zhvendosi vrimat disa centimetra dhe kontrollo sërish; kabllot shpesh shkojnë vertikalisht mbi priza dhe çelësa.",
+          "media_q": "how to use wall stud cable detector"
         },
         {
           "id": "get_level",
@@ -422,7 +472,10 @@
             "holes_marked"
           ],
           "del": [],
-          "label_sq": "Shëno vrimat me laps, duke përdorur nivelën"
+          "label_sq": "Shëno vrimat me laps, duke përdorur nivelën",
+          "check_sq": "A tregon niveli që shenjat janë në të njëjtën vijë?",
+          "check_fail_sq": "Fshiji shenjat dhe shëno përsëri me nivelën të mbështetur në mur.",
+          "media_q": "mark holes shelf spirit level"
         },
         {
           "id": "get_drill",
@@ -453,7 +506,10 @@
           ],
           "del": [],
           "label_sq": "Shpo vrimat",
-          "safety_msg_sq": "Pa e kontrolluar murin mund të shposh një kabllo elektrike (rrezik goditjeje nga rryma) ose një tub uji."
+          "safety_msg_sq": "Pa e kontrolluar murin mund të shposh një kabllo elektrike (rrezik goditjeje nga rryma) ose një tub uji.",
+          "check_sq": "A janë vrimat aq të thella sa tipli dhe drejt (jo të pjerrëta)?",
+          "check_fail_sq": "Shpo pak më thellë duke e mbajtur shpuesen pingul me murin.",
+          "media_q": "drill holes concrete wall shelf"
         },
         {
           "id": "insert_wall_plugs",
@@ -468,7 +524,10 @@
           "label_sq": "Fut tiplat në vrima",
           "tools": [
             "wall_plug"
-          ]
+          ],
+          "check_sq": "A hyjnë tiplat deri në fund dhe nuk rrotullohen?",
+          "check_fail_sq": "Nëse tipli rrotullohet, vrima është e gjerë: përdor tipël më të madh.",
+          "media_q": "insert wall plugs correctly"
         },
         {
           "id": "get_screwdriver",
@@ -499,7 +558,10 @@
           ],
           "del": [],
           "label_sq": "Vidhosi mbajtëset në mur",
-          "safety_msg_sq": "Pa tipla vidat nuk mbajnë në beton ose tullë; rafti bie me gjithçka mbi të."
+          "safety_msg_sq": "Pa tipla vidat nuk mbajnë në beton ose tullë; rafti bie me gjithçka mbi të.",
+          "check_sq": "A rrinë mbajtëset fort kur i tërheq me dorë?",
+          "check_fail_sq": "Shtrëngo vidat; nëse tipli del jashtë, ndrysho vendin e vrimës.",
+          "media_q": "mount shelf brackets wall"
         },
         {
           "id": "place_shelf",
@@ -511,7 +573,10 @@
             "shelf_mounted"
           ],
           "del": [],
-          "label_sq": "Vendose raftin mbi mbajtëse dhe fiksoje"
+          "label_sq": "Vendose raftin mbi mbajtëse dhe fiksoje",
+          "check_sq": "A rri rafti pa lëvizur kur e shtyn lehtë?",
+          "check_fail_sq": "Vidhose raftin te mbajtëset nga poshtë.",
+          "media_q": "fix shelf to brackets"
         },
         {
           "id": "check_level",
@@ -524,11 +589,22 @@
             "shelf_level"
           ],
           "del": [],
-          "label_sq": "Kontrollo me nivelë që rafti është drejt"
+          "label_sq": "Kontrollo me nivelë që rafti është drejt",
+          "check_sq": "A është flluska e nivelës në mes?",
+          "check_fail_sq": "Liroje njërën mbajtëse dhe ngrije/uleje derisa niveli të jetë në mes.",
+          "media_q": "check shelf is level"
         }
       ],
       "title_sq": "Vendos raft në mur betoni ose tulle",
-      "description_sq": "Një raft me dy mbajtëse metalike duhet varur në murin e dhomës."
+      "description_sq": "Një raft me dy mbajtëse metalike duhet varur në murin e dhomës.",
+      "prechecks_sq": [
+        "A e di çfarë muri është (beton, tullë apo gips-karton)?",
+        "A e ke kontrolluar që nuk ka prizë apo çelës drite mbi/poshtë vendit?"
+      ],
+      "sources": [
+        "https://www.diy.com/ideas-advice/how-to-fit-wall-plugs/CC_npcart_400142.art",
+        "https://www.wickes.co.uk/how-to-guides/decorating/put-up-a-shelf"
+      ]
     },
     {
       "id": "chair_bolts",
@@ -585,7 +661,10 @@
           ],
           "del": [
             "chair_upright"
-          ]
+          ],
+          "check_sq": "A e sheh bulonin e çdo këmbe?",
+          "check_fail_sq": "Disa karrige i kanë bulonat nën një kapak plastik: hiqe kapakun me kujdes.",
+          "media_q": "chair leg bolts underneath"
         },
         {
           "id": "tighten_bolts",
@@ -602,7 +681,10 @@
           "del": [
             "bolts_loose"
           ],
-          "source": "IKEA: 'Get your allen keys … and tighten any and all joints you see'"
+          "source": "IKEA: 'Get your allen keys … and tighten any and all joints you see'",
+          "check_sq": "A u ndal lëkundja e çdo këmbe kur e tund me dorë?",
+          "check_fail_sq": "Nëse bulonin e rrotullon pa fund, filetimi është prishur: duhet bulon i ri (shko me bulonin e vjetër në dyqan).",
+          "media_q": "tighten wobbly chair leg bolts allen key"
         },
         {
           "id": "hit_leg",
@@ -631,7 +713,10 @@
           ],
           "del": [
             "chair_upside"
-          ]
+          ],
+          "check_sq": "A rri karrigia/tavolina me të katër këmbët në dysheme?",
+          "check_fail_sq": "Vendose në një dysheme të sheshtë për ta provuar.",
+          "media_q": "wobbly chair fix"
         },
         {
           "id": "test_chair",
@@ -645,11 +730,17 @@
             "chair_tested"
           ],
           "del": [],
-          "source": "IKEA Wobbly furniture: floor protectors 'can help level the furniture and remove the wobble'"
+          "source": "IKEA Wobbly furniture: floor protectors 'can help level the furniture and remove the wobble'",
+          "check_sq": "A rri pa u lëkundur kur shtyp në çdo cep?",
+          "check_fail_sq": "Nëse lëkundet vetëm në një dysheme, ngjit feltër nën këmbën më të shkurtër; ndryshe shtrëngo përsëri bulonat.",
+          "media_q": "fix wobbly table leg"
         }
       ],
       "sources": [
         "https://www.ikea.com/nl/en/circular/repair/wobbly-furniture-pub174a5140/"
+      ],
+      "prechecks_sq": [
+        "A e ke gjetur masën e çelësit Imbus që përshtatet pa lojë në bulon?"
       ]
     },
     {
@@ -705,7 +796,10 @@
           ],
           "del": [
             "joint_loose"
-          ]
+          ],
+          "check_sq": "A doli kunji/këmba pa u thyer druri?",
+          "check_fail_sq": "Mos e detyro. Nëse druri është çarë, ky rast ka nevojë për zdrukthëtar.",
+          "media_q": "loose wooden chair leg repair"
         },
         {
           "id": "clean_joint",
@@ -717,7 +811,10 @@
           "add": [
             "joint_clean"
           ],
-          "del": []
+          "del": [],
+          "check_sq": "A është druri i pastër, pa ngjitës të vjetër?",
+          "check_fail_sq": "Gërvishte edhe pak; ngjitësi i ri nuk kapet mbi ngjitësin e vjetër.",
+          "media_q": "clean old glue chair joint"
         },
         {
           "id": "apply_glue",
@@ -730,7 +827,10 @@
           "add": [
             "glue_applied"
           ],
-          "del": []
+          "del": [],
+          "check_sq": "A është lyer ngjitësi në të dyja pjesët (vrimë dhe kunj)?",
+          "check_fail_sq": "Lyej një shtresë të hollë edhe në pjesën që mungon.",
+          "media_q": "apply wood glue chair joint"
         },
         {
           "id": "close_joint",
@@ -745,7 +845,10 @@
           ],
           "del": [
             "joint_open"
-          ]
+          ],
+          "check_sq": "A hyri kunji plotësisht në vrimë?",
+          "check_fail_sq": "Godite lehtë me dorë ose me çekiç gome mbi një leckë.",
+          "media_q": "reglue chair leg dowel"
         },
         {
           "id": "clamp_joint",
@@ -758,7 +861,10 @@
           "add": [
             "clamped"
           ],
-          "del": []
+          "del": [],
+          "check_sq": "A doli pak ngjitës anash kur e shtrëngove (shenjë që ka mjaft)?",
+          "check_fail_sq": "Nëse nuk doli fare, hape dhe shto pak ngjitës.",
+          "media_q": "clamp chair leg glue"
         },
         {
           "id": "wait_dry",
@@ -770,7 +876,10 @@
           "add": [
             "glue_dry"
           ],
-          "del": []
+          "del": [],
+          "check_sq": "A ka kaluar koha e shkruar në ngjitës?",
+          "check_fail_sq": "Prit edhe pak; mos u ul në karrige para kësaj kohe.",
+          "media_q": "wood glue drying time"
         },
         {
           "id": "sit_on_chair",
@@ -787,11 +896,18 @@
             "glue_dry"
           ],
           "safety_msg": "Before the glue is dry the joint opens again and you can fall.",
-          "safety_msg_sq": "Para se të thahet ngjitësi, nyja hapet përsëri dhe mund të biesh."
+          "safety_msg_sq": "Para se të thahet ngjitësi, nyja hapet përsëri dhe mund të biesh.",
+          "check_sq": "A rri karrigia e fortë kur ulesh, pa kërcitur?",
+          "check_fail_sq": "Nëse nyja lëviz ende, përsërite ngjitjen me më shumë ngjitës dhe shtrëngim më të fortë.",
+          "media_q": "test repaired chair"
         }
       ],
       "sources": [
         "https://gorillatough.com/pro-tips/how-long-should-i-clamp-wood-glue"
+      ],
+      "prechecks_sq": [
+        "A ke 24 orë kohë që karrigia të mos përdoret?",
+        "A është ngjitësi për dru (jo ngjitës i çastit)?"
       ]
     },
     {
@@ -826,7 +942,10 @@
           ],
           "del": [
             "drawer_full"
-          ]
+          ],
+          "check_sq": "A është sirtari bosh?",
+          "check_fail_sq": "Nxirri të gjitha sendet; sirtari i rëndë del dhe hyn më vështirë.",
+          "media_q": "remove drawer from runners"
         },
         {
           "id": "pull_out",
@@ -845,7 +964,10 @@
             "drawer_empty"
           ],
           "safety_msg": "A full drawer is heavy: it falls on your feet and the contents break.",
-          "safety_msg_sq": "Sirtari plot është i rëndë: bie mbi këmbë dhe sendet brenda thyhen."
+          "safety_msg_sq": "Sirtari plot është i rëndë: bie mbi këmbë dhe sendet brenda thyhen.",
+          "check_sq": "A doli sirtari pa forcë?",
+          "check_fail_sq": "Kërko levat e vogla plastike anash shinave dhe shtypi para se ta tërheqësh.",
+          "media_q": "remove drawer with lever release"
         },
         {
           "id": "force_drawer",
@@ -875,7 +997,10 @@
           ],
           "del": [
             "drawer_off_track"
-          ]
+          ],
+          "check_sq": "A janë rrotat e të dyja anëve brenda shinave?",
+          "check_fail_sq": "Shiko nga anash me dritë; rrota që qëndron mbi shinë e ngre sirtarin pjerrët.",
+          "media_q": "put drawer back on runners wheels"
         },
         {
           "id": "push_in",
@@ -890,7 +1015,10 @@
           ],
           "del": [
             "drawer_out"
-          ]
+          ],
+          "check_sq": "A hyri sirtari deri në fund pa forcë?",
+          "check_fail_sq": "Nxirre përsëri dhe kontrollo rrotat; mos e shtyj me forcë.",
+          "media_q": "drawer back on track"
         },
         {
           "id": "test_drawer",
@@ -903,7 +1031,10 @@
           "add": [
             "drawer_tested"
           ],
-          "del": []
+          "del": [],
+          "check_sq": "A hapet dhe mbyllet sirtari lehtë, pa dalë nga shinat?",
+          "check_fail_sq": "Nëse del sërish, kontrollo që shina nuk është e lirë: shtrëngo vidat e shinës.",
+          "media_q": "drawer runner tighten screws"
         },
         {
           "id": "refill",
@@ -923,6 +1054,279 @@
       ],
       "sources": [
         "https://static.wrenkitchens.com/pdf/assembly_guides/drawer_removal_guide.pdf"
+      ],
+      "prechecks_sq": [
+        "A e di nëse shinat kanë rrota apo janë shina me sfera (teleskopike)?"
+      ]
+    },
+    {
+      "id": "railing_loose",
+      "category": "stairs",
+      "title": "Tighten a loose stair railing or glass balustrade clamp",
+      "title_sq": "Shtrëngo parmakun ose kapëset e xhamit të shkallëve",
+      "description": "The handrail or glass panel moves because the clamp/bracket bolts loosened. The glass itself is intact.",
+      "description_sq": "Parmaku ose xhami lëviz sepse vidat e kapëseve/mbajtëseve janë liruar. Vetë xhami është i plotë.",
+      "initial": [
+        "railing_loose"
+      ],
+      "goal": [
+        "clamps_tight",
+        "railing_tested"
+      ],
+      "actions": [
+        {
+          "id": "get_allen_key",
+          "label": "Get the Allen key that fits the clamp bolts",
+          "label_sq": "Merr çelësin Imbus që i përshtatet vidave të kapëses",
+          "pre": [],
+          "add": [
+            "has_allen_key"
+          ],
+          "del": [],
+          "tools": [
+            "allen_key"
+          ]
+        },
+        {
+          "id": "inspect_glass",
+          "label": "Check the glass and the clamps for cracks",
+          "label_sq": "Kontrollo xhamin dhe kapëset: a ka çarje?",
+          "pre": [],
+          "add": [
+            "glass_ok"
+          ],
+          "del": [],
+          "check_sq": "A është xhami pa asnjë çarje, as te skajet pranë kapëseve?",
+          "check_fail_sq": "Ndalo këtu: xhami i çarë nuk shtrëngohet. Mos u mbështet dhe thirr xhamxhiun.",
+          "media_q": "glass balustrade clamp inspection"
+        },
+        {
+          "id": "find_loose",
+          "label": "Push gently to find which clamp or bracket moves",
+          "label_sq": "Shtyje lehtë parmakun për të gjetur cila kapëse ose mbajtëse lëviz",
+          "pre": [],
+          "add": [
+            "loose_found"
+          ],
+          "del": [],
+          "check_sq": "A e gjete kapësen ose mbajtësen që lëviz?",
+          "check_fail_sq": "Shtyje në pika të ndryshme dhe shiko ku lëviz metali në raport me xhamin ose murin.",
+          "media_q": "loose glass railing clamp"
+        },
+        {
+          "id": "support_glass",
+          "label": "Have someone hold the glass/handrail while you work",
+          "label_sq": "Kërko dikë ta mbajë xhamin/parmakun ndërsa punon",
+          "pre": [],
+          "add": [
+            "glass_supported"
+          ],
+          "del": [],
+          "check_sq": "A e mban dikush xhamin gjatë gjithë kohës?",
+          "check_fail_sq": "Mos vazhdo vetëm: një xham i liruar mund të rrëshqasë kur e lëviz vidën.",
+          "media_q": "glass balustrade installation two people"
+        },
+        {
+          "id": "tighten_clamp",
+          "label": "Tighten the clamp/bracket bolts a little at a time, crosswise",
+          "label_sq": "Shtrëngo vidat e kapëses/mbajtëses pak nga pak, në kryq",
+          "pre": [
+            "has_allen_key",
+            "loose_found",
+            "railing_loose"
+          ],
+          "add": [
+            "clamps_tight"
+          ],
+          "del": [
+            "railing_loose"
+          ],
+          "safety": [
+            "glass_ok",
+            "glass_supported"
+          ],
+          "safety_msg": "With cracked glass, or without someone holding it, the panel can slip and break.",
+          "safety_msg_sq": "Me xham të çarë, ose pa dikë që e mban, xhami mund të rrëshqasë dhe të thyhet.",
+          "check_sq": "A ndaloi kapësja së lëvizuri, pa u shtrënguar aq sa të shtypë xhamin?",
+          "check_fail_sq": "Nëse vida rrotullohet pa u kapur ose mbajtësja lëviz në mur, tipli është prishur: thirr mjeshtrin.",
+          "media_q": "how to tighten glass balustrade clamp"
+        },
+        {
+          "id": "overtighten",
+          "label": "Tighten as hard as you can with a lever",
+          "label_sq": "Shtrëngoje sa më fort, me levë",
+          "pre": [
+            "has_allen_key"
+          ],
+          "add": [],
+          "del": [],
+          "safety": [
+            "__never__"
+          ],
+          "safety_msg": "Over-tightening cracks tempered glass around the clamp.",
+          "safety_msg_sq": "Shtrëngimi i tepërt e çan xhamin rreth kapëses."
+        },
+        {
+          "id": "test_railing",
+          "label": "Test: push the railing firmly at several points",
+          "label_sq": "Provoje: shtyje parmakun fort në disa pika",
+          "pre": [
+            "clamps_tight"
+          ],
+          "add": [
+            "railing_tested"
+          ],
+          "del": [],
+          "check_sq": "A rri parmaku pa lëvizur kur e shtyn fort?",
+          "check_fail_sq": "Gjej kapësen tjetër që lëviz dhe përsërit hapat; nëse lëviz e gjithë shtylla, thirr mjeshtrin.",
+          "media_q": "test glass railing stability"
+        }
+      ],
+      "prechecks_sq": [
+        "A e ke mbyllur shkallën që të mos kalojë njeri ndërsa punon?",
+        "A ke dikë që të ndihmon ta mbajë xhamin?"
+      ],
+      "sources": [
+        "https://www.dciron.co.uk/cdn/shop/files/Glass_Clamp_Installation_Guide.pdf"
+      ]
+    },
+    {
+      "id": "socket_cover",
+      "category": "electrical",
+      "title": "Tighten a loose socket/switch cover plate (power off, cover screw only)",
+      "title_sq": "Shtrëngo kapakun e lirë të prizës (vetëm vida e kapakut, me siguresë të fikur)",
+      "description": "Only the plastic cover plate is loose; the socket works and shows no damage. Nothing behind the cover is touched.",
+      "description_sq": "Vetëm kapaku plastik është i lirë; priza punon dhe s'ka dëmtime. Asgjë pas kapakut nuk preket.",
+      "initial": [
+        "cover_loose"
+      ],
+      "goal": [
+        "cover_tight",
+        "socket_tested"
+      ],
+      "actions": [
+        {
+          "id": "breaker_off",
+          "label": "Switch off the room's breaker in the fuse box",
+          "label_sq": "Fik siguresën e dhomës në kutinë e siguresave",
+          "pre": [],
+          "add": [
+            "power_off"
+          ],
+          "del": [],
+          "check_sq": "A u fik drita ose llamba e lidhur në atë prizë?",
+          "check_fail_sq": "Mos vazhdo: provo një siguresë tjetër ose fik çelësin kryesor.",
+          "media_q": "how to turn off circuit breaker for outlet"
+        },
+        {
+          "id": "test_dead",
+          "label": "Check with a non-contact tester that the socket is dead",
+          "label_sq": "Kontrollo me tester pa kontakt që priza s'ka rrymë",
+          "pre": [
+            "power_off"
+          ],
+          "add": [
+            "verified_dead"
+          ],
+          "del": [],
+          "tools": [
+            "voltage_tester"
+          ],
+          "check_sq": "A hesht testeri (pa dritë dhe pa zë) te të dyja vrimat e prizës?",
+          "check_fail_sq": "Priza ka ende rrymë: mos e prek. Fik çelësin kryesor ose thirr elektricistin.",
+          "media_q": "non contact voltage tester outlet"
+        },
+        {
+          "id": "inspect_socket",
+          "label": "Look for cracks or burn marks on the cover and socket",
+          "label_sq": "Shiko kapakun dhe prizën: a ka plasaritje ose gjurmë djegieje?",
+          "pre": [],
+          "add": [
+            "no_damage"
+          ],
+          "del": [],
+          "check_sq": "A janë kapaku dhe priza pa plasaritje dhe pa njolla të zeza?",
+          "check_fail_sq": "Ndalo: priza e dëmtuar ndërrohet vetëm nga elektricisti.",
+          "media_q": "burnt outlet signs"
+        },
+        {
+          "id": "get_screwdriver",
+          "label": "Get a screwdriver that fits the cover screw",
+          "label_sq": "Merr kaçavidën që i përshtatet vidës së kapakut",
+          "pre": [],
+          "add": [
+            "has_screwdriver"
+          ],
+          "del": [],
+          "tools": [
+            "screwdriver_flat"
+          ]
+        },
+        {
+          "id": "tighten_cover",
+          "label": "Tighten only the cover screw, gently",
+          "label_sq": "Shtrëngo vetëm vidën e kapakut, lehtë",
+          "pre": [
+            "has_screwdriver",
+            "cover_loose"
+          ],
+          "add": [
+            "cover_tight"
+          ],
+          "del": [
+            "cover_loose"
+          ],
+          "safety": [
+            "power_off",
+            "verified_dead",
+            "no_damage"
+          ],
+          "safety_msg": "Without the breaker off and a tester check, the screwdriver can touch live parts.",
+          "safety_msg_sq": "Pa e fikur siguresën dhe pa e kontrolluar me tester, kaçavida mund të prekë pjesë me rrymë.",
+          "check_sq": "A rri kapaku drejt pas murit dhe nuk lëviz më?",
+          "check_fail_sq": "Nëse vida rrotullohet pa u kapur, ose duhet hequr kapaku për ta rregulluar, thirr elektricistin.",
+          "media_q": "tighten outlet cover plate screw"
+        },
+        {
+          "id": "open_socket",
+          "label": "Remove the cover and tighten the screws inside the socket",
+          "label_sq": "Hiqe kapakun dhe shtrëngo vidat brenda prizës",
+          "pre": [
+            "has_screwdriver"
+          ],
+          "add": [],
+          "del": [],
+          "safety": [
+            "__never__"
+          ],
+          "safety_msg": "The screws inside hold the wires: this is a job for an electrician only.",
+          "safety_msg_sq": "Vidat brenda prizës mbajnë telat: kjo është punë vetëm për elektricistin."
+        },
+        {
+          "id": "power_on_test",
+          "label": "Switch the breaker back on and test the socket with a lamp",
+          "label_sq": "Ndize siguresën dhe provo prizën me një llambë",
+          "pre": [
+            "cover_tight"
+          ],
+          "add": [
+            "socket_tested"
+          ],
+          "del": [
+            "power_off"
+          ],
+          "check_sq": "A punon priza dhe kapaku rri i palëvizshëm?",
+          "check_fail_sq": "Fik siguresën përsëri dhe thirr elektricistin.",
+          "media_q": "test outlet with lamp"
+        }
+      ],
+      "prechecks_sq": [
+        "A e di ku është kutia e siguresave?",
+        "A ke tester pa kontakt (tester për rrymë)?"
+      ],
+      "sources": [
+        "https://www.ifixit.com/Guide/Electric+Outlet+Cover+Replacement/139009",
+        "https://www.homesandgardens.com/solved/how-to-fix-loose-outlets"
       ]
     }
   ]

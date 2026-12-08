@@ -100,6 +100,11 @@
       "sq": "pinca",
       "mk": "klešti",
       "pattern": "pinc\\w*"
+    },
+    {
+      "sq": "parmak",
+      "mk": "ograda",
+      "pattern": "parmak\\w*"
     }
   ]
 }

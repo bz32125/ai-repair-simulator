@@ -27,16 +27,21 @@ import os
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 ROOT = Path(__file__).parent
-CLASSES = ["cabinet_door", "chair_table", "door_handle", "drawer"]
+# "other" = none of our objects (bath, sink, fridge, bed…): lets the model say "this is not one of mine"
+CLASSES = ["cabinet_door", "chair_table", "door_handle", "drawer", "other", "railing", "wall_socket"]
 SIZE = 224
 SEED = 42
 
 
 def is_test(path):
+    """Frozen test split for the public photos. Own photos (vetjake/) are always training data: their test
+    photos live in a separate folder (test_vetjake/), split by OBJECT so the same drawer is never on both sides."""
+    if "vetjake" in Path(path).parts:
+        return False
     return int(hashlib.md5(Path(path).stem.encode()).hexdigest(), 16) % 5 == 0
 
 
@@ -50,7 +55,7 @@ def list_photos(data_dir):
 
 
 def load_image(path):
-    im = Image.open(path).convert("RGB")
+    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")  # phone photos: honour the EXIF rotation
     im = im.resize((SIZE, SIZE), Image.BILINEAR)  # the whole photo, slightly squeezed: no part is cut off
     return np.asarray(im, dtype=np.float32)  # 0..255, MobileNetV3 in Keras rescales inside the model
 
@@ -72,6 +77,8 @@ def build_model(n_classes, weights="imagenet"):
     x = layers.RandomRotation(0.05)(x)
     x = layers.RandomZoom(0.15)(x)
     x = layers.RandomContrast(0.2)(x)
+    x = layers.RandomBrightness(0.2, value_range=(0, 255))(x)  # home photos: dim or bright rooms
+    x = layers.RandomTranslation(0.1, 0.1)(x)  # the object is not always in the centre
     x = base(x, training=False)
     x = layers.Dropout(0.3)(x)
     out = layers.Dense(n_classes, activation="softmax")(x)

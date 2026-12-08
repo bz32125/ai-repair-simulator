@@ -1,37 +1,73 @@
 {
  "model": "MobileNetV3-Small (ImageNet) frozen + new softmax layer",
  "epochs": 25,
- "n_train": 208,
- "n_test": 55,
+ "n_train": 361,
+ "n_test": 91,
  "cv": {
   "k": 5,
   "fold_accuracy": [
-   0.9285714285714286,
-   0.8095238095238095,
-   0.9285714285714286,
-   0.8292682926829268,
-   0.8536585365853658
+   0.8082191780821918,
+   0.8333333333333334,
+   0.8055555555555556,
+   0.8194444444444444,
+   0.8611111111111112
   ],
-  "mean": 0.8699186991869918,
-  "std": 0.0498892302259575
+  "mean": 0.8255327245053273,
+  "std": 0.020310511636350878
  },
  "test": {
-  "n": 55,
-  "accuracy": 0.9636363636363636,
+  "n": 91,
+  "accuracy": 0.9120879120879121,
   "per_class": {
    "cabinet_door": 0.9166666666666666,
    "chair_table": 1.0,
    "door_handle": 1.0,
-   "drawer": 0.9375
+   "drawer": 0.875,
+   "other": 0.7777777777777778,
+   "railing": 1.0,
+   "wall_socket": 0.9
   },
   "confusion_matrix": [
    [
     11,
     0,
     0,
-    1
+    1,
+    0,
+    0,
+    0
    ],
    [
+    0,
+    14,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    14,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    2,
     0,
     14,
     0,
@@ -40,14 +76,20 @@
    [
     0,
     0,
-    13,
+    0,
+    0,
+    0,
+    8,
     0
    ],
    [
+    0,
+    0,
     1,
     0,
     0,
-    15
+    0,
+    9
    ]
   ],
   "predictions": [
@@ -55,169 +97,169 @@
     "file": "dataset/cabinet_door/publike/oi_1621d117c6fadcff.jpg",
     "true": "cabinet_door",
     "pred": "cabinet_door",
-    "confidence": 0.983
+    "confidence": 0.91
    },
    {
     "file": "dataset/cabinet_door/publike/oi_17a19273286e8b0d.jpg",
     "true": "cabinet_door",
     "pred": "cabinet_door",
-    "confidence": 0.982
+    "confidence": 0.489
    },
    {
     "file": "dataset/cabinet_door/publike/oi_2924756d0c31e5b1.jpg",
     "true": "cabinet_door",
     "pred": "cabinet_door",
-    "confidence": 0.957
+    "confidence": 0.936
    },
    {
     "file": "dataset/cabinet_door/publike/oi_471ba397c1298e73.jpg",
     "true": "cabinet_door",
     "pred": "cabinet_door",
-    "confidence": 0.989
+    "confidence": 0.925
    },
    {
     "file": "dataset/cabinet_door/publike/oi_61075c8181ccb557.jpg",
     "true": "cabinet_door",
     "pred": "drawer",
-    "confidence": 0.744
+    "confidence": 0.538
    },
    {
     "file": "dataset/cabinet_door/publike/oi_7cb5d85c36ae0731.jpg",
     "true": "cabinet_door",
     "pred": "cabinet_door",
-    "confidence": 0.823
+    "confidence": 0.684
    },
    {
     "file": "dataset/cabinet_door/publike/oi_87b7df851510a2c6.jpg",
     "true": "cabinet_door",
     "pred": "cabinet_door",
-    "confidence": 0.96
+    "confidence": 0.837
    },
    {
     "file": "dataset/cabinet_door/publike/oi_9a7f49e10d1b84fb.jpg",
     "true": "cabinet_door",
     "pred": "cabinet_door",
-    "confidence": 0.963
+    "confidence": 0.898
    },
    {
     "file": "dataset/cabinet_door/publike/oi_a12ad8a06226a6dd.jpg",
     "true": "cabinet_door",
     "pred": "cabinet_door",
-    "confidence": 0.988
+    "confidence": 0.914
    },
    {
     "file": "dataset/cabinet_door/publike/oi_b2ecf4d96cf0f725.jpg",
     "true": "cabinet_door",
     "pred": "cabinet_door",
-    "confidence": 0.588
+    "confidence": 0.749
    },
    {
     "file": "dataset/cabinet_door/publike/oi_f7e44d5655206d3d.jpg",
     "true": "cabinet_door",
     "pred": "cabinet_door",
-    "confidence": 0.73
+    "confidence": 0.423
    },
    {
     "file": "dataset/cabinet_door/publike/oi_fbeb16e8a12ae749.jpg",
     "true": "cabinet_door",
     "pred": "cabinet_door",
-    "confidence": 0.835
+    "confidence": 0.931
    },
    {
     "file": "dataset/chair_table/publike/oi_00d1a180e2b016cc.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.858
+    "confidence": 0.516
    },
    {
     "file": "dataset/chair_table/publike/oi_088b700ab750a25e.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.985
+    "confidence": 0.95
    },
    {
     "file": "dataset/chair_table/publike/oi_0ac679413f6584f3.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.978
+    "confidence": 0.931
    },
    {
     "file": "dataset/chair_table/publike/oi_1e74c5a19fc5715c.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.995
+    "confidence": 0.966
    },
    {
     "file": "dataset/chair_table/publike/oi_2273e57565451305.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.995
+    "confidence": 0.992
    },
    {
     "file": "dataset/chair_table/publike/oi_3d6607b2c097e750.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.988
+    "confidence": 0.996
    },
    {
     "file": "dataset/chair_table/publike/oi_4ac05483a6f0ee1d.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.991
+    "confidence": 0.982
    },
    {
     "file": "dataset/chair_table/publike/oi_52d5df40cd0db5af.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.871
+    "confidence": 0.877
    },
    {
     "file": "dataset/chair_table/publike/oi_5b31c4e202e634dc.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.989
+    "confidence": 0.813
    },
    {
     "file": "dataset/chair_table/publike/oi_6c198953b508242f.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.573
+    "confidence": 0.487
    },
    {
     "file": "dataset/chair_table/publike/oi_8d0a40ae0a8e4d87.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.921
+    "confidence": 0.933
    },
    {
     "file": "dataset/chair_table/publike/oi_ba7149a7a8013fca.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.994
+    "confidence": 0.999
    },
    {
     "file": "dataset/chair_table/publike/oi_c16a15803f65f084.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.999
+    "confidence": 0.998
    },
    {
     "file": "dataset/chair_table/publike/oi_f2aad6615a61425f.jpg",
     "true": "chair_table",
     "pred": "chair_table",
-    "confidence": 0.979
+    "confidence": 0.974
    },
    {
     "file": "dataset/door_handle/publike/oi_0da59701a5b977f3.jpg",
     "true": "door_handle",
     "pred": "door_handle",
-    "confidence": 1.0
+    "confidence": 0.998
    },
    {
     "file": "dataset/door_handle/publike/oi_14be2d6ab16cf97f.jpg",
     "true": "door_handle",
     "pred": "door_handle",
-    "confidence": 0.973
+    "confidence": 0.847
    },
    {
     "file": "dataset/door_handle/publike/oi_23e207e353febe26.jpg",
@@ -235,25 +277,25 @@
     "file": "dataset/door_handle/publike/oi_3df2bd9f124db408.jpg",
     "true": "door_handle",
     "pred": "door_handle",
-    "confidence": 0.929
+    "confidence": 0.859
    },
    {
     "file": "dataset/door_handle/publike/oi_51cef3f78f5edfe5.jpg",
     "true": "door_handle",
     "pred": "door_handle",
-    "confidence": 0.999
+    "confidence": 0.941
    },
    {
     "file": "dataset/door_handle/publike/oi_54f549c1ef45078c.jpg",
     "true": "door_handle",
     "pred": "door_handle",
-    "confidence": 0.889
+    "confidence": 0.781
    },
    {
     "file": "dataset/door_handle/publike/oi_60b0562e30e0c69a.jpg",
     "true": "door_handle",
     "pred": "door_handle",
-    "confidence": 0.998
+    "confidence": 1.0
    },
    {
     "file": "dataset/door_handle/publike/oi_6deb15351f8fe9d6.jpg",
@@ -265,121 +307,531 @@
     "file": "dataset/door_handle/publike/oi_76daa79117fc7d19.jpg",
     "true": "door_handle",
     "pred": "door_handle",
-    "confidence": 0.999
+    "confidence": 0.994
    },
    {
     "file": "dataset/door_handle/publike/oi_8079c9badf083521.jpg",
     "true": "door_handle",
     "pred": "door_handle",
-    "confidence": 0.996
+    "confidence": 1.0
    },
    {
     "file": "dataset/door_handle/publike/oi_b3f7b7437cf89d1a.jpg",
     "true": "door_handle",
     "pred": "door_handle",
-    "confidence": 0.999
+    "confidence": 0.984
    },
    {
     "file": "dataset/door_handle/publike/oi_edd0d41bd3f9e46d.jpg",
     "true": "door_handle",
     "pred": "door_handle",
-    "confidence": 0.999
+    "confidence": 0.896
    },
    {
     "file": "dataset/drawer/publike/oi_007e642305c77662.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.874
+    "confidence": 0.61
    },
    {
     "file": "dataset/drawer/publike/oi_02b8b8d9449a90a7.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.798
+    "confidence": 0.636
    },
    {
     "file": "dataset/drawer/publike/oi_0586ee35cbdc5683.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.984
+    "confidence": 0.961
    },
    {
     "file": "dataset/drawer/publike/oi_067b31e56323505d.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.988
+    "confidence": 0.99
    },
    {
     "file": "dataset/drawer/publike/oi_08443372c51be875.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.96
+    "confidence": 0.848
    },
    {
     "file": "dataset/drawer/publike/oi_0cc6f8b9e3087114.jpg",
     "true": "drawer",
-    "pred": "drawer",
-    "confidence": 0.527
+    "pred": "cabinet_door",
+    "confidence": 0.689
    },
    {
     "file": "dataset/drawer/publike/oi_1304f6c16a4733c8.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.677
+    "confidence": 0.503
    },
    {
     "file": "dataset/drawer/publike/oi_2fe75b5085ba4a70.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.905
+    "confidence": 0.973
    },
    {
     "file": "dataset/drawer/publike/oi_449e9d66b42832ad.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.738
+    "confidence": 0.707
    },
    {
     "file": "dataset/drawer/publike/oi_515104729e34822e.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.97
+    "confidence": 0.984
    },
    {
     "file": "dataset/drawer/publike/oi_51ace9ae6cacd795.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.773
+    "confidence": 0.744
    },
    {
     "file": "dataset/drawer/publike/oi_54eb19a64640fcd0.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.936
+    "confidence": 0.985
    },
    {
     "file": "dataset/drawer/publike/oi_5a67af57f20fe7d6.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.639
+    "confidence": 0.874
    },
    {
     "file": "dataset/drawer/publike/oi_75a2b0c19ae2cef7.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.93
+    "confidence": 0.982
    },
    {
     "file": "dataset/drawer/publike/oi_ce29807e563d96c4.jpg",
     "true": "drawer",
     "pred": "drawer",
-    "confidence": 0.99
+    "confidence": 0.988
    },
    {
     "file": "dataset/drawer/publike/oi_d80700a0235c1e3c.jpg",
     "true": "drawer",
     "pred": "cabinet_door",
-    "confidence": 0.603
+    "confidence": 0.562
+   },
+   {
+    "file": "dataset/other/publike/oi_052ad10084ada6a2.jpg",
+    "true": "other",
+    "pred": "cabinet_door",
+    "confidence": 0.522
+   },
+   {
+    "file": "dataset/other/publike/oi_082b50254afc81a3.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.82
+   },
+   {
+    "file": "dataset/other/publike/oi_1eff89766bf76828.jpg",
+    "true": "other",
+    "pred": "door_handle",
+    "confidence": 0.999
+   },
+   {
+    "file": "dataset/other/publike/oi_2f0a18a409d5a769.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.975
+   },
+   {
+    "file": "dataset/other/publike/oi_5de300995c93ef8b.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.702
+   },
+   {
+    "file": "dataset/other/publike/oi_63effbadae784aed.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.971
+   },
+   {
+    "file": "dataset/other/publike/oi_81e52d12b96163b2.jpg",
+    "true": "other",
+    "pred": "cabinet_door",
+    "confidence": 0.661
+   },
+   {
+    "file": "dataset/other/publike/oi_82af8ecf17d42a78.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.671
+   },
+   {
+    "file": "dataset/other/publike/oi_83f459662fc4fb12.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.876
+   },
+   {
+    "file": "dataset/other/publike/oi_853579ce99af4480.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.849
+   },
+   {
+    "file": "dataset/other/publike/oi_903863dca3cf21fa.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.971
+   },
+   {
+    "file": "dataset/other/publike/oi_939a88159930486c.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.872
+   },
+   {
+    "file": "dataset/other/publike/oi_b2a1b2f9988a7b44.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.959
+   },
+   {
+    "file": "dataset/other/publike/oi_c32bcf75b004e27d.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.518
+   },
+   {
+    "file": "dataset/other/publike/oi_daded832e3ae26b5.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.587
+   },
+   {
+    "file": "dataset/other/publike/oi_e0a39e03cde5c540.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.96
+   },
+   {
+    "file": "dataset/other/publike/oi_f0eee7ed3274eed4.jpg",
+    "true": "other",
+    "pred": "door_handle",
+    "confidence": 0.632
+   },
+   {
+    "file": "dataset/other/publike/oi_f279a9d809a63de3.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.751
+   },
+   {
+    "file": "dataset/railing/publike/oi_15c558cb64f0db77.jpg",
+    "true": "railing",
+    "pred": "railing",
+    "confidence": 0.34
+   },
+   {
+    "file": "dataset/railing/publike/oi_2167f3d29a0d02b5.jpg",
+    "true": "railing",
+    "pred": "railing",
+    "confidence": 0.679
+   },
+   {
+    "file": "dataset/railing/publike/oi_358a88828eaca3ad.jpg",
+    "true": "railing",
+    "pred": "railing",
+    "confidence": 0.972
+   },
+   {
+    "file": "dataset/railing/publike/oi_47f1a72d56b811af.jpg",
+    "true": "railing",
+    "pred": "railing",
+    "confidence": 0.573
+   },
+   {
+    "file": "dataset/railing/publike/oi_8653d6e152407bb4.jpg",
+    "true": "railing",
+    "pred": "railing",
+    "confidence": 0.677
+   },
+   {
+    "file": "dataset/railing/publike/oi_aa1188b466a9ad32.jpg",
+    "true": "railing",
+    "pred": "railing",
+    "confidence": 0.848
+   },
+   {
+    "file": "dataset/railing/publike/oi_f46821a82ef4dc33.jpg",
+    "true": "railing",
+    "pred": "railing",
+    "confidence": 0.873
+   },
+   {
+    "file": "dataset/railing/publike/oi_fc969b0950ff60f0.jpg",
+    "true": "railing",
+    "pred": "railing",
+    "confidence": 0.997
+   },
+   {
+    "file": "dataset/wall_socket/publike/oi_02ef77b205b54304.jpg",
+    "true": "wall_socket",
+    "pred": "wall_socket",
+    "confidence": 1.0
+   },
+   {
+    "file": "dataset/wall_socket/publike/oi_3f9a035c1f13e786.jpg",
+    "true": "wall_socket",
+    "pred": "door_handle",
+    "confidence": 0.586
+   },
+   {
+    "file": "dataset/wall_socket/publike/oi_6a5a2bbb354431eb.jpg",
+    "true": "wall_socket",
+    "pred": "wall_socket",
+    "confidence": 0.998
+   },
+   {
+    "file": "dataset/wall_socket/publike/oi_96775cf3e05cb256.jpg",
+    "true": "wall_socket",
+    "pred": "wall_socket",
+    "confidence": 0.694
+   },
+   {
+    "file": "dataset/wall_socket/publike/oi_abf8cc90370e7066.jpg",
+    "true": "wall_socket",
+    "pred": "wall_socket",
+    "confidence": 0.91
+   },
+   {
+    "file": "dataset/wall_socket/publike/oi_b3bb0619a5f551e5.jpg",
+    "true": "wall_socket",
+    "pred": "wall_socket",
+    "confidence": 0.995
+   },
+   {
+    "file": "dataset/wall_socket/publike/oi_b71b30e84967fdbd.jpg",
+    "true": "wall_socket",
+    "pred": "wall_socket",
+    "confidence": 0.983
+   },
+   {
+    "file": "dataset/wall_socket/publike/oi_ca7fe91567d8fc97.jpg",
+    "true": "wall_socket",
+    "pred": "wall_socket",
+    "confidence": 0.996
+   },
+   {
+    "file": "dataset/wall_socket/publike/oi_e69f6f45d428d8c7.jpg",
+    "true": "wall_socket",
+    "pred": "wall_socket",
+    "confidence": 0.997
+   },
+   {
+    "file": "dataset/wall_socket/publike/oi_ec59924d7484e7fb.jpg",
+    "true": "wall_socket",
+    "pred": "wall_socket",
+    "confidence": 0.994
+   }
+  ]
+ },
+ "extra_test": {
+  "n": 19,
+  "accuracy": 0.7368421052631579,
+  "per_class": {
+   "cabinet_door": 1.0,
+   "chair_table": 0.75,
+   "door_handle": 0.5,
+   "drawer": 1.0,
+   "other": 0.5,
+   "railing": 0.0,
+   "wall_socket": 0.0
+  },
+  "confusion_matrix": [
+   [
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    3,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  ],
+  "predictions": [
+   {
+    "file": "test_vetjake/cabinet_door/besnik_001.jpg",
+    "true": "cabinet_door",
+    "pred": "cabinet_door",
+    "confidence": 0.775
+   },
+   {
+    "file": "test_vetjake/cabinet_door/besnik_002.jpg",
+    "true": "cabinet_door",
+    "pred": "cabinet_door",
+    "confidence": 0.93
+   },
+   {
+    "file": "test_vetjake/cabinet_door/besnik_003.jpg",
+    "true": "cabinet_door",
+    "pred": "cabinet_door",
+    "confidence": 0.891
+   },
+   {
+    "file": "test_vetjake/cabinet_door/besnik_obj11_1.jpg",
+    "true": "cabinet_door",
+    "pred": "cabinet_door",
+    "confidence": 0.581
+   },
+   {
+    "file": "test_vetjake/cabinet_door/besnik_obj11_2.jpg",
+    "true": "cabinet_door",
+    "pred": "cabinet_door",
+    "confidence": 0.833
+   },
+   {
+    "file": "test_vetjake/cabinet_door/besnik_obj11_3.jpg",
+    "true": "cabinet_door",
+    "pred": "cabinet_door",
+    "confidence": 0.934
+   },
+   {
+    "file": "test_vetjake/cabinet_door/besnik_obj11_4.jpg",
+    "true": "cabinet_door",
+    "pred": "cabinet_door",
+    "confidence": 0.769
+   },
+   {
+    "file": "test_vetjake/chair_table/besnik_001.jpg",
+    "true": "chair_table",
+    "pred": "other",
+    "confidence": 0.354
+   },
+   {
+    "file": "test_vetjake/chair_table/besnik_002.jpg",
+    "true": "chair_table",
+    "pred": "chair_table",
+    "confidence": 0.757
+   },
+   {
+    "file": "test_vetjake/chair_table/besnik_obj11_1.jpg",
+    "true": "chair_table",
+    "pred": "chair_table",
+    "confidence": 0.554
+   },
+   {
+    "file": "test_vetjake/chair_table/besnik_obj11_2.jpg",
+    "true": "chair_table",
+    "pred": "chair_table",
+    "confidence": 0.627
+   },
+   {
+    "file": "test_vetjake/door_handle/besnik_001.jpg",
+    "true": "door_handle",
+    "pred": "cabinet_door",
+    "confidence": 0.496
+   },
+   {
+    "file": "test_vetjake/door_handle/besnik_002.jpg",
+    "true": "door_handle",
+    "pred": "door_handle",
+    "confidence": 0.656
+   },
+   {
+    "file": "test_vetjake/drawer/besnik_001.jpg",
+    "true": "drawer",
+    "pred": "drawer",
+    "confidence": 0.467
+   },
+   {
+    "file": "test_vetjake/drawer/besnik_obj11_1.jpg",
+    "true": "drawer",
+    "pred": "drawer",
+    "confidence": 0.505
+   },
+   {
+    "file": "test_vetjake/other/besnik_001.jpg",
+    "true": "other",
+    "pred": "cabinet_door",
+    "confidence": 0.429
+   },
+   {
+    "file": "test_vetjake/other/besnik_obj11_1.jpg",
+    "true": "other",
+    "pred": "other",
+    "confidence": 0.462
+   },
+   {
+    "file": "test_vetjake/railing/besnik_001.jpg",
+    "true": "railing",
+    "pred": "other",
+    "confidence": 0.568
+   },
+   {
+    "file": "test_vetjake/wall_socket/besnik_001.jpg",
+    "true": "wall_socket",
+    "pred": "other",
+    "confidence": 0.584
    }
   ]
  }

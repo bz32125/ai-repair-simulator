@@ -2,6 +2,7 @@
 import json
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,6 +24,15 @@ def leaves(node):
     else:
         yield node
 
+
+
+
+def all_pages_app():
+    """The app with every section on one page (?page=all), so a test can reach any section."""
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+    at.query_params["page"] = "all"
+    return at.run()
 
 class PlannerTests(unittest.TestCase):
     def test_every_scenario_is_solvable_and_optimal(self):
@@ -92,17 +102,50 @@ class RecognizerTests(unittest.TestCase):
 
 
 class AppTests(unittest.TestCase):
-    def run_app(self, lang, text):
+    def run_app(self, lang, text, confirm=True):
         from streamlit.testing.v1 import AppTest
-        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        at = all_pages_app()
         at.chat_input[0].set_value(text).run()
         self.assertFalse(at.exception)
+        if confirm and any(b.key == "confirm_yes" for b in at.button):  # "Is this the object?" -> yes
+            at.button(key="confirm_yes").click().run()
+            self.assertFalse(at.exception)
         return at
+
+    def test_object_is_confirmed_before_the_questions(self):
+        at = self.run_app("sq", "Sirtari ka dalë nga shinat", confirm=False)
+        self.assertIn("Sirtar", " ".join(m.value for m in at.markdown))
+        self.assertFalse([b for b in at.button if b.key and b.key.startswith("pre_")])  # no questions yet
+        at.button(key="confirm_yes").click().run()
+        self.assertTrue([b for b in at.button if b.key and b.key.startswith("pre_")])
+
+    def test_wrong_object_goes_to_the_list(self):
+        at = self.run_app("sq", "Sirtari ka dalë nga shinat", confirm=False)
+        at.button(key="confirm_no").click().run()
+        self.assertFalse(at.exception)
+        self.assertTrue([b for b in at.button if b.key and b.key.startswith("pick_")])
 
     def test_safety_gate(self):
         for lang, text in [("sq", "teli i prizës nuk ka rrymë"), ("sq", "bojleri nuk ndizet, a ta hap?")]:
             at = self.run_app(lang, text)
             self.assertTrue(at.error, lang)
+
+    def test_socket_cover_only(self):
+        at = self.run_app("sq", "kapaku i prizës ka rënë nga muri", confirm=False)
+        self.assertIn("Prizë", " ".join(m.value for m in at.markdown))  # recognized, not blocked by the gate
+        at.button(key="confirm_yes").click().run()
+        self.assertTrue(at.warning)  # but the socket warning is shown
+        self.assertFalse([b for b in at.button if b.key and b.key.startswith("pre_")])  # socket tree asks instead
+        # the text already says "only the cover": answered automatically, now the tools question
+        at.button(key="tools_0").click().run()
+        self.assertFalse(at.exception)
+        text = " ".join(m.value for m in at.markdown)
+        self.assertIn("siguresën", text)
+        self.assertNotIn("brenda prizës", text)  # never: opening the socket
+
+    def test_socket_with_sparks_goes_to_safety(self):
+        at = self.run_app("sq", "priza bën shkëndija")
+        self.assertIn("vdekjeprurës", " ".join(e.value for e in at.error))
 
     def test_no_spoken_answer_unless_user_turns_it_on(self):
         import tts
@@ -125,7 +168,7 @@ class AppTests(unittest.TestCase):
             at.button(key=key).click().run()
             self.assertFalse(at.exception)
         self.assertEqual(at.success[0].value, glossary.annotate(SCEN["drawer_runners"]["title_sq"]))
-        self.assertEqual(len(at.checkbox), 6)
+        self.assertEqual(len([c for c in at.checkbox if c.key.startswith("step_")]), 6)
 
     def test_questions_already_answered_by_text_are_skipped(self):
         at = self.run_app("sq", "Sirtari ka dalë nga shinat")
@@ -144,12 +187,13 @@ class AppTests(unittest.TestCase):
 
     def test_pasted_manual_is_shown_with_the_steps(self):
         from streamlit.testing.v1 import AppTest
-        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        at = all_pages_app()
         manual = ("MALM chest of drawers\n\nDrawer runners: tilt the drawer 20 degrees, put the rear wheels "
                   "into the runner channel until it clicks, then push the drawer in.\n\n"
                   "Safety: fix the chest to the wall with the safety brackets.")
         at.text_area[0].set_value(manual).run()
         at.chat_input[0].set_value("Sirtari ka dalë nga shinat").run()
+        at.button(key="confirm_yes").click().run()
         for key in ["pre_0_no", "pre_1_no", "ans_3_0"]:
             at.button(key=key).click().run()
         self.assertFalse(at.exception)
@@ -161,7 +205,46 @@ class AppTests(unittest.TestCase):
             at.button(key=key).click().run()
         asked = [m.value for m in at.markdown if m.value.startswith("•")]
         self.assertTrue(3 <= len(asked) <= 5, asked)
-        self.assertEqual(len(at.checkbox), len(planner.astar(SCEN["chair_bolts"])[0]))
+        self.assertEqual(len([c for c in at.checkbox if c.key.startswith("step_")]), len(planner.astar(SCEN["chair_bolts"])[0]))
+
+    def test_control_question_after_a_step(self):
+        at = self.run_app("sq", "Karrigia lëkundet kur ulem")
+        for key in ["pre_0_no", "pre_1_no", "ans_2_0", "tools_0"]:
+            at.button(key=key).click().run()
+        plan = planner.astar(SCEN["chair_bolts"])[0]
+        i = next(n for n, a in enumerate(plan, 1) if a["id"] == "tighten_bolts")
+        self.assertTrue(any("youtube.com" in c.value for c in at.caption))  # video links next to the steps
+        at.checkbox(key=f"step_chair_bolts_{i}").check().run()
+        radio = at.radio(key=f"check_chair_bolts_{i}")
+        self.assertIn("lëkundja", radio.label)
+        radio.set_value("Jo").run()
+        self.assertFalse(at.exception)
+        self.assertTrue(any("filetimi" in w.value for w in at.warning))
+
+    def test_steps_show_video_thumbnails_and_tool_photo_links(self):
+        import media
+        with mock.patch.object(media, "check_video", return_value=True):
+            at = self.run_app("sq", "Karrigia lëkundet kur ulem")
+            for key in ["pre_0_no", "pre_1_no", "ans_2_0", "tools_0"]:
+                at.button(key=key).click().run()
+        html_ = " ".join(m.value for m in at.markdown)
+        self.assertIn("img.youtube.com/vi/-QoS-UApOWY", html_)          # thumbnail
+        self.assertIn("How to tighten a dining room chair", html_)        # video title
+        self.assertIn("tbm=isch", html_)                                  # tool -> photos
+        self.assertTrue(any("How to tighten a dining room chair" in c.value for c in at.caption))  # on its step
+
+    def test_search_tab_finds_videos(self):
+        from streamlit.testing.v1 import AppTest
+        at = all_pages_app()
+        at.text_input(key="search_tab_q").set_value("sirtari doli nga shinat").run()
+        self.assertFalse(at.exception)
+        self.assertTrue(any("youtube.com" in m.value and "Sirtari" in m.value for m in at.markdown))
+
+    def test_unknown_object_can_be_searched(self):
+        at = self.run_app("sq", "lavatriçja rrjedh")
+        at.button(key="pick_search").click().run()
+        self.assertFalse(at.exception)
+        self.assertTrue(any("ifixit.com" in m.value for m in at.markdown))
 
     def test_safety_question_stops_the_flow(self):
         at = self.run_app("sq", "Dera e dollapit varet")
@@ -269,22 +352,23 @@ class VoiceTests(unittest.TestCase):
 
     def test_app_has_microphone(self):
         from streamlit.testing.v1 import AppTest
-        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        at = all_pages_app()
         self.assertFalse(at.exception)
         self.assertTrue(any(w.type == "audio_input" for w in at.main))
 
     def test_technical_details_only_in_dev_mode(self):
         from streamlit.testing.v1 import AppTest
-        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        at = all_pages_app()
         self.assertFalse(at.exception)
-        labels = [t.label for t in at.tabs]
+        labels = [b.label for b in at.sidebar.button]
         self.assertNotIn("🧠 Si punon IA", labels)
         self.assertFalse(any("LLM" in c.value or "Njohja e zërit" in c.value for c in at.sidebar.caption))
         at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+        at.query_params["page"] = "all"
         at.query_params["dev"] = "1"
         at.run()
         self.assertFalse(at.exception)
-        self.assertIn("🧠 Si punon IA", [t.label for t in at.tabs])
+        self.assertIn("🧠 Si punon IA", [b.label for b in at.sidebar.button])
         self.assertTrue(any("LLM" in c.value for c in at.sidebar.caption))
 
 
@@ -421,3 +505,28 @@ class EvaluationSetTests(unittest.TestCase):
             cl = baseline.checklist(oid)
             self.assertIn(cl["covers"], SCEN, oid)
             self.assertGreaterEqual(len(cl["steps"]), 4, oid)
+
+
+class HomeSectionTest(unittest.TestCase):
+    def test_home_section_starts_the_assistant_for_one_object(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+        at.query_params["page"] = "home_repairs"
+        at.run()
+        self.assertFalse(at.exception)
+        at.button(key="tile_obj_drawer").click().run()  # "Fillo" on the drawer card
+        self.assertFalse(at.exception)
+        self.assertTrue([b for b in at.button if b.key and b.key.startswith("pre_")])  # first question shown
+
+
+class BackButtonTest(unittest.TestCase):
+    def test_back_returns_to_the_previous_page(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()  # home page
+        at.button(key="nav_tips").click().run()
+        at.button(key="nav_tools").click().run()
+        at.button(key="back").click().run()
+        self.assertEqual(at.session_state["page"], "tips")
+        at.button(key="back").click().run()
+        self.assertEqual(at.session_state["page"], "home")
+        self.assertFalse(at.exception)

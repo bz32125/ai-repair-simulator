@@ -1,0 +1,145 @@
+{
+  "_note": "Multimedia library for the search in media.py. Videos are YouTube SEARCH links (always work, newest videos), guides are the manufacturer pages/PDFs we checked the steps against. title_sq is shown; tags help the TF-IDF search (Albanian + Macedonian + English words).",
+  "items": [
+    {
+      "type": "video",
+      "title_sq": "Si të zgjedhësh kaçavidën e duhur (kryq, e sheshtë, Pozidriv)",
+      "tags": "kacavide vida screwdriver types phillips pozidriv flat",
+      "url": "https://www.youtube.com/results?search_query=screwdriver+types+phillips+pozidriv+explained",
+      "source": "youtube.com"
+    },
+    {
+      "type": "video",
+      "title_sq": "Si të përdorësh çelësin Imbus (gjashtëkëndësh)",
+      "tags": "imbus celes allen key hex bulon",
+      "url": "https://www.youtube.com/results?search_query=how+to+use+allen+key+hex+key",
+      "source": "youtube.com"
+    },
+    {
+      "type": "video",
+      "title_sq": "Vida që rrotullohet pa u kapur (vrima e prishur në dru)",
+      "tags": "vida rrotullohet nuk kapet vrime prishur dru stripped screw hole fix",
+      "url": "https://www.youtube.com/results?search_query=fix+stripped+screw+hole+wood",
+      "source": "youtube.com"
+    },
+    {
+      "type": "video",
+      "title_sq": "Mentesha e dollapit: tri vidat e rregullimit",
+      "tags": "mentesha dollap sarka vida rregullim cabinet hinge adjustment",
+      "url": "https://www.youtube.com/results?search_query=cabinet+hinge+adjustment+3+screws",
+      "source": "youtube.com"
+    },
+    {
+      "type": "video",
+      "title_sq": "Dera e dollapit nuk mbyllet mirë",
+      "tags": "dera dollap nuk mbyllet varet cabinet door not closing",
+      "url": "https://www.youtube.com/results?search_query=cabinet+door+not+closing+properly+fix",
+      "source": "youtube.com"
+    },
+    {
+      "type": "video",
+      "title_sq": "Sirtari ka dalë nga shinat",
+      "tags": "sirtar fioka shina rrota del drawer off track",
+      "url": "https://www.youtube.com/results?search_query=drawer+came+off+track+fix",
+      "source": "youtube.com"
+    },
+    {
+      "type": "video",
+      "title_sq": "Karrigia lëkundet: shtrëngo bulonat",
+      "tags": "karrige lekundet bulon kemba wobbly chair",
+      "url": "https://www.youtube.com/results?search_query=fix+wobbly+chair+tighten+bolts",
+      "source": "youtube.com"
+    },
+    {
+      "type": "video",
+      "title_sq": "Ringjitja e këmbës së karriges prej druri",
+      "tags": "karrige druri kemba ngjites kunj reglue chair",
+      "url": "https://www.youtube.com/results?search_query=reglue+wooden+chair+leg",
+      "source": "youtube.com"
+    },
+    {
+      "type": "video",
+      "title_sq": "Doreza e derës varet poshtë",
+      "tags": "doreza dere kvaka varet loose door handle",
+      "url": "https://www.youtube.com/results?search_query=fix+loose+drooping+door+lever+handle",
+      "source": "youtube.com"
+    },
+    {
+      "type": "video",
+      "title_sq": "Raft në mur: tipla dhe vida",
+      "tags": "raft mur tipla shpues shelf wall plugs",
+      "url": "https://www.youtube.com/results?search_query=how+to+put+up+a+shelf+wall+plugs",
+      "source": "youtube.com"
+    },
+    {
+      "type": "video",
+      "title_sq": "Detektori i kabllove para shpimit",
+      "tags": "detektor kabllo tub mur shpim wall detector",
+      "url": "https://www.youtube.com/results?search_query=how+to+use+wire+detector+before+drilling",
+      "source": "youtube.com"
+    },
+    {
+      "type": "guide",
+      "title_sq": "IKEA: riparimi i mobiljeve që lëkunden",
+      "tags": "ikea karrige tavoline lekundet wobbly furniture",
+      "url": "https://www.ikea.com/nl/en/circular/repair/wobbly-furniture-pub174a5140/",
+      "source": "ikea.com"
+    },
+    {
+      "type": "guide",
+      "title_sq": "Blum: rregullimi i menteshave (PDF)",
+      "tags": "blum mentesha rregullim hinge adjustment pdf",
+      "url": "https://cdn.shopify.com/s/files/1/0709/8495/8225/files/Blum_Straight_Arm_Hinge_Adjustments.pdf",
+      "source": "cdn.shopify.com"
+    },
+    {
+      "type": "guide",
+      "title_sq": "Wren: si hiqet dhe vendoset sirtari (PDF)",
+      "tags": "sirtar heqje shina wren drawer removal",
+      "url": "https://static.wrenkitchens.com/pdf/assembly_guides/drawer_removal_guide.pdf",
+      "source": "static.wrenkitchens.com"
+    },
+    {
+      "type": "guide",
+      "title_sq": "Gorilla: sa kohë shtrëngohet ngjitësi i drurit",
+      "tags": "ngjites druri kohe tharje gorilla wood glue clamp",
+      "url": "https://gorillatough.com/pro-tips/how-long-should-i-clamp-wood-glue",
+      "source": "gorillatough.com"
+    },
+    {
+      "type": "guide",
+      "title_sq": "Udhëzues dorezash 'lever on rose' (PDF)",
+      "tags": "doreza rozeta montim lever rose fitting",
+      "url": "https://graceandgloryhome.co.uk/wp-content/uploads/2025/01/Concealed_Lever_On_Rose_-_Fitting_Guide.pdf",
+      "source": "graceandgloryhome.co.uk"
+    },
+    {
+      "type": "video",
+      "title_sq": "Parmaku i xhamit lëviz: shtrëngo kapëset",
+      "tags": "parmak xham shkallë kapëse lëviz ograda railing glass balustrade clamp",
+      "url": "https://www.youtube.com/results?search_query=how+to+tighten+glass+balustrade+clamp",
+      "source": "YouTube (kërkim)"
+    },
+    {
+      "type": "video",
+      "title_sq": "Parmaku i drurit lëkundet: shtrëngo shtyllën",
+      "tags": "parmak dru shkallë shtyllë lëkundet ograda banister handrail loose",
+      "url": "https://www.youtube.com/results?search_query=fix+loose+banister+handrail",
+      "source": "YouTube (kërkim)"
+    },
+    {
+      "type": "video",
+      "title_sq": "Kapaku i prizës është i lirë (me siguresë të fikur)",
+      "tags": "prizë kapak vidë lirë çelës drite utičnica outlet cover plate loose",
+      "url": "https://www.youtube.com/results?search_query=outlet+cover+plate+not+flush+with+wall",
+      "source": "YouTube (kërkim)"
+    },
+    {
+      "type": "video",
+      "title_sq": "Si përdoret testeri pa kontakt",
+      "tags": "tester pa kontakt rrymë prizë fazomer non contact voltage tester",
+      "url": "https://www.youtube.com/results?search_query=how+to+use+a+non+contact+voltage+tester",
+      "source": "YouTube (kërkim)"
+    }
+  ]
+}

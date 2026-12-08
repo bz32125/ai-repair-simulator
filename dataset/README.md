@@ -2,11 +2,14 @@
 
 | Klasa | Publike: trajnim | Publike: test i ngrirë | Gjithsej publike | Vetjake |
 |---|---|---|---|---|
-| cabinet_door (derë dollapi) | 44 | 12 | 56 | 0 |
-| chair_table (karrige/tavolinë) | 47 | 14 | 61 | 0 |
-| door_handle (dorezë dere) | 69 | 13 | 82 | 0 |
-| drawer (sirtar) | 48 | 16 | 64 | 0 |
-| **Gjithsej** | 208 | 55 | **263** | 0 |
+| cabinet_door (derë dollapi) | 44 | 12 | 56 | 8 trajnim (5 objekte) + 7 test |
+| chair_table (karrige/tavolinë) | 47 | 14 | 61 | 4 test |
+| door_handle (dorezë dere) | 69 | 13 | 82 | 2 test |
+| drawer (sirtar) | 48 | 16 | 64 | 5 trajnim (3 objekte) + 2 test |
+| railing (parmak shkallësh, edhe me xham) | 41 | 8 | 49 | 1 test |
+| wall_socket (prizë/çelës drite) | 33 | 10 | 43 | 1 test |
+| other (asnjë nga këto: vaskë, lavaman, frigorifer, shtrat…) | 62 | 18 | 80 | 4 trajnim (2 objekte) + 2 test |
+| **Gjithsej** | 344 | 91 | **435** | 17 trajnim + 19 test |
 
 ## Burimi dhe licenca
 - Të gjitha fotot publike vijnë nga **Google Open Images V7** (foto nga Flickr), secila me licencë **CC BY 2.0**.
@@ -26,10 +29,12 @@ prandaj fotot e testit nuk lëvizin kurrë, edhe kur shtohen foto të reja. Mode
 ## Kufizimet (sinqerisht)
 - Fotot publike janë kryesisht nga SHBA/Europa Perëndimore dhe shpesh mobilje antike ose dyqane; nuk ngjajnë gjithmonë me banesat tona.
 - `cabinet_door` dhe `drawer` ngatërrohen lehtë (shumë komo kanë edhe dyer edhe sirtarë): 2 gabimet e testit janë pikërisht këto.
-- Ende **0 foto vetjake**. Saktësia në foto të bëra me telefon në shtëpi mund të jetë më e ulët; duhet matur (shih më poshtë).
+- **2026-12-08: 11 foto vetjake të para** (8 të 4 objekteve + 3 jashtë fushës), përdorur vetëm si test: 6/8 të sakta, shih [results/fotot_vetjake.md](../results/fotot_vetjake.md). Fotot nuk janë në repo (repo është publik), por te Besniku dhe te dosja e projektit. Saktësia në foto të bëra me telefon në shtëpi mund të jetë më e ulët; duhet matur (shih më poshtë).
 
 ## Fotot vetjake që mungojnë
 - **Minimumi: 20 foto për objekt (80 gjithsej)**, ideal 30 (120): 10–20 në `dataset/<klasa>/vetjake/` për trajnim
   dhe **10 për objekt në një dosje të veçantë** `test_vetjake/<klasa>/` që modeli s'i sheh kurrë.
 - Bëji nga kënde, drita dhe distanca të ndryshme; objekti të zërë pjesën më të madhe të fotos.
 - Pastaj: `python train_classifier.py --extra-test test_vetjake` jep saktësinë e vërtetë në fotot e tua.
+
+- **2026-12-08 (mbrëmje):** 25 foto vetjake të reja + klasa `other`. Fotot vetjake ndahen **sipas objektit** (emri `besnik_objNN_k.jpg`): trajnimi te `dataset/<klasa>/vetjake/`, testi te `test_vetjake/<klasa>/`. Asnjë foto vetjake nuk është në git (repo publik); GPS/EXIF u hoq.

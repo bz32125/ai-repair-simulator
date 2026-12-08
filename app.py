@@ -20,19 +20,24 @@ Pipeline:
 import json
 import os
 import re
+import zlib
 from pathlib import Path
 
 import streamlit as st
 import streamlit.components.v1 as components
 
+import ai_search
 import aggregate
 import auto_answer
 import glossary
+import ifixit
 import llm
 import manuals
+import media
 import photo_classifier
 import planner
 import text_recognizer
+import translate
 import tts
 import ui_style
 import voice
@@ -42,12 +47,23 @@ KB = ROOT / "knowledge"
 
 U = {
         "subtitle": "Ndihmë hap pas hapi për riparime të thjeshta në shtëpi. Prototip.",
-        "tabs": ["🔧 Asistenti", "📘 Manualet", "💡 Këshilla", "🗂️ Kategoritë", "🧰 Mjetet", "🧠 Si punon IA"],
+        "menu": "Menyja", "back": "← Kthehu", "home": "🏠 Kreu",
+        "home_title": "Rregulloje vetë, hap pas hapi",
+        "home_sub": "Përshkruaje problemin ose ngarko një foto: IA e njeh objektin, të pyet çka ka ndodhur dhe të jep hapat, mjetet dhe videot.",
+        "home_cta": "🔧 Fillo riparimin", "tile_open": "Hape →", "tabs_home": "🛋️ Shtëpia", "tile_home": "Dyer, sirtarë, karrige, parmakë… dhe udhëzues iFixit për shtëpinë",
+        "home_intro": "Riparimet e shtëpisë në një vend: objektet që i njeh IA jonë dhe udhëzuesit e iFixit për gjëra të tjera të shtëpisë.",
+        "home_ours": "Objektet që i njeh asistenti ynë", "home_obj_desc": "Pyetje sqaruese → hapat, mjetet dhe videot",
+        "home_obj_btn": "Fillo →", "home_more": "Më shumë për shtëpinë (udhëzues nga iFixit)", "home_what": "Çfarë do të rregullosh?",
+        "tile_ai": "Foto + përshkrim → pyetje → hapat e riparimit", "tile_search": "Video, foto dhe udhëzues për çdo problem",
+        "tile_tech": "Telefon, laptop, konzolë, pajisje shtëpiake (iFixit)", "tile_man": "Pyet manualin e pajisjes sate",
+        "tile_tips": "Truke të vogla dhe rregulla sigurie", "tile_cats": "Mobilje, brenda, jashtë, elektrike…",
+        "tile_tools": "Emrat e mjeteve me foto", "tile_how": "Si punon IA (për zhvilluesit)",
+        "tabs": ["🔧 Asistenti", "🔎 Kërko & Video", "📱 Teknologji", "📘 Manualet", "💡 Këshilla", "🗂️ Kategoritë", "🧰 Mjetet", "🧠 Si punon IA"],
         "describe": "Përshkruaje problemin dhe, nëse mundesh, ngarko një foto.",
         "photo": "Foto e objektit (opsionale)", "placeholder": "P.sh. 'Doreza e derës lëviz dhe varet poshtë'",
         "restart": "Fillo nga e para", "other": "Problem tjetër",
         "unknown": "Nuk jam i sigurt për objektin. Cili është?", "object": "Objekti",
-        "tools": "Mjetet që të duhen:", "steps": "Hapat:", "dont": "⚠️ Mos bëj:",
+        "tools": "Mjetet që të duhen (kliko për të parë foto):", "steps": "Hapat:", "dont": "⚠️ Mos bëj:",
         "how": "Si e njoha objektin?", "why": "Pse këta hapa? (si mendon AI)",
         "why_text": "Pyetjet diagnostikuese ({nq}, prej tyre {na_auto} të përgjigjura vetë nga teksti/foto) e çuan te skenari `{sid}`. Planner-i A* gjeti {n} hapa duke hapur {na} gjendje; BFS do të hapte {nb}. Hapat e rrezikshëm përjashtohen nga plani.",
         "kinds": {"safety": "🛡️ Siguri", "dangerous_myth": "⚠️ Mit i rrezikshëm", "trick": "💡 Truk"},
@@ -77,6 +93,35 @@ U = {
         "advanced": "⚙️ Cilësime të avancuara", "glossary": "📖 Fjalorth: shqip → maqedonisht",
         "glossary_intro": "Shumë pjesë dhe mjete i njohim më shumë me emrin maqedonas. Në aplikacion, emri maqedonas del në kllapa.",
         "manual_more": "📘 Shto manualin e prodhuesit (opsionale)",
+        "confirm_q": "E njoha objektin: **{obj}**. A është ky?", "confirm_conf": "Sa i sigurt jam: {p:.0%} (nga {src})",
+        "confirm_yes": "✅ Po, është ky", "confirm_no": "❌ Jo, është tjetër", "confirm_say": "E njoha: {obj}. A është ky objekti?",
+        "src_names": {"text": "teksti", "photo": "foto"},
+        "prechecks": "✅ Para se të fillosh, kontrollo:", "check": "Kontroll", "check_ok": "Mirë, vazhdo me hapin tjetër.",
+        "check_wait": "Përgjigju pyetjes së kontrollit që hapi të llogaritet i kryer.",
+        "media_title": "📎 Më shumë: foto shembull, burimet, video të tjera", "videos": "🎬 Video për këtë riparim",
+        "tool_photos": "🖼️ Shiko foto", "example_photo": "Shembull: si duket objekti",
+        "photo_credit": "Foto: {a}, {l}", "sources": "📎 Burimet ku u kontrolluan hapat",
+        "search_intro": "Kërko video, foto dhe udhëzues për çdo problem. Nëse problemi nuk është në librarinë tonë, IA kërkon në internet.",
+        "search_q": "Çfarë do të rregullosh?", "search_ph": "P.sh. 'sirtari doli nga shinat' ose 'lavatriçja rrjedh ujë'",
+        "search_local": "Nga libraria e aplikacionit", "search_links": "Kërko vetë në internet",
+        "search_ai": "🤖 Përgjigja e IA-së (nga interneti)", "search_ai_src": "Burimet që përdori IA-ja",
+        "search_no_ai": "Kërkimi me IA në internet është joaktiv (pa API key). Po të tregoj librarinë dhe linqet e kërkimit.",
+        "tech_intro": "Udhëzime hap pas hapi nga iFixit për telefona, laptopë, konzola, pajisje shtëpiake… të përkthyera në gjuhën tënde.",
+        "tech_top": "Çfarë pajisje ke?", "tech_level": "Zgjidh: {name}", "tech_guide": "Çfarë do të rregullosh?",
+        "tech_choose": "— zgjidh —", "tech_offline": "Nuk u lidha me iFixit (pa internet ose i bllokuar). Hape direkt:",
+        "tech_none": "Për këtë produkt iFixit s'ka ende udhëzues. Zgjidh një model më të saktë ose kërko te Kërko & Video.",
+        "tech_tools": "Mjetet", "tech_parts": "Pjesët", "tech_step": "Hapi {n}", "tech_diff": "Vështirësia: {d}",
+        "tech_time": "Koha: {t}", "tech_open": "📖 Hapat këtu", "tech_done": "A punon pajisja si duhet pas riparimit?",
+        "tech_success": "🎉 Bravo! E rregullove: {title}.",
+        "tech_not_fixed": "Provo edhe një herë hapat, ose shiko videot më poshtë. Nëse prapë nuk punon, dërgoje te servisi.",
+        "tech_how": {"ai": "përkthyer nga IA (Claude)", "google": "përkthyer me Google Translate",
+                     "none": "pa përkthim (s'ka key dhe s'u lidh me përkthyesin)"},
+        "search_ifixit": "🔧 Udhëzues nga iFixit (hap pas hapi, me foto)",
+        "ifixit_credit": "Udhëzuesit janë të iFixit.com, me licencë CC BY-NC-SA 3.0. Kliko për hapat e plotë.",
+        "search_en": "🔤 Kërkova në anglisht (ka më shumë udhëzues): *{q}*",
+        "search_none": "Nuk gjeta asgjë në librari për këtë problem.",
+        "search_try_links": "Libraria jonë ka vetëm riparimet e aplikacionit. Provo këto linqe (me API key, IA kërkon vetë në internet):", "search_ai_btn": "🔎 Nuk është asnjë nga këto: kërko me IA",
+        "search_refer_btn": "🔎 Kërko me IA për këtë rast", "general_note": "Ky problem nuk është në librarinë tonë të riparimeve. Kjo përgjigje vjen nga kërkimi.",
 }
 lang = "sq"
 
@@ -97,6 +142,9 @@ TOOLS = {t["id"]: t for t in load("tools.json")["tools"]}
 CATS = load("categories.json")["categories"]
 SCENARIOS = planner.load_scenarios()
 OBJECTS = list(DIAG["objects"])
+OBJ_ICON = {"door_handle": "🚪", "cabinet_door": "🗄️", "chair_table": "🪑", "drawer": "🗃️", "wall_shelf": "📚",
+            "railing": "🪜", "wall_socket": "🔌"}
+SOCKET = "wall_socket"  # the only electrical object: cover screw only, its own tree checks for danger first
 PRE = DIAG["pre_questions"]
 
 
@@ -113,6 +161,99 @@ def field(item, name, lang):
 def tools_for(plan, lang):
     ids = list(dict.fromkeys(t for a in plan for t in a.get("tools", [])))
     return [TOOLS[i]["name"][lang] + f" ({TOOLS[i]['mk_term']})" for i in ids if i in TOOLS]
+
+
+def tool_links(plan, lang):
+    """(name, link to photos of the tool) for every tool the plan needs."""
+    ids = list(dict.fromkeys(t for a in plan for t in a.get("tools", [])))
+    return [(TOOLS[i]["name"][lang] + f" ({TOOLS[i]['mk_term']})", media.tool_photos_url(TOOLS[i])) for i in ids if i in TOOLS]
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
+def live_videos(scenario_id):
+    """The repair's videos that still exist on YouTube (checked with oEmbed; offline = keep them)."""
+    out = []
+    for v in media.videos_for(scenario_id):
+        info = media.check_video(v["id"])
+        if info is None:
+            continue  # removed from YouTube: the step falls back to a search link
+        if isinstance(info, dict) and info["title"]:
+            v = dict(v, title=info["title"])
+        out.append(v)
+    return out
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
+def tech_category(name):
+    return ifixit.category(name)
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
+def tech_guide(guideid, like, key):
+    """A full iFixit guide, translated into the user's language (cached: one translation per guide)."""
+    g = ifixit.guide(guideid)
+    texts, how = translate.translate_texts(ifixit.guide_texts(g), like=like, api_key=key)
+    return ifixit.with_texts(g, texts), how
+
+
+def close_guide(title, where):
+    """ "Po, punon": close the guide and clear the choices, so the page is clean for the next repair."""
+    st.session_state["tech_success"] = (where, title)
+    st.session_state.pop("ifx_open", None)
+    for k in list(st.session_state):
+        if isinstance(k, str) and (k.startswith(("tech_l", "tech_g_", "tech_failed_", "home_l", "home_g_"))):
+            del st.session_state[k]
+    st.session_state["tech_top"] = None
+
+
+def show_success(where):
+    done = st.session_state.get("tech_success")
+    if done and done[0] == where:
+        title = st.session_state.pop("tech_success")[1]
+        st.success(U["tech_success"].format(title=title))
+        st.balloons()
+
+
+def show_ifixit_guide(guideid, like=None, top=None, where=None):
+    """An iFixit guide inside our app: safety first, tools as photo links, steps with photos, credit."""
+    try:
+        with st.spinner("📖 …"):
+            g, how = tech_guide(guideid, like, api_key)
+    except Exception:  # noqa: BLE001 - offline: link to the guide instead
+        st.warning(U["tech_offline"])
+        st.markdown(f"[iFixit](https://www.ifixit.com/Guide/_/{int(guideid)})")
+        return
+    st.markdown(f"### 🔧 {g['title']}")
+    info = [U["tech_diff"].format(d=g["difficulty"]) if g["difficulty"] else "",
+            U["tech_time"].format(t=g["time"]) if g["time"] else "",
+            f"[iFixit ↗]({g['url']}) · CC BY-NC-SA"]  # the licence requires a short credit; kept small
+    st.caption(" · ".join(i for i in info if i))
+    if top in ifixit.DANGER_SQ:
+        st.error(ifixit.DANGER_SQ[top])
+    st.warning(ifixit.BATTERY_SQ)
+    if g["intro"]:
+        st.write(g["intro"])
+    if g["tools"]:
+        st.markdown(f"**{U['tech_tools']}**")
+        ui_style.link_chips([(t, media.images_url(t)) for t in g["tools"]])
+    if g["parts"]:
+        st.markdown(f"**{U['tech_parts']}:** " + ", ".join(g["parts"]))
+    for n, step in enumerate(g["steps"], 1):
+        st.markdown(f"**{U['tech_step'].format(n=n)}{': ' + step['title'] if step['title'] else ''}**")
+        for ln in step["lines"]:
+            st.markdown("    " * int(ln["level"] or 0) + "- " + ln["text"])
+        if step["images"]:
+            cols = st.columns(min(len(step["images"]), 3))
+            for col, img in zip(cols, step["images"][:3]):
+                col.image(img, width="stretch")
+    ui_style.question(U["tech_done"])
+    c1, c2 = st.columns(2)
+    c1.button(DIAG["yes_no"][0][lang], key=f"tech_yes_{guideid}", type="primary", on_click=close_guide, args=(g["title"], where or like or ("home" if top == "Household" else "tech")))
+    if c2.button(DIAG["yes_no"][1][lang], key=f"tech_no_{guideid}") or st.session_state.get(f"tech_failed_{guideid}"):
+        st.session_state[f"tech_failed_{guideid}"] = True
+        st.info(U["tech_not_fixed"])
+    if DEV:
+        st.caption(U["tech_how"][how])
 
 
 def show_manual_guidance(manual, problem, sc, lang):
@@ -143,9 +284,125 @@ def show_manual_guidance(manual, problem, sc, lang):
                 st.write(p["text"])
 
 
+def link_line(links):
+    """Markdown hyperlinks in one line: 🎬 Video · 🖼️ Foto · 📄 Burimi"""
+    return " · ".join(f"{media.ICON.get(x['type'], '🔗')} [{x['title']}]({x['url']})" for x in links)
+
+
+@st.cache_resource
+def media_index():
+    return media.MediaIndex()
+
+
+def show_search(question, use_ai=True):
+    """General problem: library search (TF-IDF) + AI web search (with key) or search links (without)."""
+    show_success(question)
+    if is_unsafe(question):  # same safety gate as the assistant: no repair links for electricity/gas/water
+        st.error(glossary.annotate(DIAG["unsafe_message"][lang]))
+        return
+    key = ("search", question, use_ai and AI_ON)
+    if key not in st.session_state:
+        with st.spinner("🔎 …"):
+            st.session_state[key] = ai_search.search(question, api_key, use_ai=use_ai, index=media_index())
+    res = st.session_state[key]
+    if res.get("translated_by") not in (None, "none") and res["query_en"].lower() != question.strip().lower():
+        st.caption(U["search_en"].format(q=res["query_en"]))
+    if res["answer"]:
+        st.markdown(f"**{U['search_ai']}**")
+        st.write(res["answer"])
+        if res["sources"]:
+            st.caption(U["search_ai_src"])
+            for src in res["sources"]:
+                st.markdown(f"- [{src['title']}]({src['url']})")
+    elif use_ai:
+        if res["error"]:
+            st.warning(f"{U['error']}: {res['error']}")
+        elif DEV:
+            st.caption(U["search_no_ai"])
+    if res.get("ifixit"):  # live guides from iFixit (electronics and more), with credit and licence
+        st.markdown(f"**{U['search_ifixit']}**")
+        ui_style.guide_cards(res["ifixit"])
+        cols = st.columns(min(len(res["ifixit"]), 3))
+        for col, g in zip(cols, res["ifixit"][:3]):
+            if g.get("guideid") and col.button(U["tech_open"], key=f"ifx_{g['guideid']}_{zlib.crc32(question.encode())}"):
+                st.session_state["ifx_open"] = (g["guideid"], question)
+        opened = st.session_state.get("ifx_open")
+        if opened and opened[1] == question:
+            show_ifixit_guide(opened[0], like=question)
+    if not res["local"]:  # nothing of ours fits: put the internet links first
+        if not res.get("ifixit"):
+            st.info(U["search_none"] + ("" if res["answer"] else " " + U["search_try_links"]))
+        st.markdown(link_line(res["links"]))
+        return
+    st.markdown(f"**{U['search_local']}**")
+    if res["local"]:
+        for h in res["local"]:
+            st.markdown(f"{media.ICON.get(h['type'], '🔗')} [{h['title_sq']}]({h['url']})"
+                        + (f"  ·  _{h['source']}_" if h.get("source") else "")
+                        + (f"  ·  `{h['score']:.2f}`" if DEV else ""))
+    else:
+        st.caption(U["search_none"])
+    st.markdown(f"**{U['search_links']}**")
+    st.markdown(link_line(res["links"]))
+
+
+def show_steps(sc, plan, seen):
+    """Steps with a control question each, multimedia links and the source; returns True when all are verified."""
+    if sc.get("prechecks_sq"):
+        st.markdown(f"**{U['prechecks']}**")
+        for i, q in enumerate(sc["prechecks_sq"]):
+            st.checkbox(glossary.annotate(q, seen), key=f"pre_{sc['id']}_{i}")
+    st.markdown(f"**{U['steps']}**")
+    verified = []
+    with st.container(border=True):
+        for i, a in enumerate(plan, 1):
+            done = st.checkbox(f"{i}. {glossary.annotate(field(a, 'label', lang), seen)}", key=f"step_{sc['id']}_{i}")
+            links = media.step_media(a)
+            vid = next((v for v in live_videos(sc["id"]) if v["action"] == a["id"]), None)
+            if vid:  # a real video for this step: its title instead of a search link
+                links = [{"type": "video", "title": vid["title"], "url": vid["url"]}] + [x for x in links if x["type"] != "video"]
+            if links:
+                st.caption(link_line(links))
+            if a.get("source") and DEV:
+                st.caption(f"📄 {a['source']}")
+            if done and a.get("check_sq"):
+                ans = st.radio(f"🔍 {U['check']}: {glossary.annotate(a['check_sq'], seen)}",
+                               [DIAG["yes_no"][0][lang], DIAG["yes_no"][1][lang]], index=None, horizontal=True,
+                               key=f"check_{sc['id']}_{i}")
+                if ans == DIAG["yes_no"][1][lang]:
+                    st.warning(glossary.annotate(a["check_fail_sq"], seen))
+                verified.append(ans == DIAG["yes_no"][0][lang])
+            else:
+                verified.append(done)
+    if any(st.session_state.get(f"step_{sc['id']}_{i}") for i in range(1, len(plan) + 1)) and not all(verified):
+        st.caption(U["check_wait"])
+    return all(verified)
+
+
+def show_media(sc, obj):
+    """Example photo from our dataset + hyperlinks to the guides the steps were checked against."""
+    vids = live_videos(sc["id"])
+    if vids:
+        st.markdown(f"**{U['videos']}**")
+        ui_style.video_cards(vids)
+    with st.expander(U["media_title"]):
+        photo = media.example_photo(obj)
+        if photo:
+            st.image(photo["path"], caption=U["example_photo"], width=260)
+            st.caption(U["photo_credit"].format(a=f"[{photo['author']}]({photo['url']})", l=photo["license"]))
+        src = media.scenario_sources(sc)
+        if src:
+            st.markdown(f"**{U['sources']}**")
+            for x in src:
+                st.markdown(f"- 📄 [{x['title']}]({x['url']})")
+        vids = media_index().search(field(sc, "title", lang), k=3, kinds=("video",))
+        for h in vids:
+            st.markdown(f"- 🎬 [{h['title_sq']}]({h['url']})")
+
+
 def reset():
     for k in ("stage", "obj", "node", "path", "text", "pre", "tools_ok", "vision", "agg", "ai_error", "manual", "photo", "llm_answers",
-              "heard", "voice_miss", "spoken"):
+              "heard", "voice_miss", "spoken", "general"):
         st.session_state.pop(k, None)
 
 
@@ -240,7 +497,8 @@ st.set_page_config(page_title="AI Repair Assistant", page_icon="🔧", layout="c
 ui_style.apply()
 # Developer view (?dev=1): shows how the AI works, engine status and keys. Normal users never see it.
 DEV = st.query_params.get("dev") == "1"
-st.sidebar.subheader(U["voice"])
+MENU = st.sidebar.container()  # filled below; the menu comes first in the sidebar
+st.sidebar.markdown(f'<div class="voice-title">{U["voice"]}</div>', unsafe_allow_html=True)
 VOICE_ON = st.sidebar.toggle(U["voice_on"], value=True)  # microphone input
 VOICE_OUT = st.sidebar.toggle(U["voice_out"], value=False)  # spoken answers only when the user chooses them
 AUTOPLAY = st.sidebar.toggle(U["autoplay"], value=True, disabled=not VOICE_OUT)
@@ -265,13 +523,68 @@ if DEV and VOICE_OUT:
     else:
         st.sidebar.caption(U["voice_edge"].format(v=tts.edge_voice(lang).split("-")[2].replace("Neural", "")))
 
-ui_style.hero("🔧 AI Repair Assistant", U["subtitle"])
-tabs = st.tabs(U["tabs"] if DEV else U["tabs"][:-1])
-tab_ai, tab_man, tab_tips, tab_cats, tab_tools = tabs[:5]
-tab_how = tabs[5] if DEV else None
+# ---------------------------------------------------------------- header, menu, pages
+# Every section is its own page (like the category pages of a repair website). The menu is in the
+# sidebar (☰ opens/closes it); the home page shows the same sections as tiles.
+PAGES = {  # id: (tab label, short description for the home tile)
+    "ai": (U["tabs"][0], U["tile_ai"]), "home_repairs": (U["tabs_home"], U["tile_home"]),
+    "search": (U["tabs"][1], U["tile_search"]),
+    "tech": (U["tabs"][2], U["tile_tech"]), "man": (U["tabs"][3], U["tile_man"]),
+    "tips": (U["tabs"][4], U["tile_tips"]), "cats": (U["tabs"][5], U["tile_cats"]),
+    "tools": (U["tabs"][6], U["tile_tools"]),
+}
+if DEV:
+    PAGES["how"] = (U["tabs"][7], U["tile_how"])
+if "page" not in st.session_state:
+    st.session_state.page = st.query_params.get("page", "home")
+
+
+def go(page):
+    if page != st.session_state.page:
+        st.session_state.setdefault("history", []).append(st.session_state.page)
+    st.session_state.page = page
+    st.query_params["page"] = page
+
+
+def back():
+    """← Kthehu: the page you came from (or the home page)."""
+    hist = st.session_state.get("history") or []
+    page = hist.pop() if hist else "home"
+    st.session_state.page = page
+    st.query_params["page"] = page
+
+
+PAGE = st.session_state.page
+ALL = PAGE == "all"  # ?page=all: every section on one page (tests, printing)
+ui_style.header("🔧 AI Repair Assistant", U["subtitle"])
+MENU.markdown(f'<div class="menu-title">{U["menu"]}</div>', unsafe_allow_html=True)
+for pid, (label, _) in [("home", (U["home"], ""))] + list(PAGES.items()):
+    MENU.button(label, key=f"nav_{pid}", on_click=go, args=(pid,), width="stretch",
+                      type="primary" if pid == PAGE else "secondary")
+if PAGE == "home":
+    ui_style.hero(U["home_title"], U["home_sub"])
+    st.button(U["home_cta"], key="home_cta", type="primary", on_click=go, args=("ai",))
+    ui_style.divider_title(U["home_what"])
+    items = list(PAGES.items())
+    for row in range(0, len(items), 3):
+        cols = st.columns(3)
+        for col, (pid, (label, desc)) in zip(cols, items[row:row + 3]):
+            with col:
+                icon, title = label.split(" ", 1)
+                ui_style.tile(pid, icon, title, desc, U["tile_open"], go, (pid,))
+elif not ALL:
+    c_back, c_crumb = st.columns([1, 5], vertical_alignment="center")
+    c_back.button(U["back"], key="back", on_click=back, width="stretch")
+    with c_crumb:
+        ui_style.breadcrumb(U["home"], PAGES.get(PAGE, (PAGE, ""))[0])
+
+
+def show(page):
+    return ALL or PAGE == page
+
 
 # ---------------------------------------------------------------- assistant
-with tab_ai:
+if show("ai"):
     ss = st.session_state
     ss.setdefault("stage", "describe")
 
@@ -312,7 +625,9 @@ with tab_ai:
                 if photo_pred is None:
                     obj, conf = photo_classifier.predict(photo)
                     photo_pred = (obj, conf) if obj in OBJECTS else None
-            unsafe = is_unsafe(text) or bool(ss.vision and ss.vision["involves_electricity_gas_or_water"])
+            # a socket photo is electrical by nature: its own tree sends every real electrical problem to the electrician
+            unsafe = is_unsafe(text) or bool(ss.vision and ss.vision["involves_electricity_gas_or_water"]
+                                             and ss.vision["object"] != SOCKET)
             if unsafe:
                 ss.stage = "unsafe"
             else:
@@ -323,7 +638,7 @@ with tab_ai:
                 confident = best is not None and dist[best] >= 0.35
                 ss.obj = best if confident else None
                 ss.node = DIAG["objects"][best]["tree"] if confident else None
-                ss.stage = "diagnose" if confident else "pick"
+                ss.stage = "confirm" if confident else "pick"  # the user confirms the object first
             st.rerun()
 
     if "text" in ss:
@@ -338,6 +653,31 @@ with tab_ai:
             speak(DIAG["unsafe_message"][lang], lang, U["say"], autoplay=True)
         st.button(U["restart"], on_click=reset, type="primary")
 
+    elif ss.stage == "confirm":  # human in the loop: the user confirms the recognized object before any question
+        obj = DIAG["objects"][ss.obj]
+        with st.chat_message("assistant"):
+            if ss.get("photo"):
+                st.image(ss.photo[0], width=220)
+            st.markdown(U["confirm_q"].format(obj=glossary.annotate(obj["name"][lang])))
+            agg = ss.get("agg") or {}
+            if agg.get("combined"):
+                src = " + ".join(U["src_names"][x] for x in agg.get("used", []))
+                st.caption(U["confirm_conf"].format(p=agg["combined"][ss.obj], src=src))
+            speak(U["confirm_say"].format(obj=obj["name"][lang]), lang, U["say"], autoplay=True)
+            c1, c2 = st.columns(2)
+            choice = 0 if c1.button(U["confirm_yes"], key="confirm_yes", type="primary") else None
+            if c2.button(U["confirm_no"], key="confirm_no"):
+                choice = 1
+            if choice is None:
+                choice = voice_pick("mic_confirm", [U["confirm_yes"], U["confirm_no"]], yes_no=True)
+            voice_feedback()
+            if choice == 0:
+                ss.stage = "diagnose"
+                st.rerun()
+            if choice == 1:
+                ss.obj, ss.node, ss.stage = None, None, "pick"
+                st.rerun()
+
     elif ss.stage == "pick":
         with st.chat_message("assistant"):
             st.write(U["unknown"])
@@ -350,6 +690,10 @@ with tab_ai:
                     picked = i
             vi = voice_pick("mic_pick", names)
             voice_feedback()
+            if st.button(U["search_ai_btn"], key="pick_search") or ss.get("general"):
+                ss.general = True
+                st.info(U["general_note"])
+                show_search(ss.text)
             if picked is None:
                 picked = vi
             if picked is not None:
@@ -404,6 +748,9 @@ with tab_ai:
                     ss.llm_answers = {}
                     st.warning(f"{U['error']}: {e}")
             llm_ans = ss.get("llm_answers") or {}
+            if ss.obj == SOCKET:  # the general "electricity?" question would always say yes: the socket tree asks instead
+                ss.pre = max(ss.pre, len(PRE))
+                st.warning(glossary.annotate(DIAG["socket_warning"][lang]))
             while True:
                 if ss.pre < len(PRE):
                     pq = PRE[ss.pre]
@@ -480,6 +827,9 @@ with tab_ai:
             elif "refer" in node:
                 st.info(glossary.annotate(node["refer"][lang]))
                 speak(node["refer"][lang], lang, U["say"], autoplay=True)
+                if st.button(U["search_refer_btn"], key="refer_search") or ss.get("general"):
+                    ss.general = True
+                    show_search(f"{obj['name']['sq']}: {ss.text}. {ss.path[-1][1][lang] if ss.path else ''}")
             else:
                 sc = SCENARIOS[node["scenario"]]
                 plan, n_astar = planner.astar(sc)
@@ -487,7 +837,7 @@ with tab_ai:
                 tool_names = tools_for(plan, lang)
                 if ss.tools_ok is None and tool_names:  # last question: does the user have the tools?
                     ui_style.question(DIAG['tools_question'][lang])
-                    ui_style.chips(tool_names)
+                    ui_style.link_chips(tool_links(plan, lang))
                     short = ", ".join(t.split(" (")[0] for t in tool_names)
                     speak(intro + U["q_tools_say"].format(t=short), lang, U["say"], autoplay=True)
                     choice = None
@@ -508,13 +858,9 @@ with tab_ai:
                         st.info(DIAG["tools_missing"][lang])
                     if tool_names:
                         st.markdown(f"**{U['tools']}**")
-                        ui_style.chips(tool_names)
-                    st.markdown(f"**{U['steps']}**")
+                        ui_style.link_chips(tool_links(plan, lang))
                     labels = [field(a, "label", lang) for a in plan]
-                    with st.container(border=True):
-                        done = [st.checkbox(f"{i}. {glossary.annotate(lab, seen)}", key=f"step_{sc['id']}_{i}")
-                                for i, lab in enumerate(labels, 1)]
-                    if all(done):
+                    if show_steps(sc, plan, seen):
                         st.balloons()
                         st.success(U["done"])
                     numbered = " ".join(f"{i}. {lab}." for i, lab in enumerate(labels, 1))
@@ -524,6 +870,7 @@ with tab_ai:
                         st.write(U["dont"])
                         for a in warnings:
                             st.warning(f"**{glossary.annotate(field(a, 'label', lang), seen)}**: {field(a, 'safety_msg', lang)}")
+                    show_media(sc, ss.obj)
                     if ss.get("manual"):
                         st.subheader(U["from_manual"])
                         show_manual_guidance(ss.manual, ss.text, sc, lang)
@@ -532,9 +879,76 @@ with tab_ai:
                             st.write(U["why_text"].format(nq=len(ss.path), na_auto=sum(1 for p in ss.path if p[2] == "auto"), sid=sc["id"], n=len(plan), na=n_astar, nb=n_bfs))
         st.button(U["other"], on_click=reset, type="primary")
 
+# ---------------------------------------------------------------- search: multimedia + AI
+if show("search"):
+    ui_style.section(U["tabs"][1], U["search_intro"])
+    sq = st.text_input(U["search_q"], placeholder=U["search_ph"], key="search_tab_q")
+    if sq:
+        show_search(sq)
+
+# ---------------------------------------------------------------- technology: iFixit guides
+def ifixit_browser(top, prefix):
+    """iFixit drill-down: category -> sub-category … -> guide -> the guide's steps in our app."""
+    name, node = top, None
+    for level in range(5):  # Phone -> iPhone -> iPhone 12 -> ...
+        try:
+            node = tech_category(name)
+        except Exception:  # noqa: BLE001
+            st.warning(U["tech_offline"])
+            st.markdown(f"[iFixit: {name}](https://www.ifixit.com/Device/{name.replace(' ', '_')})")
+            return
+        if not node["children"]:
+            break
+        sub = st.selectbox(U["tech_level"].format(name=node["title"] or name), node["children"], index=None,
+                           placeholder=U["tech_choose"], key=f"{prefix}l{level}_{name}")
+        if not sub:
+            break
+        name = sub
+    if node["guides"]:
+        titles = {g["guideid"]: g["title"] for g in node["guides"]}
+        gid = st.selectbox(U["tech_guide"], list(titles), index=None, format_func=titles.get,
+                           placeholder=U["tech_choose"], key=f"{prefix}g_{name}")
+        if gid:
+            show_ifixit_guide(gid, top=top)
+    elif not node["children"]:
+        st.info(U["tech_none"])
+
+
+def start_object(oid):
+    """'Fillo' on one of our own objects: open the assistant at its first question, without typing."""
+    reset()
+    ss = st.session_state
+    ss.text, ss.path, ss.pre, ss.tools_ok, ss.manual, ss.photo = DIAG["objects"][oid]["name"][lang], [], 0, None, [], None
+    ss.vision, ss.ai_error, ss.llm_answers = None, None, None
+    ss.obj, ss.node, ss.stage = oid, DIAG["objects"][oid]["tree"], "diagnose"
+    go("ai")
+
+
+if show("home_repairs"):
+    ui_style.section(U["tabs_home"], U["home_intro"])
+    ui_style.divider_title(U["home_ours"])
+    objs = list(DIAG["objects"].items())
+    for row in range(0, len(objs), 3):
+        cols = st.columns(3)
+        for col, (oid, obj) in zip(cols, objs[row:row + 3]):
+            with col:
+                ui_style.tile(f"obj_{oid}", OBJ_ICON.get(oid, "🔧"), obj["name"][lang], U["home_obj_desc"],
+                              U["home_obj_btn"], start_object, (oid,))
+    ui_style.divider_title(U["home_more"])
+    show_success("home")
+    ifixit_browser("Household", "home_")
+
+if show("tech"):
+    ui_style.section(U["tabs"][2], U["tech_intro"])
+    show_success("tech")
+    top = st.selectbox(U["tech_top"], [t for t in ifixit.TOP if t != "Household"], index=None,
+                       format_func=ifixit.TOP.get, placeholder=U["tech_choose"], key="tech_top")
+    if top:
+        ifixit_browser(top, "tech_")
+
 # ---------------------------------------------------------------- manuals (RAG)
-with tab_man:
-    ui_style.section("📘 " + U["tabs"][1].split(" ", 1)[1], U["man_intro"])
+if show("man"):
+    ui_style.section("📘 " + U["tabs"][3].split(" ", 1)[1], U["man_intro"])
     pdfs = st.file_uploader(U["man_upload"], type=["pdf", "txt", "md"], accept_multiple_files=True)
     chunks = manuals.builtin_chunks() + manuals.library_chunks()
     for f in pdfs or []:
@@ -567,7 +981,8 @@ with tab_man:
                     st.write(p["text"])
 
 # ---------------------------------------------------------------- tips, categories, tools
-with tab_tips:
+if show("tips"):
+    ui_style.section(U["tabs"][4], U["tile_tips"])
     safe_only = st.toggle(U["safe_only"])
     for tip in TIPS:
         if safe_only and tip["kind"] == "dangerous_myth":
@@ -578,7 +993,8 @@ with tab_tips:
             st.write(glossary.annotate(tip["body"][lang]))
             st.caption(f"{U['source']}: {tip['source']}")
 
-with tab_cats:
+if show("cats"):
+    ui_style.section(U["tabs"][5], U["tile_cats"])
     for c in CATS:
         with st.container(border=True):
             st.markdown(f"#### {glossary.annotate(c['name'][lang])}")
@@ -588,12 +1004,13 @@ with tab_cats:
             for tip in (t for t in TIPS if t["category"] == c["id"]):
                 st.write(f"- {tip['title'][lang]}")
 
-with tab_tools:
+if show("tools"):
+    ui_style.section(U["tabs"][6], U["tile_tools"])
     q = st.text_input(U["search"]).lower()
     for t in TOOLS.values():
         if not q or q in (t["name"]["sq"] + t["mk_term"] + t["en"]).lower():
             with st.container(border=True):
-                st.markdown(f"**{t['name'][lang]}** ({t['mk_term']})")
+                st.markdown(f"**{t['name'][lang]}** ({t['mk_term']}) · [{U['tool_photos']}]({media.tool_photos_url(t)})")
                 st.write(glossary.annotate(t["use"][lang]))
                 st.caption(f"English: {t['en']}")
     with st.expander(U["glossary"]):
@@ -601,8 +1018,8 @@ with tab_tools:
         st.dataframe([{"Shqip": g["sq"], "Maqedonisht": g["mk"]} for g in glossary.terms()], hide_index=True,
                      width="stretch")
 
-if DEV:
-    with tab_how:
+if DEV and show("how"):
+    if True:
         doc = ROOT / "docs" / f"how_ai_works_{lang}.md"
         if doc.exists():
             st.markdown(doc.read_text(encoding="utf-8"))
