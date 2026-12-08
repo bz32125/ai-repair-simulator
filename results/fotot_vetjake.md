@@ -44,4 +44,4 @@ Cross-validation 88.3% ± 4.3%, test i ngrirë 90.4% (66/73). Komanda: `python t
 | wall_socket/besnik_001 | prizë në mur | drawer | 0.39 | ❌ nën prag |
 
 **Rezultati: 6/10 (60%).** Te fotot publike modeli bën 90%, te fotot e shtëpisë 60%: kjo quhet *domain shift* (ndryshim i domenit): fotot e Flickr-it nuk duken si fotot e telefonit në shtëpi.
-Zgjidhja: ~10 foto vetjake për çdo objekt te `dataset/<klasa>/vetjake/` dhe rritrajnim. Deri atëherë na mbrojnë hapi "A është ky objekti?" dhe porta e sigurisë (priza → gjithmonë mesazh sigurie).
+Zgjidhja: ~10 foto vetjake për çdo objekt te `dataset/<klasa>/vetjake/` dhe rritrajnim. Deri atëherë na mbrojnë hapi "A është ky objekti?" dhe porta e sigurisë (për prizën asistenti lejon vetëm vidën e kapakut, me siguresë të fikur).

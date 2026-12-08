@@ -121,6 +121,23 @@ class AppTests(unittest.TestCase):
             at = self.run_app(lang, text)
             self.assertTrue(at.error, lang)
 
+    def test_socket_cover_only(self):
+        at = self.run_app("sq", "kapaku i prizës ka rënë nga muri", confirm=False)
+        self.assertIn("Prizë", " ".join(m.value for m in at.markdown))  # recognized, not blocked by the gate
+        at.button(key="confirm_yes").click().run()
+        self.assertTrue(at.warning)  # but the socket warning is shown
+        self.assertFalse([b for b in at.button if b.key and b.key.startswith("pre_")])  # socket tree asks instead
+        # the text already says "only the cover": answered automatically, now the tools question
+        at.button(key="tools_0").click().run()
+        self.assertFalse(at.exception)
+        text = " ".join(m.value for m in at.markdown)
+        self.assertIn("siguresën", text)
+        self.assertNotIn("brenda prizës", text)  # never: opening the socket
+
+    def test_socket_with_sparks_goes_to_safety(self):
+        at = self.run_app("sq", "priza bën shkëndija")
+        self.assertIn("vdekjeprurës", " ".join(e.value for e in at.error))
+
     def test_no_spoken_answer_unless_user_turns_it_on(self):
         import tts
         calls, orig = [], tts.synthesize

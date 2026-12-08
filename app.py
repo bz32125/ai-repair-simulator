@@ -114,7 +114,7 @@ TOOLS = {t["id"]: t for t in load("tools.json")["tools"]}
 CATS = load("categories.json")["categories"]
 SCENARIOS = planner.load_scenarios()
 OBJECTS = list(DIAG["objects"])
-ELECTRIC_CLASSES = {"wall_socket"}  # photo classes that always go to the safety message
+SOCKET = "wall_socket"  # the only electrical object: cover screw only, its own tree checks for danger first
 PRE = DIAG["pre_questions"]
 
 
@@ -436,7 +436,6 @@ with tab_ai:
             if manual_text.strip():
                 ss.manual.append({"kind": "text", "data": manual_text, "media_type": "text/plain", "name": "tekst"})
             photo_pred, ss.vision, ss.ai_error, ss.llm_answers = None, None, None, None
-            photo_electric = False
             ss.photo = (photo.getvalue(), photo.type) if photo is not None else None
             if photo is not None:
                 if AI_ON:
@@ -448,10 +447,10 @@ with tab_ai:
                         ss.ai_error = str(e)
                 if photo_pred is None:
                     obj, conf = photo_classifier.predict(photo)
-                    photo_electric = obj in ELECTRIC_CLASSES  # the photo model saw a socket/switch: safety first
                     photo_pred = (obj, conf) if obj in OBJECTS else None
-            unsafe = (is_unsafe(text) or bool(ss.vision and ss.vision["involves_electricity_gas_or_water"])
-                      or (photo is not None and photo_electric))
+            # a socket photo is electrical by nature: its own tree sends every real electrical problem to the electrician
+            unsafe = is_unsafe(text) or bool(ss.vision and ss.vision["involves_electricity_gas_or_water"]
+                                             and ss.vision["object"] != SOCKET)
             if unsafe:
                 ss.stage = "unsafe"
             else:
@@ -572,6 +571,9 @@ with tab_ai:
                     ss.llm_answers = {}
                     st.warning(f"{U['error']}: {e}")
             llm_ans = ss.get("llm_answers") or {}
+            if ss.obj == SOCKET:  # the general "electricity?" question would always say yes: the socket tree asks instead
+                ss.pre = max(ss.pre, len(PRE))
+                st.warning(glossary.annotate(DIAG["socket_warning"][lang]))
             while True:
                 if ss.pre < len(PRE):
                     pq = PRE[ss.pre]

@@ -1182,6 +1182,141 @@
         "A e ke mbyllur shkallën që të mos kalojë njeri ndërsa punon?",
         "A ke dikë që të ndihmon ta mbajë xhamin?"
       ]
+    },
+    {
+      "id": "socket_cover",
+      "category": "electrical",
+      "title": "Tighten a loose socket/switch cover plate (power off, cover screw only)",
+      "title_sq": "Shtrëngo kapakun e lirë të prizës (vetëm vida e kapakut, me siguresë të fikur)",
+      "description": "Only the plastic cover plate is loose; the socket works and shows no damage. Nothing behind the cover is touched.",
+      "description_sq": "Vetëm kapaku plastik është i lirë; priza punon dhe s'ka dëmtime. Asgjë pas kapakut nuk preket.",
+      "initial": [
+        "cover_loose"
+      ],
+      "goal": [
+        "cover_tight",
+        "socket_tested"
+      ],
+      "actions": [
+        {
+          "id": "breaker_off",
+          "label": "Switch off the room's breaker in the fuse box",
+          "label_sq": "Fik siguresën e dhomës në kutinë e siguresave",
+          "pre": [],
+          "add": [
+            "power_off"
+          ],
+          "del": [],
+          "check_sq": "A u fik drita ose llamba e lidhur në atë prizë?",
+          "check_fail_sq": "Mos vazhdo: provo një siguresë tjetër ose fik çelësin kryesor.",
+          "media_q": "how to turn off circuit breaker for outlet"
+        },
+        {
+          "id": "test_dead",
+          "label": "Check with a non-contact tester that the socket is dead",
+          "label_sq": "Kontrollo me tester pa kontakt që priza s'ka rrymë",
+          "pre": [
+            "power_off"
+          ],
+          "add": [
+            "verified_dead"
+          ],
+          "del": [],
+          "tools": [
+            "voltage_tester"
+          ],
+          "check_sq": "A hesht testeri (pa dritë dhe pa zë) te të dyja vrimat e prizës?",
+          "check_fail_sq": "Priza ka ende rrymë: mos e prek. Fik çelësin kryesor ose thirr elektricistin.",
+          "media_q": "non contact voltage tester outlet"
+        },
+        {
+          "id": "inspect_socket",
+          "label": "Look for cracks or burn marks on the cover and socket",
+          "label_sq": "Shiko kapakun dhe prizën: a ka plasaritje ose gjurmë djegieje?",
+          "pre": [],
+          "add": [
+            "no_damage"
+          ],
+          "del": [],
+          "check_sq": "A janë kapaku dhe priza pa plasaritje dhe pa njolla të zeza?",
+          "check_fail_sq": "Ndalo: priza e dëmtuar ndërrohet vetëm nga elektricisti.",
+          "media_q": "burnt outlet signs"
+        },
+        {
+          "id": "get_screwdriver",
+          "label": "Get a screwdriver that fits the cover screw",
+          "label_sq": "Merr kaçavidën që i përshtatet vidës së kapakut",
+          "pre": [],
+          "add": [
+            "has_screwdriver"
+          ],
+          "del": [],
+          "tools": [
+            "screwdriver_flat"
+          ]
+        },
+        {
+          "id": "tighten_cover",
+          "label": "Tighten only the cover screw, gently",
+          "label_sq": "Shtrëngo vetëm vidën e kapakut, lehtë",
+          "pre": [
+            "has_screwdriver",
+            "cover_loose"
+          ],
+          "add": [
+            "cover_tight"
+          ],
+          "del": [
+            "cover_loose"
+          ],
+          "safety": [
+            "power_off",
+            "verified_dead",
+            "no_damage"
+          ],
+          "safety_msg": "Without the breaker off and a tester check, the screwdriver can touch live parts.",
+          "safety_msg_sq": "Pa e fikur siguresën dhe pa e kontrolluar me tester, kaçavida mund të prekë pjesë me rrymë.",
+          "check_sq": "A rri kapaku drejt pas murit dhe nuk lëviz më?",
+          "check_fail_sq": "Nëse vida rrotullohet pa u kapur, ose duhet hequr kapaku për ta rregulluar, thirr elektricistin.",
+          "media_q": "tighten outlet cover plate screw"
+        },
+        {
+          "id": "open_socket",
+          "label": "Remove the cover and tighten the screws inside the socket",
+          "label_sq": "Hiqe kapakun dhe shtrëngo vidat brenda prizës",
+          "pre": [
+            "has_screwdriver"
+          ],
+          "add": [],
+          "del": [],
+          "safety": [
+            "__never__"
+          ],
+          "safety_msg": "The screws inside hold the wires: this is a job for an electrician only.",
+          "safety_msg_sq": "Vidat brenda prizës mbajnë telat: kjo është punë vetëm për elektricistin."
+        },
+        {
+          "id": "power_on_test",
+          "label": "Switch the breaker back on and test the socket with a lamp",
+          "label_sq": "Ndize siguresën dhe provo prizën me një llambë",
+          "pre": [
+            "cover_tight"
+          ],
+          "add": [
+            "socket_tested"
+          ],
+          "del": [
+            "power_off"
+          ],
+          "check_sq": "A punon priza dhe kapaku rri i palëvizshëm?",
+          "check_fail_sq": "Fik siguresën përsëri dhe thirr elektricistin.",
+          "media_q": "test outlet with lamp"
+        }
+      ],
+      "prechecks_sq": [
+        "A e di ku është kutia e siguresave?",
+        "A ke tester pa kontakt (tester për rrymë)?"
+      ]
     }
   ]
 }

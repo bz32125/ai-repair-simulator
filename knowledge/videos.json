@@ -84,6 +84,18 @@
         "title": "How to Fix a Loose Banister or handrail",
         "action": "test_railing"
       }
+    ],
+    "socket_cover": [
+      {
+        "id": "v35LoVv3Rjw",
+        "title": "How to Fix an Outlet Plate/Cover Not Flush With Wall",
+        "action": "tighten_cover"
+      },
+      {
+        "id": "ZofQDQu0LLc",
+        "title": "How To Use A Non-Contact Voltage Tester",
+        "action": "test_dead"
+      }
     ]
   }
 }
