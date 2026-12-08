@@ -29,3 +29,7 @@
 | 2026-12-02 | Albanian only; Macedonian removed. Macedonian names of parts and tools shown in brackets, e.g. "sirtar (fioka)", "menteshë (šarka)" | Professor: do not spend time on basic features like language support. Many Albanians in North Macedonia know these parts only by the Macedonian name. Latin script so everyone can read it |
 | 2026-12-02 | New UI: Warm Milk / Cream background #FFF6E9, tabs as pills, sections as cards, outlined buttons that fill on hover | besnik: the old UI looked too compact |
 | 2026-12-02 | Photo classifier in Keras/TensorFlow instead of PyTorch | PyTorch weight downloads were blocked in the cloud environment; Keras MobileNetV3 weights worked |
+| 2026-12-08 | Steps get video/photo search links and a multimedia library searched with TF-IDF | Professor: "multimedia material, so the system can search"; search links never break, single videos do |
+| 2026-12-08 | A control question after every step that changes the object; repair finished only when all checks pass | Professor: "add specific control questions"; the plan assumes each step works, the check verifies it |
+| 2026-12-08 | General/unknown problems: Claude + web search with cited links; library + search links without a key | Professor: "something general should have a search from AI"; our 6 repairs cannot cover everything |
+| 2026-12-08 | "Focus on hyperloop" read as hyperlinks to sources everywhere (to confirm with the professor) | Note was unclear; links to sources fit the other notes |

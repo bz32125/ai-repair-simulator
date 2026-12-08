@@ -32,6 +32,9 @@ A detailed explanation of every AI step is in [docs/how_ai_works_sq.md](docs/how
 | Voice input | Speech-to-text: Google Web Speech (free, no key) or OpenAI Whisper (optional key); spoken answer → button by yes/no, ordinals and word overlap | `voice.py` |
 | Voice output | Text-to-speech, male neural voice: Edge TTS `sq-AL-IlirNeural`; fallback gTTS (female, sq) and browser speech | `tts.py` |
 | Repair steps | State-space search: BFS and A* (admissible heuristic) | `planner.py`, `scenarios.json` |
+| Control questions after each step | Rules: one check per step + advice when the check fails (`check_sq`, `check_fail_sq`) | `scenarios.json`, `app.py` |
+| Multimedia search (videos, photos, guides) | TF-IDF + cosine similarity over the media library and the steps | `media.py`, `knowledge/media.json` |
+| AI search for general problems | LLM + web search tool with cited links (optional key); without a key: library + search links | `ai_search.py` |
 
 ## Current results
 | Measure | Result |
@@ -39,13 +42,26 @@ A detailed explanation of every AI step is in [docs/how_ai_works_sq.md](docs/how
 | Text recognition, TF-IDF (leave-one-out, 20 Albanian sentences) | **100%** (keyword baseline: 90%) |
 | A* vs BFS, states expanded (cabinet door) | **13 vs 38**, same plan length |
 | Unsafe actions in generated plans | 0 (tested) |
-| Automated tests | 34 passing |
+| Automated tests | 49 passing |
 | Photo classifier, MobileNetV3-Small, frozen test set (55 unseen public photos) | **96.4%** (53/55; 95% CI ≈ 88–99%) |
 | Photo classifier, 5-fold cross-validation on the 208 training photos | **87.0% ± 5.0%** (the more realistic number) |
 | Photo classifier on the user's own phone photos | not measured yet (0 own photos) |
 | 20 frozen test cases, full system vs no-AI baseline | **18/20 vs 11/20** ([results/evaluation.md](results/evaluation.md)) |
 | Text recognition on 40 unseen sentences written by another AI model (`python evaluate_text.py`) | **85%** TF-IDF vs 78% keyword baseline (not real users yet) |
 | Steps checked against manufacturer guides | 14 match, 3 missing steps added, 3 without a source ([docs/verifikimi_me_manualet.md](docs/verifikimi_me_manualet.md)) |
+
+## After the presentation of 2026-12-08 (professor's notes)
+- **Multimedia material, so the system can search:** every step has a 🎬 video and 🖼️ photo search link, the scenario shows an
+  example photo from our dataset (with author and licence) and the manufacturer guides; a new tab **🔎 Kërko & Video** searches
+  the whole library with TF-IDF.
+- **Specific control questions:** after the user ticks a step, the app asks a control question (e.g. "A ndalon pllaka e menteshës
+  së lëvizuri?"). "Jo" shows what to do; the repair counts as finished only when every check is "Po". Each scenario also has
+  1–2 checks before starting.
+- **General problems get an AI search:** when the object is not one of ours or the case is not in the assistant, the user can press
+  🔎 *Kërko me IA*: Claude searches the web and answers in Albanian with the links it used. Without an API key the app shows the
+  library results and ready search links (YouTube, iFixit, Google). The safety gate runs first.
+- **"Focus on hyperloop" (unclear note):** read as *hyperlinks*: every step, guide and AI answer links to its source.
+  To confirm with the professor.
 
 ## Voice assistant
 The microphone (**🎙️ Fol me mikrofon**, on by default) lets the user describe the problem in Albanian

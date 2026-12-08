@@ -1,0 +1,98 @@
+"""Tests for the professor's 2026-12-08 notes: multimedia + search, control questions, AI search, links.
+Run: python -m unittest discover tests"""
+import sys
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import ai_search  # noqa: E402
+import media  # noqa: E402
+import planner  # noqa: E402
+
+SCEN = planner.load_scenarios()
+
+
+class ControlQuestionTests(unittest.TestCase):
+    def test_every_planned_step_that_changes_the_object_has_a_control_question(self):
+        for sid, sc in SCEN.items():
+            for a in planner.astar(sc)[0]:
+                if a["id"].startswith("get_") or a["id"] == "refill":
+                    continue  # taking a tool or putting things back needs no check
+                self.assertTrue(a.get("check_sq", "").endswith("?"), f"{sid}/{a['id']} has no control question")
+                self.assertTrue(a.get("check_fail_sq"), f"{sid}/{a['id']} has no advice for a failed check")
+
+    def test_every_scenario_has_prechecks(self):
+        for sid, sc in SCEN.items():
+            self.assertTrue(sc.get("prechecks_sq"), sid)
+
+
+class MediaTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.index = media.MediaIndex()
+
+    def test_step_media_gives_video_and_photo_links(self):
+        a = next(x for x in SCEN["drawer_runners"]["actions"] if x["id"] == "align_wheels")
+        links = media.step_media(a)
+        self.assertEqual([x["type"] for x in links], ["video", "image"])
+        self.assertTrue(all(x["url"].startswith("https://") for x in links))
+
+    def test_search_finds_the_right_material(self):
+        cases = {"sirtari doli nga shinat": "sirta", "dera e dollapit nuk mbyllet": "dollap",
+                 "si ta përdor imbusin": "imbus"}
+        for q, word in cases.items():
+            hits = self.index.search(q, k=1)
+            self.assertTrue(hits, q)
+            self.assertIn(word, hits[0]["title_sq"].lower().replace("ë", "e"), q)
+
+    def test_unknown_problem_finds_nothing_local_but_gets_links(self):
+        self.assertEqual(self.index.search("lavatriçja nuk punon"), [])
+        links = media.fallback_links("lavatriçja nuk punon")
+        self.assertEqual(len(links), 4)
+        self.assertTrue(all(x["url"].startswith("https://") for x in links))
+
+    def test_sources_are_links(self):
+        src = media.scenario_sources(SCEN["cabinet_door"])
+        self.assertTrue(src and src[0]["url"].startswith("https://") and "PDF" in src[0]["title"])
+
+    def test_example_photo_has_author_and_license(self):
+        p = media.example_photo("drawer")
+        if p:  # the dataset photos are in the repository; skip if someone removed them
+            self.assertTrue(Path(p["path"]).exists())
+            self.assertEqual(p["license"], "CC BY 2.0")
+
+
+class AiSearchTests(unittest.TestCase):
+    def test_without_key_it_falls_back_to_library_and_links(self):
+        with mock.patch.object(ai_search, "available", return_value=False):
+            res = ai_search.search("karrigia lëkundet")
+        self.assertEqual(res["mode"], "local")
+        self.assertIsNone(res["answer"])
+        self.assertTrue(res["local"] and res["links"])
+
+    def test_web_answer_keeps_cited_sources_once(self):
+        cite = SimpleNamespace(url="https://www.ifixit.com/x", title="iFixit")
+        resp = SimpleNamespace(stop_reason="end_turn", content=[
+            SimpleNamespace(type="server_tool_use"),
+            SimpleNamespace(type="text", text="1. Hapi ", citations=[cite]),
+            SimpleNamespace(type="text", text="2. Hapi", citations=[cite]),
+        ])
+        with mock.patch.object(ai_search.llm, "_client"), mock.patch.object(ai_search.llm, "_create", return_value=resp):
+            text, sources = ai_search.web_answer("rubineti pikon", "key")
+        self.assertEqual(text, "1. Hapi 2. Hapi")
+        self.assertEqual(sources, [{"title": "iFixit", "url": "https://www.ifixit.com/x"}])
+
+    def test_ai_error_keeps_local_results(self):
+        with mock.patch.object(ai_search, "available", return_value=True), \
+             mock.patch.object(ai_search, "web_answer", side_effect=RuntimeError("no network")):
+            res = ai_search.search("sirtari ngec")
+        self.assertEqual(res["error"], "no network")
+        self.assertTrue(res["links"])
+
+
+if __name__ == "__main__":
+    unittest.main()

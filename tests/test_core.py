@@ -125,7 +125,7 @@ class AppTests(unittest.TestCase):
             at.button(key=key).click().run()
             self.assertFalse(at.exception)
         self.assertEqual(at.success[0].value, glossary.annotate(SCEN["drawer_runners"]["title_sq"]))
-        self.assertEqual(len(at.checkbox), 6)
+        self.assertEqual(len([c for c in at.checkbox if c.key.startswith("step_")]), 6)
 
     def test_questions_already_answered_by_text_are_skipped(self):
         at = self.run_app("sq", "Sirtari ka dalë nga shinat")
@@ -161,7 +161,34 @@ class AppTests(unittest.TestCase):
             at.button(key=key).click().run()
         asked = [m.value for m in at.markdown if m.value.startswith("•")]
         self.assertTrue(3 <= len(asked) <= 5, asked)
-        self.assertEqual(len(at.checkbox), len(planner.astar(SCEN["chair_bolts"])[0]))
+        self.assertEqual(len([c for c in at.checkbox if c.key.startswith("step_")]), len(planner.astar(SCEN["chair_bolts"])[0]))
+
+    def test_control_question_after_a_step(self):
+        at = self.run_app("sq", "Karrigia lëkundet kur ulem")
+        for key in ["pre_0_no", "pre_1_no", "ans_2_0", "tools_0"]:
+            at.button(key=key).click().run()
+        plan = planner.astar(SCEN["chair_bolts"])[0]
+        i = next(n for n, a in enumerate(plan, 1) if a["id"] == "tighten_bolts")
+        self.assertTrue(any("youtube.com" in c.value for c in at.caption))  # video links next to the steps
+        at.checkbox(key=f"step_chair_bolts_{i}").check().run()
+        radio = at.radio(key=f"check_chair_bolts_{i}")
+        self.assertIn("lëkundja", radio.label)
+        radio.set_value("Jo").run()
+        self.assertFalse(at.exception)
+        self.assertTrue(any("filetimi" in w.value for w in at.warning))
+
+    def test_search_tab_finds_videos(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        at.text_input(key="search_tab_q").set_value("sirtari doli nga shinat").run()
+        self.assertFalse(at.exception)
+        self.assertTrue(any("youtube.com" in m.value and "Sirtari" in m.value for m in at.markdown))
+
+    def test_unknown_object_can_be_searched(self):
+        at = self.run_app("sq", "lavatriçja rrjedh")
+        at.button(key="pick_search").click().run()
+        self.assertFalse(at.exception)
+        self.assertTrue(any("ifixit.com" in m.value for m in at.markdown))
 
     def test_safety_question_stops_the_flow(self):
         at = self.run_app("sq", "Dera e dollapit varet")
