@@ -101,6 +101,24 @@ def question(text):
     st.markdown(f'<div class="question">{html.escape(text)}</div>', unsafe_allow_html=True)
 
 
+def link_chips(items):
+    """Chips that are hyperlinks: (label, url) -> opens the url in a new tab (e.g. photos of a tool)."""
+    inner = "".join(f'<a class="chip" href="{html.escape(u, quote=True)}" target="_blank" rel="noopener">🧰 {html.escape(t)} 🖼️</a>'
+                    for t, u in items)
+    st.markdown(f'<div class="chips">{inner}</div>', unsafe_allow_html=True)
+
+
+def video_cards(videos):
+    """YouTube videos as clickable thumbnails with their title under them."""
+    cols = st.columns(min(len(videos), 3))
+    for col, v in zip(cols, videos):
+        url, thumb, title = (html.escape(v[k], quote=True) for k in ("url", "thumb", "title"))
+        col.markdown(f'<a href="{url}" target="_blank" rel="noopener"><img src="{thumb}" alt="{title}" '
+                     f'style="width:100%;border-radius:12px;border:1px solid #EAD3B2"></a>'
+                     f'<div style="font-size:.9rem;margin-top:.3rem"><a href="{url}" target="_blank" rel="noopener">▶ {title}</a></div>',
+                     unsafe_allow_html=True)
+
+
 def chips(items):
     inner = "".join(f'<span class="chip">🧰 {html.escape(i)}</span>' for i in items)
     st.markdown(f'<div class="chips">{inner}</div>', unsafe_allow_html=True)

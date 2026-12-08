@@ -42,7 +42,7 @@ A detailed explanation of every AI step is in [docs/how_ai_works_sq.md](docs/how
 | Text recognition, TF-IDF (leave-one-out, 20 Albanian sentences) | **100%** (keyword baseline: 90%) |
 | A* vs BFS, states expanded (cabinet door) | **13 vs 38**, same plan length |
 | Unsafe actions in generated plans | 0 (tested) |
-| Automated tests | 51 passing |
+| Automated tests | 55 passing |
 | Photo classifier, MobileNetV3-Small, frozen test set (55 unseen public photos) | **96.4%** (53/55; 95% CI ≈ 88–99%) |
 | Photo classifier, 5-fold cross-validation on the 208 training photos | **87.0% ± 5.0%** (the more realistic number) |
 | Photo classifier on the user's own phone photos | not measured yet (0 own photos) |
@@ -62,6 +62,9 @@ A detailed explanation of every AI step is in [docs/how_ai_works_sq.md](docs/how
   library results and ready search links (YouTube, iFixit, Google). The safety gate runs first.
 - **The user confirms the object (besnik's request):** after the photo/text recognition the app asks "E njoha objektin: X. A është ky?"
   with the confidence; only after "Po" do the diagnostic questions start; "Jo" opens the list of objects.
+- **Real videos with thumbnails, tools as photo links (besnik's request):** `knowledge/videos.json` has 2 real YouTube videos per
+  repair (found by web search), shown as clickable thumbnails with their title and on the step they show. When the app runs it
+  checks each video with YouTube oEmbed (no key); a removed video falls back to a search link. Every tool is a link that opens photos of it.
 - **"Focus on hyperloop" (unclear note):** read as *hyperlinks*: every step, guide and AI answer links to its source.
   To confirm with the professor.
 

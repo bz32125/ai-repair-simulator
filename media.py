@@ -12,13 +12,17 @@ The media library (knowledge/media.json + the steps of every scenario) is search
 TF-IDF + cosine similarity we use for the text recognizer, so "search" here is an AI step too:
 the user types a question in Albanian and gets the closest guides, steps and videos.
 
-We do NOT store links to single YouTube videos: we could not check each one, and videos disappear.
-A search link always works and always shows the newest videos.
+Videos: knowledge/videos.json has real YouTube videos for every repair (title + thumbnail are shown).
+Videos can disappear, so when the app runs it asks YouTube's public oEmbed service whether each video
+still exists (no API key needed); a removed video is replaced by a search link, which always works.
+Tools: every tool is a hyperlink that opens photos of that tool (image search with its English name).
 """
 from __future__ import annotations
 
 import csv
 import json
+import urllib.error
+import urllib.request
 from pathlib import Path
 from urllib.parse import quote_plus
 
@@ -43,6 +47,42 @@ def web_url(query: str) -> str:
 
 def ifixit_url(query: str) -> str:
     return "https://www.ifixit.com/Search?query=" + quote_plus(query)
+
+
+def video_url(video_id: str) -> str:
+    return "https://www.youtube.com/watch?v=" + video_id
+
+
+def thumbnail_url(video_id: str) -> str:
+    return f"https://img.youtube.com/vi/{video_id}/hqdefault.jpg"
+
+
+def videos_for(scenario_id: str) -> list[dict]:
+    """The curated videos of one repair, with their watch link and thumbnail."""
+    data = json.loads((KB / "videos.json").read_text(encoding="utf-8"))["videos"].get(scenario_id, [])
+    return [dict(v, url=video_url(v["id"]), thumb=thumbnail_url(v["id"])) for v in data]
+
+
+def check_video(video_id: str, timeout: float = 3.0) -> dict | None | bool:
+    """Ask YouTube oEmbed whether the video still exists.
+
+    Returns {"title", "author"} when it exists, None when YouTube says it is gone (404/401/403),
+    and True when we could not ask (no internet): then we keep the stored title.
+    """
+    url = "https://www.youtube.com/oembed?format=json&url=" + quote_plus(video_url(video_id))
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as r:  # noqa: S310 - fixed https host
+            data = json.loads(r.read().decode("utf-8"))
+        return {"title": data.get("title", ""), "author": data.get("author_name", "")}
+    except urllib.error.HTTPError as e:
+        return None if e.code in (400, 401, 403, 404) else True
+    except Exception:  # noqa: BLE001 - offline, timeout, proxy
+        return True
+
+
+def tool_photos_url(tool: dict) -> str:
+    """A hyperlink that opens photos of the tool (image search with its English name)."""
+    return images_url(tool["en"] + " tool")
 
 
 def step_media(action: dict) -> list[dict]:

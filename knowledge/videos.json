@@ -1,0 +1,77 @@
+{
+  "_note": "Real YouTube videos per scenario, found with a web search on 2026-12-08 (English, most repair videos are). 'action' = the step the video shows best. The app checks each video with YouTube oEmbed when it runs: a removed video is replaced by a search link. Thumbnail = https://img.youtube.com/vi/<id>/hqdefault.jpg",
+  "videos": {
+    "door_handle": [
+      {
+        "id": "fc0eOM-4AbM",
+        "title": "Tightening a loose lever handle on a door",
+        "action": "tighten_screws"
+      },
+      {
+        "id": "7naRVwg1ydI",
+        "title": "How do I remove a snap-on rose cover on an installed lever",
+        "action": "remove_rose_cover"
+      }
+    ],
+    "cabinet_door": [
+      {
+        "id": "nPoN9h10YDY",
+        "title": "How to Adjust 3 Screw Hidden Hinges to Align Cabinet Doors",
+        "action": "adjust_side_screw"
+      },
+      {
+        "id": "7IolWKU895Y",
+        "title": "How to Adjust Cabinet Hinges So Doors Line Up Perfectly",
+        "action": "adjust_height"
+      }
+    ],
+    "chair_bolts": [
+      {
+        "id": "-QoS-UApOWY",
+        "title": "How to tighten a dining room chair",
+        "action": "tighten_bolts"
+      },
+      {
+        "id": "HG8Dn7jSs5s",
+        "title": "How to Use an Allen Wrench",
+        "action": "get_allen_key"
+      }
+    ],
+    "chair_glue": [
+      {
+        "id": "sP1NqQhHmXE",
+        "title": "Repairing & Regluing Broken Chairs",
+        "action": "apply_glue"
+      },
+      {
+        "id": "bhqMuGVZRMo",
+        "title": "How to Repair a Wooden Chair Leg",
+        "action": "clamp_joint"
+      }
+    ],
+    "drawer_runners": [
+      {
+        "id": "oOQ95k9czaQ",
+        "title": "How to Reinstall a Drawer That's Off Track",
+        "action": "align_wheels"
+      },
+      {
+        "id": "r3n4C6t5oGM",
+        "title": "How to Remove a Drawer with a Slide Track",
+        "action": "pull_out"
+      }
+    ],
+    "wall_shelf": [
+      {
+        "id": "BXD_1wBCuyw",
+        "title": "How to fit a floating shelf to a wall: wall plugs & screws",
+        "action": "insert_wall_plugs"
+      },
+      {
+        "id": "jDbRSOx3xPo",
+        "title": "Wall Plugs - the most secure method in brick, plaster or concrete",
+        "action": "drill_holes"
+      }
+    ]
+  }
+}

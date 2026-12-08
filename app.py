@@ -49,7 +49,7 @@ U = {
         "photo": "Foto e objektit (opsionale)", "placeholder": "P.sh. 'Doreza e derës lëviz dhe varet poshtë'",
         "restart": "Fillo nga e para", "other": "Problem tjetër",
         "unknown": "Nuk jam i sigurt për objektin. Cili është?", "object": "Objekti",
-        "tools": "Mjetet që të duhen:", "steps": "Hapat:", "dont": "⚠️ Mos bëj:",
+        "tools": "Mjetet që të duhen (kliko për të parë foto):", "steps": "Hapat:", "dont": "⚠️ Mos bëj:",
         "how": "Si e njoha objektin?", "why": "Pse këta hapa? (si mendon AI)",
         "why_text": "Pyetjet diagnostikuese ({nq}, prej tyre {na_auto} të përgjigjura vetë nga teksti/foto) e çuan te skenari `{sid}`. Planner-i A* gjeti {n} hapa duke hapur {na} gjendje; BFS do të hapte {nb}. Hapat e rrezikshëm përjashtohen nga plani.",
         "kinds": {"safety": "🛡️ Siguri", "dangerous_myth": "⚠️ Mit i rrezikshëm", "trick": "💡 Truk"},
@@ -84,7 +84,8 @@ U = {
         "src_names": {"text": "teksti", "photo": "foto"},
         "prechecks": "✅ Para se të fillosh, kontrollo:", "check": "Kontroll", "check_ok": "Mirë, vazhdo me hapin tjetër.",
         "check_wait": "Përgjigju pyetjes së kontrollit që hapi të llogaritet i kryer.",
-        "media_title": "🎬 Material multimedial dhe burimet", "example_photo": "Shembull: si duket objekti",
+        "media_title": "📎 Më shumë: foto shembull, burimet, video të tjera", "videos": "🎬 Video për këtë riparim",
+        "tool_photos": "🖼️ Shiko foto", "example_photo": "Shembull: si duket objekti",
         "photo_credit": "Foto: {a}, {l}", "sources": "📎 Burimet ku u kontrolluan hapat",
         "search_intro": "Kërko video, foto dhe udhëzues për çdo problem. Nëse problemi nuk është në librarinë tonë, IA kërkon në internet.",
         "search_q": "Çfarë do të rregullosh?", "search_ph": "P.sh. 'sirtari doli nga shinat' ose 'lavatriçja rrjedh ujë'",
@@ -129,6 +130,26 @@ def field(item, name, lang):
 def tools_for(plan, lang):
     ids = list(dict.fromkeys(t for a in plan for t in a.get("tools", [])))
     return [TOOLS[i]["name"][lang] + f" ({TOOLS[i]['mk_term']})" for i in ids if i in TOOLS]
+
+
+def tool_links(plan, lang):
+    """(name, link to photos of the tool) for every tool the plan needs."""
+    ids = list(dict.fromkeys(t for a in plan for t in a.get("tools", [])))
+    return [(TOOLS[i]["name"][lang] + f" ({TOOLS[i]['mk_term']})", media.tool_photos_url(TOOLS[i])) for i in ids if i in TOOLS]
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
+def live_videos(scenario_id):
+    """The repair's videos that still exist on YouTube (checked with oEmbed; offline = keep them)."""
+    out = []
+    for v in media.videos_for(scenario_id):
+        info = media.check_video(v["id"])
+        if info is None:
+            continue  # removed from YouTube: the step falls back to a search link
+        if isinstance(info, dict) and info["title"]:
+            v = dict(v, title=info["title"])
+        out.append(v)
+    return out
 
 
 def show_manual_guidance(manual, problem, sc, lang):
@@ -215,6 +236,9 @@ def show_steps(sc, plan, seen):
         for i, a in enumerate(plan, 1):
             done = st.checkbox(f"{i}. {glossary.annotate(field(a, 'label', lang), seen)}", key=f"step_{sc['id']}_{i}")
             links = media.step_media(a)
+            vid = next((v for v in live_videos(sc["id"]) if v["action"] == a["id"]), None)
+            if vid:  # a real video for this step: its title instead of a search link
+                links = [{"type": "video", "title": vid["title"], "url": vid["url"]}] + [x for x in links if x["type"] != "video"]
             if links:
                 st.caption(link_line(links))
             if a.get("source") and DEV:
@@ -235,6 +259,10 @@ def show_steps(sc, plan, seen):
 
 def show_media(sc, obj):
     """Example photo from our dataset + hyperlinks to the guides the steps were checked against."""
+    vids = live_videos(sc["id"])
+    if vids:
+        st.markdown(f"**{U['videos']}**")
+        ui_style.video_cards(vids)
     with st.expander(U["media_title"]):
         photo = media.example_photo(obj)
         if photo:
@@ -626,7 +654,7 @@ with tab_ai:
                 tool_names = tools_for(plan, lang)
                 if ss.tools_ok is None and tool_names:  # last question: does the user have the tools?
                     ui_style.question(DIAG['tools_question'][lang])
-                    ui_style.chips(tool_names)
+                    ui_style.link_chips(tool_links(plan, lang))
                     short = ", ".join(t.split(" (")[0] for t in tool_names)
                     speak(intro + U["q_tools_say"].format(t=short), lang, U["say"], autoplay=True)
                     choice = None
@@ -647,7 +675,7 @@ with tab_ai:
                         st.info(DIAG["tools_missing"][lang])
                     if tool_names:
                         st.markdown(f"**{U['tools']}**")
-                        ui_style.chips(tool_names)
+                        ui_style.link_chips(tool_links(plan, lang))
                     labels = [field(a, "label", lang) for a in plan]
                     if show_steps(sc, plan, seen):
                         st.balloons()
@@ -736,7 +764,7 @@ with tab_tools:
     for t in TOOLS.values():
         if not q or q in (t["name"]["sq"] + t["mk_term"] + t["en"]).lower():
             with st.container(border=True):
-                st.markdown(f"**{t['name'][lang]}** ({t['mk_term']})")
+                st.markdown(f"**{t['name'][lang]}** ({t['mk_term']}) · [{U['tool_photos']}]({media.tool_photos_url(t)})")
                 st.write(glossary.annotate(t["use"][lang]))
                 st.caption(f"English: {t['en']}")
     with st.expander(U["glossary"]):

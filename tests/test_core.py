@@ -2,6 +2,7 @@
 import json
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -193,6 +194,18 @@ class AppTests(unittest.TestCase):
         radio.set_value("Jo").run()
         self.assertFalse(at.exception)
         self.assertTrue(any("filetimi" in w.value for w in at.warning))
+
+    def test_steps_show_video_thumbnails_and_tool_photo_links(self):
+        import media
+        with mock.patch.object(media, "check_video", return_value=True):
+            at = self.run_app("sq", "Karrigia lëkundet kur ulem")
+            for key in ["pre_0_no", "pre_1_no", "ans_2_0", "tools_0"]:
+                at.button(key=key).click().run()
+        html_ = " ".join(m.value for m in at.markdown)
+        self.assertIn("img.youtube.com/vi/-QoS-UApOWY", html_)          # thumbnail
+        self.assertIn("How to tighten a dining room chair", html_)        # video title
+        self.assertIn("tbm=isch", html_)                                  # tool -> photos
+        self.assertTrue(any("How to tighten a dining room chair" in c.value for c in at.caption))  # on its step
 
     def test_search_tab_finds_videos(self):
         from streamlit.testing.v1 import AppTest

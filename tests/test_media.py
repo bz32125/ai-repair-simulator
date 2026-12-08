@@ -66,6 +66,30 @@ class MediaTests(unittest.TestCase):
             self.assertEqual(p["license"], "CC BY 2.0")
 
 
+class VideoAndToolLinkTests(unittest.TestCase):
+    def test_every_repair_has_real_videos_tied_to_its_steps(self):
+        for sid, sc in SCEN.items():
+            vids = media.videos_for(sid)
+            self.assertGreaterEqual(len(vids), 1, sid)
+            ids = {a["id"] for a in sc["actions"]}
+            for v in vids:
+                self.assertIn(v["action"], ids, sid)
+                self.assertTrue(v["thumb"].startswith("https://img.youtube.com/vi/" + v["id"]))
+
+    def test_removed_video_is_detected(self):
+        import urllib.error
+        err = urllib.error.HTTPError("u", 404, "Not Found", {}, None)
+        with mock.patch.object(media.urllib.request, "urlopen", side_effect=err):
+            self.assertIsNone(media.check_video("x"))
+        with mock.patch.object(media.urllib.request, "urlopen", side_effect=OSError("offline")):
+            self.assertIs(media.check_video("x"), True)
+
+    def test_tool_link_opens_photos(self):
+        url = media.tool_photos_url({"en": "Allen key"})
+        self.assertIn("tbm=isch", url)
+        self.assertIn("Allen+key", url)
+
+
 class AiSearchTests(unittest.TestCase):
     def test_without_key_it_falls_back_to_library_and_links(self):
         with mock.patch.object(ai_search, "available", return_value=False):
