@@ -59,14 +59,26 @@ class KnowledgeTests(unittest.TestCase):
                 if "scenario" in leaf:
                     self.assertIn(leaf["scenario"], SCEN, oid)
 
-    def test_both_languages_everywhere(self):
+    def test_albanian_everywhere_and_no_macedonian_left(self):
+        import re as _re
         for sid, sc in SCEN.items():
-            for lang in ("sq", "mk"):
-                self.assertTrue(sc.get(f"title_{lang}"), sid)
-                for a in sc["actions"]:
-                    self.assertTrue(a.get(f"label_{lang}"), f"{sid}.{a['id']} {lang}")
-                    if a.get("safety_msg"):
-                        self.assertTrue(a.get(f"safety_msg_{lang}"), f"{sid}.{a['id']} {lang}")
+            self.assertTrue(sc.get("title_sq"), sid)
+            for a in sc["actions"]:
+                self.assertTrue(a.get("label_sq"), f"{sid}.{a['id']}")
+                if a.get("safety_msg"):
+                    self.assertTrue(a.get("safety_msg_sq"), f"{sid}.{a['id']}")
+        for f in [ROOT / "scenarios.json", *(ROOT / "knowledge").glob("*.json")]:
+            self.assertFalse(_re.search("[\u0400-\u04FF]", f.read_text(encoding="utf-8")), f.name)
+
+    def test_macedonian_terms_in_brackets(self):
+        import glossary
+        self.assertEqual(glossary.annotate("Sirtari ka dalë nga shinat"), "Sirtari (fioka) ka dalë nga shinat (lizgači)")
+        self.assertEqual(glossary.annotate("Doreza e sirtarit lëviz"), "Doreza e sirtarit (račka) lëviz")
+        seen = set()
+        self.assertIn("(šarka)", glossary.annotate("Shtrëngo menteshën", seen))
+        self.assertNotIn("(šarka)", glossary.annotate("Mentesha tjetër", seen))  # only the first time
+        tools = json.loads((ROOT / "knowledge" / "tools.json").read_text(encoding="utf-8"))["tools"]
+        self.assertTrue(all(t.get("mk_term") for t in tools))
 
 
 class RecognizerTests(unittest.TestCase):
@@ -83,14 +95,12 @@ class AppTests(unittest.TestCase):
     def run_app(self, lang, text):
         from streamlit.testing.v1 import AppTest
         at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
-        if lang == "mk":
-            at.sidebar.radio[0].set_value("mk").run()
         at.chat_input[0].set_value(text).run()
         self.assertFalse(at.exception)
         return at
 
-    def test_safety_gate_both_languages(self):
-        for lang, text in [("sq", "teli i prizës nuk ka rrymë"), ("mk", "жицата во штекерот нема струја")]:
+    def test_safety_gate(self):
+        for lang, text in [("sq", "teli i prizës nuk ka rrymë"), ("sq", "bojleri nuk ndizet, a ta hap?")]:
             at = self.run_app(lang, text)
             self.assertTrue(at.error, lang)
 
@@ -108,12 +118,13 @@ class AppTests(unittest.TestCase):
         finally:
             tts.synthesize = orig
 
-    def test_full_flow_macedonian(self):
-        at = self.run_app("mk", "Фиоката излезе од шините")
+    def test_full_flow_with_macedonian_loanword(self):
+        import glossary
+        at = self.run_app("sq", "fioka nuk hapet mirë")  # loanword, no Albanian object name
         for key in ["pre_0_no", "pre_1_no", "ans_2_0", "ans_3_0"]:
             at.button(key=key).click().run()
             self.assertFalse(at.exception)
-        self.assertEqual(at.success[0].value, SCEN["drawer_runners"]["title_mk"])
+        self.assertEqual(at.success[0].value, glossary.annotate(SCEN["drawer_runners"]["title_sq"]))
         self.assertEqual(len(at.checkbox), 6)
 
     def test_questions_already_answered_by_text_are_skipped(self):
@@ -123,7 +134,7 @@ class AppTests(unittest.TestCase):
             self.assertFalse(at.exception)
         asked = [m.value for m in at.markdown if m.value.startswith("•")]
         self.assertTrue(any("✔" in a for a in asked), asked)
-        self.assertEqual(at.success[0].value, SCEN["drawer_runners"]["title_sq"])
+        self.assertIn("(fioka)", at.success[0].value)
 
     def test_broken_part_in_text_goes_to_replacement(self):
         at = self.run_app("sq", "Këmba e karriges është thyer")
@@ -183,7 +194,7 @@ class ManualTests(unittest.TestCase):
     def test_retrieval_finds_the_right_guide(self):
         ix = manuals.ManualIndex(manuals.builtin_chunks())
         self.assertIn(SCEN["drawer_runners"]["title_sq"], ix.search("sirtari ka dalë nga shinat")[0]["source"])
-        self.assertIn(SCEN["door_handle"]["title_mk"], ix.search("кваката се клати")[0]["source"])
+        self.assertIn(SCEN["door_handle"]["title_sq"], ix.search("doreza e derës lëviz dhe varet")[0]["source"])
 
     def test_library_manual_found_from_ocr(self):
         lib = manuals.library_chunks()
@@ -209,8 +220,8 @@ class VoiceTests(unittest.TestCase):
         v = self.voice
         self.assertEqual(v.yes_no("Po"), 0)
         self.assertEqual(v.yes_no("jo, nuk e kam"), 1)
-        self.assertEqual(v.yes_no("Да"), 0)
-        self.assertEqual(v.yes_no("не"), 1)
+        self.assertEqual(v.yes_no("posi"), 0)
+        self.assertEqual(v.yes_no("aspak"), 1)
         self.assertIsNone(v.yes_no("po... jo"))
         self.assertIsNone(v.yes_no("ndoshta"))
 
@@ -223,10 +234,10 @@ class VoiceTests(unittest.TestCase):
         self.assertIsNone(self.voice.match_option("", opts, "sq"))
         self.assertIsNone(self.voice.match_option("banana", opts, "sq"))
 
-    def test_spoken_answer_macedonian(self):
+    def test_spoken_ordinal(self):
         node = self.tree["objects"]["door_handle"]["tree"]
-        opts = [a["text"]["mk"] for a in node["answers"]]
-        self.assertEqual(self.voice.match_option("првата", opts, "mk"), 0)
+        opts = [a["text"]["sq"] for a in node["answers"]]
+        self.assertEqual(self.voice.match_option("e para", opts, "sq"), 0)
 
     def test_whisper_falls_back_to_free_engine(self):
         v = self.voice
@@ -245,7 +256,7 @@ class VoiceTests(unittest.TestCase):
     def test_male_voice_first_then_fallbacks(self):
         import tts
         self.assertEqual(tts.edge_voice("sq"), "sq-AL-IlirNeural")
-        self.assertEqual(tts.edge_voice("mk"), "mk-MK-AleksandarNeural")
+        self.assertIsNone(tts.edge_voice("mk"))  # Macedonian was removed
         orig = tts.edge_mp3, tts.gtts_mp3
         try:
             tts.edge_mp3 = lambda text, lang, gender="male": b"edge"
@@ -253,7 +264,6 @@ class VoiceTests(unittest.TestCase):
             tts.edge_mp3 = lambda text, lang, gender="male": None
             tts.gtts_mp3 = lambda text, lang: b"g" if lang == "sq" else None
             self.assertEqual(tts.synthesize("Hapi 1", "sq"), (b"g", "gtts"))
-            self.assertEqual(tts.synthesize("Чекор 1", "mk"), (None, None))
         finally:
             tts.edge_mp3, tts.gtts_mp3 = orig
 
@@ -262,6 +272,20 @@ class VoiceTests(unittest.TestCase):
         at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
         self.assertFalse(at.exception)
         self.assertTrue(any(w.type == "audio_input" for w in at.main))
+
+    def test_technical_details_only_in_dev_mode(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        self.assertFalse(at.exception)
+        labels = [t.label for t in at.tabs]
+        self.assertNotIn("🧠 Si punon IA", labels)
+        self.assertFalse(any("LLM" in c.value or "Njohja e zërit" in c.value for c in at.sidebar.caption))
+        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+        at.query_params["dev"] = "1"
+        at.run()
+        self.assertFalse(at.exception)
+        self.assertIn("🧠 Si punon IA", [t.label for t in at.tabs])
+        self.assertTrue(any("LLM" in c.value for c in at.sidebar.caption))
 
 
 
@@ -368,3 +392,32 @@ class LlmQuestionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EvaluationSetTests(unittest.TestCase):
+    """The 20 frozen test cases and the no-AI baseline are well formed (no TensorFlow needed)."""
+
+    def test_twenty_cases_with_valid_answers(self):
+        import evaluate
+        cases = json.loads((ROOT / "tests" / "test_cases.json").read_text(encoding="utf-8"))["cases"]
+        self.assertEqual(len(cases), 20)
+        for c in cases:
+            if c["expected_outcome"] == "unsafe":
+                continue
+            self.assertEqual(evaluate.walk_tree(c["expected_object"], c["answers"]), c["expected_outcome"], c["id"])
+            if c["photo"]:
+                self.assertTrue((ROOT / c["photo"]).exists(), c["id"])
+
+    def test_test_photos_are_never_training_photos(self):
+        import train_classifier
+        cases = json.loads((ROOT / "tests" / "test_cases.json").read_text(encoding="utf-8"))["cases"]
+        for c in cases:
+            if c["photo"]:
+                self.assertTrue(train_classifier.is_test(c["photo"]), c["id"])
+
+    def test_baseline_steps_match_ai_scenarios(self):
+        from baseline import baseline
+        for oid in baseline.objects():
+            cl = baseline.checklist(oid)
+            self.assertIn(cl["covers"], SCEN, oid)
+            self.assertGreaterEqual(len(cl["steps"]), 4, oid)

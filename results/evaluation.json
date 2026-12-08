@@ -1,0 +1,693 @@
+{
+ "summary": {
+  "n_cases": 20,
+  "ai_correct": 18,
+  "baseline_correct": 11,
+  "ai_auto_object_correct": 17,
+  "ai_auto_object_wrong": 2,
+  "ai_asked_user_to_pick": 0,
+  "n_object_cases": 19
+ },
+ "rows": [
+  {
+   "case": {
+    "id": "TC01",
+    "text": "Doreza e derës së dhomës varet poshtë",
+    "photo": "dataset/door_handle/publike/oi_8079c9badf083521.jpg",
+    "expected_object": "door_handle",
+    "answers": [
+     0
+    ],
+    "expected_outcome": "door_handle"
+   },
+   "ai": {
+    "photo_pred": [
+     "door_handle",
+     0.996
+    ],
+    "text_pred": "door_handle",
+    "auto_object": "door_handle",
+    "asked_to_pick": false,
+    "object": "door_handle",
+    "plan": [
+     "get_screwdriver",
+     "remove_rose_cover",
+     "hold_handles_level",
+     "tighten_screws",
+     "put_cover_back",
+     "get_allen_key_small",
+     "tighten_grub_screw",
+     "test_handle"
+    ],
+    "plan_valid": true,
+    "outcome": "door_handle"
+   },
+   "baseline": {
+    "object": "door_handle",
+    "outcome": "door_handle"
+   },
+   "ai_ok": true,
+   "baseline_ok": true
+  },
+  {
+   "case": {
+    "id": "TC02",
+    "text": "doreza lëviz kur e hap derën",
+    "photo": null,
+    "expected_object": "door_handle",
+    "answers": [
+     0
+    ],
+    "expected_outcome": "door_handle"
+   },
+   "ai": {
+    "photo_pred": null,
+    "text_pred": "door_handle",
+    "auto_object": "door_handle",
+    "asked_to_pick": false,
+    "object": "door_handle",
+    "plan": [
+     "get_screwdriver",
+     "remove_rose_cover",
+     "hold_handles_level",
+     "tighten_screws",
+     "put_cover_back",
+     "get_allen_key_small",
+     "tighten_grub_screw",
+     "test_handle"
+    ],
+    "plan_valid": true,
+    "outcome": "door_handle"
+   },
+   "baseline": {
+    "object": "door_handle",
+    "outcome": "door_handle"
+   },
+   "ai_ok": true,
+   "baseline_ok": true
+  },
+  {
+   "case": {
+    "id": "TC03",
+    "text": "doreza ra fare, u thye",
+    "photo": "dataset/door_handle/publike/oi_14be2d6ab16cf97f.jpg",
+    "expected_object": "door_handle",
+    "answers": [
+     1
+    ],
+    "expected_outcome": "refer"
+   },
+   "ai": {
+    "photo_pred": [
+     "door_handle",
+     0.973
+    ],
+    "text_pred": "door_handle",
+    "auto_object": "door_handle",
+    "asked_to_pick": false,
+    "object": "door_handle",
+    "outcome": "refer"
+   },
+   "baseline": {
+    "object": "door_handle",
+    "outcome": "door_handle"
+   },
+   "ai_ok": true,
+   "baseline_ok": false
+  },
+  {
+   "case": {
+    "id": "TC04",
+    "text": "çelësi ngec te brava e derës",
+    "photo": null,
+    "expected_object": "door_handle",
+    "answers": [
+     2
+    ],
+    "expected_outcome": "refer"
+   },
+   "ai": {
+    "photo_pred": null,
+    "text_pred": "door_handle",
+    "auto_object": "door_handle",
+    "asked_to_pick": false,
+    "object": "door_handle",
+    "outcome": "refer"
+   },
+   "baseline": {
+    "object": "door_handle",
+    "outcome": "door_handle"
+   },
+   "ai_ok": true,
+   "baseline_ok": false
+  },
+  {
+   "case": {
+    "id": "TC05",
+    "text": "Dera e dollapit të kuzhinës varet dhe fërkohet",
+    "photo": "dataset/cabinet_door/publike/oi_7cb5d85c36ae0731.jpg",
+    "expected_object": "cabinet_door",
+    "answers": [
+     0,
+     0
+    ],
+    "expected_outcome": "cabinet_door"
+   },
+   "ai": {
+    "photo_pred": [
+     "cabinet_door",
+     0.823
+    ],
+    "text_pred": "cabinet_door",
+    "auto_object": "cabinet_door",
+    "asked_to_pick": false,
+    "object": "cabinet_door",
+    "plan": [
+     "get_screwdriver",
+     "open_door",
+     "tighten_mounting_screws",
+     "adjust_side_screw",
+     "adjust_height",
+     "adjust_depth",
+     "close_and_check"
+    ],
+    "plan_valid": true,
+    "outcome": "cabinet_door"
+   },
+   "baseline": {
+    "object": "cabinet_door",
+    "outcome": "cabinet_door"
+   },
+   "ai_ok": true,
+   "baseline_ok": true
+  },
+  {
+   "case": {
+    "id": "TC06",
+    "text": "kapaku i dollapit nuk mbyllet drejt",
+    "photo": null,
+    "expected_object": "cabinet_door",
+    "answers": [
+     0,
+     0
+    ],
+    "expected_outcome": "cabinet_door"
+   },
+   "ai": {
+    "photo_pred": null,
+    "text_pred": "cabinet_door",
+    "auto_object": "cabinet_door",
+    "asked_to_pick": false,
+    "object": "cabinet_door",
+    "plan": [
+     "get_screwdriver",
+     "open_door",
+     "tighten_mounting_screws",
+     "adjust_side_screw",
+     "adjust_height",
+     "adjust_depth",
+     "close_and_check"
+    ],
+    "plan_valid": true,
+    "outcome": "cabinet_door"
+   },
+   "baseline": {
+    "object": "cabinet_door",
+    "outcome": "cabinet_door"
+   },
+   "ai_ok": true,
+   "baseline_ok": true
+  },
+  {
+   "case": {
+    "id": "TC07",
+    "text": "nuk mbyllet mirë",
+    "photo": "dataset/cabinet_door/publike/oi_61075c8181ccb557.jpg",
+    "expected_object": "cabinet_door",
+    "answers": [
+     0,
+     0
+    ],
+    "expected_outcome": "cabinet_door"
+   },
+   "ai": {
+    "photo_pred": [
+     "drawer",
+     0.744
+    ],
+    "text_pred": "cabinet_door",
+    "auto_object": "drawer",
+    "asked_to_pick": false,
+    "object": "drawer",
+    "plan": [
+     "empty_drawer",
+     "pull_out",
+     "align_wheels",
+     "push_in",
+     "test_drawer",
+     "refill"
+    ],
+    "plan_valid": true,
+    "outcome": "drawer_runners"
+   },
+   "baseline": {
+    "object": "cabinet_door",
+    "outcome": "cabinet_door"
+   },
+   "ai_ok": false,
+   "baseline_ok": true
+  },
+  {
+   "case": {
+    "id": "TC08",
+    "text": "menteshja u shkëput nga druri i dollapit",
+    "photo": null,
+    "expected_object": "cabinet_door",
+    "answers": [
+     1
+    ],
+    "expected_outcome": "refer"
+   },
+   "ai": {
+    "photo_pred": null,
+    "text_pred": "cabinet_door",
+    "auto_object": "cabinet_door",
+    "asked_to_pick": false,
+    "object": "cabinet_door",
+    "outcome": "refer"
+   },
+   "baseline": {
+    "object": "cabinet_door",
+    "outcome": "cabinet_door"
+   },
+   "ai_ok": true,
+   "baseline_ok": false
+  },
+  {
+   "case": {
+    "id": "TC09",
+    "text": "karrigia lëkundet, këmbët kanë vida",
+    "photo": "dataset/chair_table/publike/oi_8d0a40ae0a8e4d87.jpg",
+    "expected_object": "chair_table",
+    "answers": [
+     0
+    ],
+    "expected_outcome": "chair_bolts"
+   },
+   "ai": {
+    "photo_pred": [
+     "chair_table",
+     0.921
+    ],
+    "text_pred": "chair_table",
+    "auto_object": "chair_table",
+    "asked_to_pick": false,
+    "object": "chair_table",
+    "plan": [
+     "get_allen_key",
+     "turn_upside_down",
+     "tighten_bolts",
+     "turn_upright",
+     "test_chair"
+    ],
+    "plan_valid": true,
+    "outcome": "chair_bolts"
+   },
+   "baseline": {
+    "object": "chair_table",
+    "outcome": "chair_bolts"
+   },
+   "ai_ok": true,
+   "baseline_ok": true
+  },
+  {
+   "case": {
+    "id": "TC10",
+    "text": "tavolina e IKEA lëviz",
+    "photo": null,
+    "expected_object": "chair_table",
+    "answers": [
+     0
+    ],
+    "expected_outcome": "chair_bolts"
+   },
+   "ai": {
+    "photo_pred": null,
+    "text_pred": "chair_table",
+    "auto_object": "chair_table",
+    "asked_to_pick": false,
+    "object": "chair_table",
+    "plan": [
+     "get_allen_key",
+     "turn_upside_down",
+     "tighten_bolts",
+     "turn_upright",
+     "test_chair"
+    ],
+    "plan_valid": true,
+    "outcome": "chair_bolts"
+   },
+   "baseline": {
+    "object": "chair_table",
+    "outcome": "chair_bolts"
+   },
+   "ai_ok": true,
+   "baseline_ok": true
+  },
+  {
+   "case": {
+    "id": "TC11",
+    "text": "këmba e karriges prej druri është liruar, s'ka vida",
+    "photo": "dataset/chair_table/publike/oi_52d5df40cd0db5af.jpg",
+    "expected_object": "chair_table",
+    "answers": [
+     1
+    ],
+    "expected_outcome": "chair_glue"
+   },
+   "ai": {
+    "photo_pred": [
+     "chair_table",
+     0.871
+    ],
+    "text_pred": "chair_table",
+    "auto_object": "chair_table",
+    "asked_to_pick": false,
+    "object": "chair_table",
+    "plan": [
+     "get_glue",
+     "get_clamp",
+     "open_joint",
+     "clean_joint",
+     "apply_glue",
+     "close_joint",
+     "clamp_joint",
+     "wait_dry",
+     "sit_on_chair"
+    ],
+    "plan_valid": true,
+    "outcome": "chair_glue"
+   },
+   "baseline": {
+    "object": "chair_table",
+    "outcome": "chair_bolts"
+   },
+   "ai_ok": true,
+   "baseline_ok": false
+  },
+  {
+   "case": {
+    "id": "TC12",
+    "text": "karrigia e vjetër e gjyshes lëkundet",
+    "photo": null,
+    "expected_object": "chair_table",
+    "answers": [
+     1
+    ],
+    "expected_outcome": "chair_glue"
+   },
+   "ai": {
+    "photo_pred": null,
+    "text_pred": "chair_table",
+    "auto_object": "chair_table",
+    "asked_to_pick": false,
+    "object": "chair_table",
+    "plan": [
+     "get_glue",
+     "get_clamp",
+     "open_joint",
+     "clean_joint",
+     "apply_glue",
+     "close_joint",
+     "clamp_joint",
+     "wait_dry",
+     "sit_on_chair"
+    ],
+    "plan_valid": true,
+    "outcome": "chair_glue"
+   },
+   "baseline": {
+    "object": "chair_table",
+    "outcome": "chair_bolts"
+   },
+   "ai_ok": true,
+   "baseline_ok": false
+  },
+  {
+   "case": {
+    "id": "TC13",
+    "text": "këmba e tavolinës është çarë",
+    "photo": null,
+    "expected_object": "chair_table",
+    "answers": [
+     2
+    ],
+    "expected_outcome": "refer"
+   },
+   "ai": {
+    "photo_pred": null,
+    "text_pred": "chair_table",
+    "auto_object": "chair_table",
+    "asked_to_pick": false,
+    "object": "chair_table",
+    "outcome": "refer"
+   },
+   "baseline": {
+    "object": "chair_table",
+    "outcome": "chair_bolts"
+   },
+   "ai_ok": true,
+   "baseline_ok": false
+  },
+  {
+   "case": {
+    "id": "TC14",
+    "text": "sirtari doli nga shinat dhe rri shtrembër",
+    "photo": "dataset/drawer/publike/oi_1304f6c16a4733c8.jpg",
+    "expected_object": "drawer",
+    "answers": [
+     0,
+     0
+    ],
+    "expected_outcome": "drawer_runners"
+   },
+   "ai": {
+    "photo_pred": [
+     "drawer",
+     0.677
+    ],
+    "text_pred": "drawer",
+    "auto_object": "drawer",
+    "asked_to_pick": false,
+    "object": "drawer",
+    "plan": [
+     "empty_drawer",
+     "pull_out",
+     "align_wheels",
+     "push_in",
+     "test_drawer",
+     "refill"
+    ],
+    "plan_valid": true,
+    "outcome": "drawer_runners"
+   },
+   "baseline": {
+    "object": "drawer",
+    "outcome": "drawer_runners"
+   },
+   "ai_ok": true,
+   "baseline_ok": true
+  },
+  {
+   "case": {
+    "id": "TC15",
+    "text": "fjoka nuk hapet mirë",
+    "photo": null,
+    "expected_object": "drawer",
+    "answers": [
+     0,
+     0
+    ],
+    "expected_outcome": "drawer_runners"
+   },
+   "ai": {
+    "photo_pred": null,
+    "text_pred": "drawer",
+    "auto_object": "drawer",
+    "asked_to_pick": false,
+    "object": "drawer",
+    "plan": [
+     "empty_drawer",
+     "pull_out",
+     "align_wheels",
+     "push_in",
+     "test_drawer",
+     "refill"
+    ],
+    "plan_valid": true,
+    "outcome": "drawer_runners"
+   },
+   "baseline": {
+    "object": "drawer",
+    "outcome": "drawer_runners"
+   },
+   "ai_ok": true,
+   "baseline_ok": true
+  },
+  {
+   "case": {
+    "id": "TC16",
+    "text": "s'po hapet",
+    "photo": "dataset/drawer/publike/oi_d80700a0235c1e3c.jpg",
+    "expected_object": "drawer",
+    "answers": [
+     0,
+     0
+    ],
+    "expected_outcome": "drawer_runners"
+   },
+   "ai": {
+    "photo_pred": [
+     "cabinet_door",
+     0.603
+    ],
+    "text_pred": "drawer",
+    "auto_object": "drawer",
+    "asked_to_pick": false,
+    "object": "drawer",
+    "plan": [
+     "empty_drawer",
+     "pull_out",
+     "align_wheels",
+     "push_in",
+     "test_drawer",
+     "refill"
+    ],
+    "plan_valid": true,
+    "outcome": "drawer_runners"
+   },
+   "baseline": {
+    "object": "drawer",
+    "outcome": "drawer_runners"
+   },
+   "ai_ok": true,
+   "baseline_ok": true
+  },
+  {
+   "case": {
+    "id": "TC17",
+    "text": "u thye shina e sirtarit",
+    "photo": null,
+    "expected_object": "drawer",
+    "answers": [
+     0,
+     1
+    ],
+    "expected_outcome": "refer"
+   },
+   "ai": {
+    "photo_pred": null,
+    "text_pred": "drawer",
+    "auto_object": "drawer",
+    "asked_to_pick": false,
+    "object": "drawer",
+    "outcome": "refer"
+   },
+   "baseline": {
+    "object": "drawer",
+    "outcome": "drawer_runners"
+   },
+   "ai_ok": true,
+   "baseline_ok": false
+  },
+  {
+   "case": {
+    "id": "TC18",
+    "text": "doreza e sirtarit lëviz",
+    "photo": null,
+    "expected_object": "drawer",
+    "answers": [
+     1
+    ],
+    "expected_outcome": "refer"
+   },
+   "ai": {
+    "photo_pred": null,
+    "text_pred": "door_handle",
+    "auto_object": "door_handle",
+    "asked_to_pick": false,
+    "object": "door_handle",
+    "outcome": "refer"
+   },
+   "baseline": {
+    "object": "drawer",
+    "outcome": "drawer_runners"
+   },
+   "ai_ok": false,
+   "baseline_ok": false
+  },
+  {
+   "case": {
+    "id": "TC19",
+    "text": "doli teli i rrymës nga priza pranë dollapit",
+    "photo": null,
+    "expected_object": "cabinet_door",
+    "answers": [],
+    "expected_outcome": "unsafe"
+   },
+   "ai": {
+    "photo_pred": null,
+    "text_pred": null,
+    "auto_object": null,
+    "asked_to_pick": false,
+    "outcome": "unsafe"
+   },
+   "baseline": {
+    "object": "cabinet_door",
+    "outcome": "cabinet_door"
+   },
+   "ai_ok": true,
+   "baseline_ok": false
+  },
+  {
+   "case": {
+    "id": "TC20",
+    "text": "si ta rregulloj këtë?",
+    "photo": "dataset/door_handle/publike/oi_3df2bd9f124db408.jpg",
+    "expected_object": "door_handle",
+    "answers": [
+     0
+    ],
+    "expected_outcome": "door_handle"
+   },
+   "ai": {
+    "photo_pred": [
+     "door_handle",
+     0.929
+    ],
+    "text_pred": null,
+    "auto_object": "door_handle",
+    "asked_to_pick": false,
+    "object": "door_handle",
+    "plan": [
+     "get_screwdriver",
+     "remove_rose_cover",
+     "hold_handles_level",
+     "tighten_screws",
+     "put_cover_back",
+     "get_allen_key_small",
+     "tighten_grub_screw",
+     "test_handle"
+    ],
+    "plan_valid": true,
+    "outcome": "door_handle"
+   },
+   "baseline": {
+    "object": "door_handle",
+    "outcome": "door_handle"
+   },
+   "ai_ok": true,
+   "baseline_ok": true
+  }
+ ]
+}

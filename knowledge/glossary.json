@@ -1,0 +1,105 @@
+{
+  "_note": "Fjalorth: termi shqip -> fjala maqedonase që përdoret shpesh në Maqedoni (shkruar me shkronja latine). Aplikacioni e shton në kllapa herën e parë që termi del në një tekst ose në një listë hapash. 'pattern' = shprehje e rregullt (regex) pa marrë parasysh shkronjat e mëdha/vogla; renditja ka rëndësi (më specifikët së pari).",
+  "terms": [
+    {
+      "sq": "doreza e sirtarit",
+      "mk": "račka",
+      "pattern": "dorez\\w* e sirtarit"
+    },
+    {
+      "sq": "sirtar",
+      "mk": "fioka",
+      "pattern": "sirtar\\w*"
+    },
+    {
+      "sq": "menteshë",
+      "mk": "šarka",
+      "pattern": "mentesh\\w*"
+    },
+    {
+      "sq": "dorezë dere",
+      "mk": "kvaka",
+      "pattern": "dorez\\w*"
+    },
+    {
+      "sq": "rozetë",
+      "mk": "rozetna",
+      "pattern": "rozet\\w*"
+    },
+    {
+      "sq": "shinat e sirtarit",
+      "mk": "lizgači",
+      "pattern": "shin\\w*"
+    },
+    {
+      "sq": "kaçavidë",
+      "mk": "odvrtka, šrafciger",
+      "pattern": "ka[çc]avid\\w*"
+    },
+    {
+      "sq": "çelës Imbus",
+      "mk": "imbus kluč",
+      "pattern": "[çc]el[ëe]s\\w* imbus"
+    },
+    {
+      "sq": "bulon",
+      "mk": "zavrtka",
+      "pattern": "bulon\\w*"
+    },
+    {
+      "sq": "vidë",
+      "mk": "šraf",
+      "pattern": "vid(?:ë|a|at|ën|ës|ave|ët|e|i|in|ash)\\b"
+    },
+    {
+      "sq": "kunj",
+      "mk": "tipla, kavilja",
+      "pattern": "kunj\\w*"
+    },
+    {
+      "sq": "çekiç",
+      "mk": "čekan",
+      "pattern": "[çc]eki[çc]\\w*"
+    },
+    {
+      "sq": "shtrëngues",
+      "mk": "stega",
+      "pattern": "shtr[ëe]ngues\\w*"
+    },
+    {
+      "sq": "ngjitës druri",
+      "mk": "lepak za drvo",
+      "pattern": "ngjit[ëe]s\\w* druri"
+    },
+    {
+      "sq": "nivelë",
+      "mk": "libela",
+      "pattern": "nivel[ëe]\\w*"
+    },
+    {
+      "sq": "shpuese",
+      "mk": "drupčalka, bormašina",
+      "pattern": "shpues\\w*"
+    },
+    {
+      "sq": "bosht",
+      "mk": "oska",
+      "pattern": "bosht\\w*"
+    },
+    {
+      "sq": "pllaka e menteshës",
+      "mk": "pločka",
+      "pattern": "pllak\\w*"
+    },
+    {
+      "sq": "feltër",
+      "mk": "filc",
+      "pattern": "felt[ëe]r\\w*"
+    },
+    {
+      "sq": "pinca",
+      "mk": "klešti",
+      "pattern": "pinc\\w*"
+    }
+  ]
+}

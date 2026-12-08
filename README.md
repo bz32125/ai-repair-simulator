@@ -1,7 +1,7 @@
 # AI Repair Assistant
 Introduction to AI (ECS-609, SEEU) — individual project, Besnik Zeqiri
 
-A bilingual (**Albanian / Macedonian**) assistant that helps ordinary people fix simple broken
+An **Albanian** assistant (repair terms also in Macedonian, in brackets, e.g. "sirtar (fioka)") that helps ordinary people fix simple broken
 things at home (furniture, doors, cabinets, drawers, shelves) that would usually need a handyman.
 The user describes the problem (and optionally uploads a photo); the assistant recognizes the
 object, asks short clarifying questions, lists the tools and gives safe, ordered repair steps.
@@ -17,34 +17,38 @@ text + photo ─► safety gate ─► recognition ─────────�
                                or CNN (MobileNetV3)
 manuals: built-in guides + uploaded PDFs ─► TF-IDF retrieval ─► LLM answer with citations (RAG)
 voice:   microphone ─► speech-to-text (Google free / Whisper) ─► same pipeline; answers matched to buttons
-         questions + steps ─► male neural voice (Edge TTS: sq-AL-Ilir, mk-MK-Aleksandar)
+         questions + steps ─► male neural voice (Edge TTS: sq-AL-Ilir)
 ```
-A detailed explanation of every AI step is in [docs/how_ai_works_sq.md](docs/how_ai_works_sq.md) (Albanian)
-and [docs/how_ai_works_mk.md](docs/how_ai_works_mk.md) (Macedonian), also shown in the app.
+A detailed explanation of every AI step is in [docs/how_ai_works_sq.md](docs/how_ai_works_sq.md) (Albanian), also shown in the app.
 | Component | AI technique | File |
 |---|---|---|
 | Safety gate | Rule-based system | `app.py`, `knowledge/diagnosis.json` |
 | Text recognition | TF-IDF + cosine similarity (from scratch), keyword baseline | `text_recognizer.py` |
-| Photo recognition | CNN, transfer learning (MobileNetV3-Small) | `train_classifier.py`, `photo_classifier.py` |
+| Photo recognition | CNN, transfer learning (MobileNetV3-Small, Keras/TensorFlow) | `train_classifier.py`, `photo_classifier.py` |
 | Photo understanding, OCR, brand/model | Vision LLM with a JSON schema (structured output) | `llm.py` |
 | Combining photo + text | Aggregation: weighted average, product (Naive Bayes), majority vote | `aggregate.py` |
 | Clarifying questions | Decision tree, 3–5 questions | `knowledge/diagnosis.json` |
 | Manual search | RAG: TF-IDF retrieval over guides and uploaded PDFs + LLM answer with citations | `manuals.py`, `llm.py` |
 | Voice input | Speech-to-text: Google Web Speech (free, no key) or OpenAI Whisper (optional key); spoken answer → button by yes/no, ordinals and word overlap | `voice.py` |
-| Voice output | Text-to-speech, male neural voice: Edge TTS `sq-AL-IlirNeural` / `mk-MK-AleksandarNeural`; fallback gTTS (female, sq) and browser speech | `tts.py` |
+| Voice output | Text-to-speech, male neural voice: Edge TTS `sq-AL-IlirNeural`; fallback gTTS (female, sq) and browser speech | `tts.py` |
 | Repair steps | State-space search: BFS and A* (admissible heuristic) | `planner.py`, `scenarios.json` |
 
 ## Current results
 | Measure | Result |
 |---|---|
-| Text recognition, TF-IDF (leave-one-out, 40 sq/mk sentences) | **98%** (keyword baseline: 88%) |
+| Text recognition, TF-IDF (leave-one-out, 20 Albanian sentences) | **100%** (keyword baseline: 90%) |
 | A* vs BFS, states expanded (cabinet door) | **13 vs 38**, same plan length |
 | Unsafe actions in generated plans | 0 (tested) |
-| Automated tests | 31 passing |
-| Photo classifier | waiting for the photo dataset (30–50 photos per object) |
+| Automated tests | 34 passing |
+| Photo classifier, MobileNetV3-Small, frozen test set (55 unseen public photos) | **96.4%** (53/55; 95% CI ≈ 88–99%) |
+| Photo classifier, 5-fold cross-validation on the 208 training photos | **87.0% ± 5.0%** (the more realistic number) |
+| Photo classifier on the user's own phone photos | not measured yet (0 own photos) |
+| 20 frozen test cases, full system vs no-AI baseline | **18/20 vs 11/20** ([results/evaluation.md](results/evaluation.md)) |
+| Text recognition on 40 unseen sentences written by another AI model (`python evaluate_text.py`) | **85%** TF-IDF vs 78% keyword baseline (not real users yet) |
+| Steps checked against manufacturer guides | 14 match, 3 missing steps added, 3 without a source ([docs/verifikimi_me_manualet.md](docs/verifikimi_me_manualet.md)) |
 
 ## Voice assistant
-The microphone (**🎙️ Fol me mikrofon**, on by default) lets the user describe the problem in Albanian (or Macedonian)
+The microphone (**🎙️ Fol me mikrofon**, on by default) lets the user describe the problem in Albanian
 and answer the clarifying questions by voice ("po", "jo", "e dyta", or in your own words).
 The assistant answers with a voice **only if the user turns on 🔊 Asistenti flet me zë** in the sidebar (off by default);
 then it reads every question and the final steps aloud with a male voice. Buttons still work at any time.
@@ -52,7 +56,7 @@ Voice needs internet (both speech services are online) and microphone permission
 
 ## Scope
 - Objects: door handle, cabinet door, chair/table (bolted or glued legs), drawer off its runners, wall shelf
-- Sections: Assistant, Tips & Tricks, Categories, Tools glossary (Albanian, Macedonian, English names)
+- Sections: Assistant, Tips & Tricks, Categories, Tools glossary (Albanian name + Macedonian name in brackets + English)
 - Electrical, gas and electronics repairs are **out of scope**: the assistant gives safety information only
   and tells the user to call a professional
 
@@ -61,20 +65,26 @@ Voice needs internet (both speech services are online) and microphone permission
 pip install -r requirements.txt
 set ANTHROPIC_API_KEY=sk-ant-...        # optional (Windows; use export on Mac/Linux): vision, OCR, manual answers
 set OPENAI_API_KEY=sk-...               # optional: Whisper speech-to-text (better Albanian); without it the free engine is used
-streamlit run app.py
+streamlit run app.py                   # user view; open http://localhost:8501/?dev=1 for the developer view (how the AI works, engine status, keys)
 python planner.py                      # BFS vs A* on every scenario
 python text_recognizer.py              # TF-IDF accuracy and errors
 python -m unittest discover tests      # automated tests
-pip install torch torchvision && python train_classifier.py --data dataset   # once photos exist
+pip install tensorflow && python train_classifier.py --cv 5   # retrain the photo model (~3 min on CPU)
+python evaluate.py                     # 20 test cases: AI system vs baseline
+streamlit run baseline_app.py          # the no-AI baseline (pick object -> fixed checklist)
 ```
 
 ## Files
-- `app.py` — Streamlit app (language switch sq/mk, voice assistant)
+- `app.py` — Streamlit app (Albanian only, cream theme in `ui_style.py` and `.streamlit/config.toml`, voice assistant)
+- `glossary.py`, `knowledge/glossary.json` — Macedonian names in brackets for parts and tools
 - `voice.py`, `tts.py` — speech-to-text and the male text-to-speech voice
 - `planner.py` — BFS, A*, step checker (supervisor)
 - `text_recognizer.py` — TF-IDF recognizer and keyword baseline
-- `train_classifier.py`, `photo_classifier.py` — photo classifier (training and use)
-- `scenarios.json` — repair knowledge base: actions, preconditions, effects, safety rules (sq/mk/en)
+- `train_classifier.py`, `photo_classifier.py` — photo classifier (training and use); trained model in `models/`
+- `dataset/` — 263 public CC BY 2.0 photos (Open Images) + folders for own photos; sources in `dataset/photo_sources_publike.csv`
+- `baseline/`, `baseline_app.py` — no-AI baseline (fixed checklists)
+- `evaluate.py`, `tests/test_cases.json`, `results/` — 20 frozen test cases and the comparison
+- `scenarios.json` — repair knowledge base: actions, preconditions, effects, safety rules (sq/en)
 - `knowledge/` — decision trees, tips, tools, categories, example sentences
 - `PEAS.md`, `DECISIONS.md`, `ROADMAP.md` — specification, decision log, plan
 

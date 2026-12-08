@@ -1,161 +1,148 @@
 {
-  "_note": "Tool glossary: Albanian, Macedonian and English names. Photos later (images/tools/<id>.jpg).",
+  "_note": "Tool glossary: Albanian, Macedonian and English names. Photos later (images/tools/<id>.jpg). mk_term = fjala maqedonase (latinisht) që shfaqet në kllapa, sepse shumë njerëz në Maqedoni e njohin mjetin me këtë emër.",
   "tools": [
     {
       "id": "screwdriver_phillips",
       "name": {
-        "sq": "Kaçavidë kryq",
-        "mk": "Крстеста одвртка"
+        "sq": "Kaçavidë kryq"
       },
       "en": "Phillips screwdriver",
       "use": {
-        "sq": "Vida me kokë në formë kryqi (+).",
-        "mk": "Шрафови со глава во форма на крст (+)."
-      }
+        "sq": "Vida me kokë në formë kryqi (+)."
+      },
+      "mk_term": "krstesta odvrtka"
     },
     {
       "id": "screwdriver_flat",
       "name": {
-        "sq": "Kaçavidë e sheshtë",
-        "mk": "Рамна одвртка"
+        "sq": "Kaçavidë e sheshtë"
       },
       "en": "Flat-head screwdriver",
       "use": {
-        "sq": "Vida me një vijë (-); edhe për të hequr kapakë të vegjël.",
-        "mk": "Шрафови со една линија (-); и за вадење мали капачиња."
-      }
+        "sq": "Vida me një vijë (-); edhe për të hequr kapakë të vegjël."
+      },
+      "mk_term": "ramna odvrtka"
     },
     {
       "id": "allen_key",
       "name": {
-        "sq": "Çelës gjashtëkëndësh (Imbus)",
-        "mk": "Имбус клуч"
+        "sq": "Çelës Imbus (gjashtëkëndësh)"
       },
       "en": "Allen key / hex key",
       "use": {
-        "sq": "Vidat e mobiljeve të montueshme (karrige, tavolina).",
-        "mk": "Завртки на мебел за монтирање (столови, маси)."
-      }
+        "sq": "Vidat e mobiljeve të montueshme (karrige, tavolina)."
+      },
+      "mk_term": "imbus kluč"
     },
     {
       "id": "hammer",
       "name": {
-        "sq": "Çekiç",
-        "mk": "Чекан"
+        "sq": "Çekiç"
       },
       "en": "Hammer",
       "use": {
-        "sq": "Gozhdë dhe kunja. Asnjëherë për doreza, mentesha ose mekanizma.",
-        "mk": "Клинци и типли. Никогаш за кваки, шарки или механизми."
-      }
+        "sq": "Gozhdë dhe kunja. Asnjëherë për doreza, mentesha ose mekanizma."
+      },
+      "mk_term": "čekan"
     },
     {
       "id": "drill",
       "name": {
-        "sq": "Shpuese",
-        "mk": "Дупчалка"
+        "sq": "Shpuese"
       },
       "en": "Drill",
       "use": {
-        "sq": "Vrima në dru, metal ose mur (me majën e duhur).",
-        "mk": "Дупки во дрво, метал или ѕид (со соодветна бургија)."
-      }
+        "sq": "Vrima në dru, metal ose mur (me majën e duhur)."
+      },
+      "mk_term": "drupčalka, bormašina"
     },
     {
       "id": "wall_plug",
       "name": {
-        "sq": "Tipla",
-        "mk": "Типли"
+        "sq": "Tipla"
       },
       "en": "Wall plug / anchor",
       "use": {
-        "sq": "Mban vidën në mur betoni ose tulle.",
-        "mk": "Го држи шрафот во ѕид од бетон или тула."
-      }
+        "sq": "Mban vidën në mur betoni ose tulle."
+      },
+      "mk_term": "tipla"
     },
     {
       "id": "spirit_level",
       "name": {
-        "sq": "Nivelë (libelë)",
-        "mk": "Либела"
+        "sq": "Nivelë (libelë)"
       },
       "en": "Spirit level",
       "use": {
-        "sq": "Kontrollon nëse diçka është drejt.",
-        "mk": "Проверува дали нешто е право."
-      }
+        "sq": "Kontrollon nëse diçka është drejt."
+      },
+      "mk_term": "libela"
     },
     {
       "id": "tape_measure",
       "name": {
-        "sq": "Metër",
-        "mk": "Метар"
+        "sq": "Metër"
       },
       "en": "Tape measure",
       "use": {
-        "sq": "Matje gjatësish.",
-        "mk": "Мерење должини."
-      }
+        "sq": "Matje gjatësish."
+      },
+      "mk_term": "metar"
     },
     {
       "id": "pliers",
       "name": {
-        "sq": "Pinca",
-        "mk": "Клешти"
+        "sq": "Pinca"
       },
       "en": "Pliers",
       "use": {
-        "sq": "Kap, përdredh dhe pret tela të hollë.",
-        "mk": "Фаќа, извртува и сече тенки жици."
-      }
+        "sq": "Kap, përdredh dhe pret tela të hollë."
+      },
+      "mk_term": "klešti"
     },
     {
       "id": "wood_glue",
       "name": {
-        "sq": "Ngjitës druri",
-        "mk": "Лепак за дрво"
+        "sq": "Ngjitës druri"
       },
       "en": "Wood glue",
       "use": {
-        "sq": "Ngjit nyjet e drurit (p.sh. këmbët e karriges).",
-        "mk": "Лепи дрвени спојови (на пр. ногарки на стол)."
-      }
+        "sq": "Ngjit nyjet e drurit (p.sh. këmbët e karriges)."
+      },
+      "mk_term": "lepak za drvo"
     },
     {
       "id": "clamp",
       "name": {
-        "sq": "Shtrëngues",
-        "mk": "Стега"
+        "sq": "Shtrëngues"
       },
       "en": "Clamp",
       "use": {
-        "sq": "Mban pjesët të shtrënguara sa thahet ngjitësi.",
-        "mk": "Ги држи деловите стегнати додека се суши лепакот."
-      }
+        "sq": "Mban pjesët të shtrënguara sa thahet ngjitësi."
+      },
+      "mk_term": "stega"
     },
     {
       "id": "detector",
       "name": {
-        "sq": "Detektor kabllosh dhe tubash",
-        "mk": "Детектор за кабли и цевки"
+        "sq": "Detektor kabllosh dhe tubash"
       },
       "en": "Wall scanner",
       "use": {
-        "sq": "Gjen kabllo dhe tuba në mur para se të shposh.",
-        "mk": "Наоѓа кабли и цевки во ѕидот пред да дупчиш."
-      }
+        "sq": "Gjen kabllo dhe tuba në mur para se të shposh."
+      },
+      "mk_term": "detektor"
     },
     {
       "id": "voltage_tester",
       "name": {
-        "sq": "Tester tensioni pa kontakt",
-        "mk": "Бесконтактен тестер за напон"
+        "sq": "Tester tensioni pa kontakt"
       },
       "en": "Non-contact voltage tester",
       "use": {
-        "sq": "Tregon nëse ka tension pa e prekur telin.",
-        "mk": "Покажува дали има напон без да ја допреш жицата."
-      }
+        "sq": "Tregon nëse ka tension pa e prekur telin."
+      },
+      "mk_term": "fazomer"
     }
   ]
 }

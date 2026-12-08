@@ -1,10 +1,9 @@
 {
-  "_note": "Decision trees for clarifying questions, in Albanian (sq) and Macedonian (mk). A node is a question, a leaf {scenario: id}, or a leaf {refer: message}. DRAFT.",
+  "_note": "Decision trees for clarifying questions, in Albanian (sq). A node is a question, a leaf {scenario: id}, or a leaf {refer: message}. DRAFT.",
   "objects": {
     "door_handle": {
       "name": {
-        "sq": "Dorezë dere",
-        "mk": "Квака на врата"
+        "sq": "Dorezë dere"
       },
       "keywords": [
         "dorez",
@@ -12,19 +11,17 @@
         "bravë",
         "brave",
         "handle",
-        "квак",
-        "брав"
+        "kvak",
+        "kvaka"
       ],
       "tree": {
         "q": {
-          "sq": "Si sillet doreza?",
-          "mk": "Како се однесува кваката?"
+          "sq": "Si sillet doreza?"
         },
         "answers": [
           {
             "text": {
-              "sq": "Lëviz / varet poshtë, por është në vend",
-              "mk": "Се клати / виси надолу, но е на место"
+              "sq": "Lëviz / varet poshtë, por është në vend"
             },
             "next": {
               "scenario": "door_handle"
@@ -32,25 +29,21 @@
           },
           {
             "text": {
-              "sq": "Ka rënë fare ose është thyer",
-              "mk": "Целосно паднала или е скршена"
+              "sq": "Ka rënë fare ose është thyer"
             },
             "next": {
               "refer": {
-                "sq": "Doreza e thyer zakonisht ndërrohet. Merr një dorezë të re me të njëjtën distancë vidash.",
-                "mk": "Скршената квака обично се заменува. Купи нова квака со исто растојание меѓу шрафовите."
+                "sq": "Doreza e thyer zakonisht ndërrohet. Merr një dorezë të re me të njëjtën distancë vidash."
               }
             }
           },
           {
             "text": {
-              "sq": "Brava nuk mbyllet / çelësi ngec",
-              "mk": "Бравата не се заклучува / клучот заглавува"
+              "sq": "Brava nuk mbyllet / çelësi ngec"
             },
             "next": {
               "refer": {
-                "sq": "Problemi është te cilindri i bravës. Ky rast nuk është ende në asistent; thirr bravëndreqësin.",
-                "mk": "Проблемот е во цилиндарот на бравата. Овој случај сè уште не е во асистентот; повикај бравар."
+                "sq": "Problemi është te cilindri i bravës. Ky rast nuk është ende në asistent; thirr bravëndreqësin."
               }
             }
           }
@@ -59,39 +52,35 @@
     },
     "cabinet_door": {
       "name": {
-        "sq": "Derë dollapi",
-        "mk": "Врата на шкаф"
+        "sq": "Derë dollapi"
       },
       "keywords": [
         "dollap",
         "kuzhin",
         "mentesh",
         "cabinet",
-        "шкаф",
-        "шарк",
-        "кујн"
+        "šark",
+        "shark",
+        "sarka",
+        "plakar"
       ],
       "tree": {
         "q": {
-          "sq": "Çfarë problemi ka dera e dollapit?",
-          "mk": "Каков проблем има вратата на шкафот?"
+          "sq": "Çfarë problemi ka dera e dollapit?"
         },
         "answers": [
           {
             "text": {
-              "sq": "Varet / nuk mbyllet drejt",
-              "mk": "Виси / не се затвора право"
+              "sq": "Varet / nuk mbyllet drejt"
             },
             "next": {
               "q": {
-                "sq": "Menteshat janë të fshehura brenda dollapit (lloji evropian)?",
-                "mk": "Дали шарките се скриени внатре во шкафот (европски тип)?"
+                "sq": "Menteshat janë të fshehura brenda dollapit (lloji evropian)?"
               },
               "answers": [
                 {
                   "text": {
-                    "sq": "Po",
-                    "mk": "Да"
+                    "sq": "Po"
                   },
                   "next": {
                     "scenario": "cabinet_door"
@@ -99,13 +88,11 @@
                 },
                 {
                   "text": {
-                    "sq": "Jo / nuk e di",
-                    "mk": "Не / не знам"
+                    "sq": "Jo / nuk e di"
                   },
                   "next": {
                     "refer": {
-                      "sq": "Ngarko një foto nga brenda dollapit që të shohim menteshat. Ky lloj menteshe nuk është ende në asistent.",
-                      "mk": "Прикачи фотографија од внатрешноста на шкафот за да ги видиме шарките. Овој тип шарка сè уште не е во асистентот."
+                      "sq": "Ngarko një foto nga brenda dollapit që të shohim menteshat. Ky lloj menteshe nuk është ende në asistent."
                     }
                   }
                 }
@@ -114,13 +101,11 @@
           },
           {
             "text": {
-              "sq": "Menteshja është shkëputur nga druri",
-              "mk": "Шарката се откинала од дрвото"
+              "sq": "Menteshja është shkëputur nga druri"
             },
             "next": {
               "refer": {
-                "sq": "Druri rreth vidave është dëmtuar. Shih truket: 'Vrima e vidës është zgjeruar në dru'.",
-                "mk": "Дрвото околу шрафовите е оштетено. Види го трикот: „Дупката за шрафот се проширила во дрвото“."
+                "sq": "Druri rreth vidave është dëmtuar. Shih truket: 'Vrima e vidës është zgjeruar në dru'."
               }
             }
           }
@@ -129,8 +114,7 @@
     },
     "chair_table": {
       "name": {
-        "sq": "Karrige / tavolinë",
-        "mk": "Стол / маса"
+        "sq": "Karrige / tavolinë"
       },
       "keywords": [
         "karrig",
@@ -141,22 +125,18 @@
         "kemb",
         "chair",
         "table",
-        "стол",
-        "маса",
-        "масата",
-        "клат",
-        "ногар"
+        "stol",
+        "masa",
+        "masë"
       ],
       "tree": {
         "q": {
-          "sq": "Si lidhet këmba që lëkundet?",
-          "mk": "Како е прицврстена ногарката што се клати?"
+          "sq": "Si lidhet këmba që lëkundet?"
         },
         "answers": [
           {
             "text": {
-              "sq": "Me vida / bulona (mobilje e montueshme)",
-              "mk": "Со завртки (мебел за монтирање)"
+              "sq": "Me vida / bulona (mobilje e montueshme)"
             },
             "next": {
               "scenario": "chair_bolts"
@@ -164,8 +144,7 @@
           },
           {
             "text": {
-              "sq": "E ngjitur, dru i ngurtë, pa vida",
-              "mk": "Залепена, масивно дрво, без завртки"
+              "sq": "E ngjitur, dru i ngurtë, pa vida"
             },
             "next": {
               "scenario": "chair_glue"
@@ -173,13 +152,11 @@
           },
           {
             "text": {
-              "sq": "Këmba është çarë ose thyer",
-              "mk": "Ногарката е напукната или скршена"
+              "sq": "Këmba është çarë ose thyer"
             },
             "next": {
               "refer": {
-                "sq": "Këmba e thyer duhet ndërruar ose riparuar nga një zdrukthëtar.",
-                "mk": "Скршената ногарка треба да се замени или да ја поправи столар."
+                "sq": "Këmba e thyer duhet ndërruar ose riparuar nga një zdrukthëtar."
               }
             }
           }
@@ -188,41 +165,35 @@
     },
     "drawer": {
       "name": {
-        "sq": "Sirtar",
-        "mk": "Фиока"
+        "sq": "Sirtar"
       },
       "keywords": [
         "sirtar",
         "drawer",
-        "фиок",
-        "лизгач",
         "fjokë",
         "fjoka",
         "fjoke",
         "fioke",
-        "fioka"
+        "fioka",
+        "fiok"
       ],
       "tree": {
         "q": {
-          "sq": "Çfarë ndodh me sirtarin?",
-          "mk": "Што се случува со фиоката?"
+          "sq": "Çfarë ndodh me sirtarin?"
         },
         "answers": [
           {
             "text": {
-              "sq": "Ka dalë nga shinat / rri shtrembër",
-              "mk": "Излегла од шините / стои накривено"
+              "sq": "Ka dalë nga shinat / rri shtrembër"
             },
             "next": {
               "q": {
-                "sq": "Shinat janë të plota, pa pjesë të thyera?",
-                "mk": "Дали лизгачите се цели, без скршени делови?"
+                "sq": "Shinat janë të plota, pa pjesë të thyera?"
               },
               "answers": [
                 {
                   "text": {
-                    "sq": "Po",
-                    "mk": "Да"
+                    "sq": "Po"
                   },
                   "next": {
                     "scenario": "drawer_runners"
@@ -230,13 +201,11 @@
                 },
                 {
                   "text": {
-                    "sq": "Jo, një shinë është thyer",
-                    "mk": "Не, еден лизгач е скршен"
+                    "sq": "Jo, një shinë është thyer"
                   },
                   "next": {
                     "refer": {
-                      "sq": "Shinat e thyera ndërrohen në çift. Merr shina me të njëjtën gjatësi.",
-                      "mk": "Скршените лизгачи се менуваат во пар. Купи лизгачи со иста должина."
+                      "sq": "Shinat e thyera ndërrohen në çift. Merr shina me të njëjtën gjatësi."
                     }
                   }
                 }
@@ -245,13 +214,11 @@
           },
           {
             "text": {
-              "sq": "Doreza e sirtarit lëviz",
-              "mk": "Рачката на фиоката се клати"
+              "sq": "Doreza e sirtarit lëviz"
             },
             "next": {
               "refer": {
-                "sq": "Shtrëngo vidën nga brenda sirtarit me kaçavidë.",
-                "mk": "Затегни го шрафот од внатрешната страна на фиоката со одвртка."
+                "sq": "Shtrëngo vidën nga brenda sirtarit me kaçavidë."
               }
             }
           }
@@ -260,28 +227,22 @@
     },
     "wall_shelf": {
       "name": {
-        "sq": "Raft në mur",
-        "mk": "Полица на ѕид"
+        "sq": "Raft në mur"
       },
       "keywords": [
         "raft",
         "shelf",
         "shpoj",
-        "shpues",
-        "полиц",
-        "дупч",
-        "ѕид"
+        "shpues"
       ],
       "tree": {
         "q": {
-          "sq": "Muri është beton ose tullë?",
-          "mk": "Дали ѕидот е од бетон или тула?"
+          "sq": "Muri është beton ose tullë?"
         },
         "answers": [
           {
             "text": {
-              "sq": "Po",
-              "mk": "Да"
+              "sq": "Po"
             },
             "next": {
               "scenario": "wall_shelf"
@@ -289,13 +250,11 @@
           },
           {
             "text": {
-              "sq": "Jo, është gips (rigips)",
-              "mk": "Не, гипс-картон (кнауф)"
+              "sq": "Jo, është gips (rigips)"
             },
             "next": {
               "refer": {
-                "sq": "Për gips duhen tipla të veçanta. Ky rast nuk është ende në asistent.",
-                "mk": "За гипс-картон се потребни посебни типли. Овој случај сè уште не е во асистентот."
+                "sq": "Për gips duhen tipla të veçanta. Ky rast nuk është ende në asistent."
               }
             }
           }
@@ -319,28 +278,16 @@
     "bojler",
     "llamb",
     "elektrik",
-    "volt",
-    "струј",
-    "жиц",
-    "штекер",
-    "приклучн",
-    "осигурувач",
-    "гас",
-    "бојлер",
-    "сијалиц",
-    "електр",
-    "волт"
+    "volt"
   ],
   "unsafe_message": {
-    "sq": "Kjo duket si punë me rrymë ose gaz. Asistenti nuk jep udhëzime për këto riparime, sepse një gabim mund të jetë vdekjeprurës. Fik siguresën ose valvulën e gazit dhe thirr një profesionist. Shih seksionin 'Elektrike' për këshilla sigurie.",
-    "mk": "Ова изгледа како работа со струја или гас. Асистентот не дава упатства за вакви поправки, бидејќи грешка може да биде смртоносна. Исклучи го осигурувачот или вентилот за гас и повикај професионалец. Види го делот „Електрика“ за совети за безбедност."
+    "sq": "Kjo duket si punë me rrymë ose gaz. Asistenti nuk jep udhëzime për këto riparime, sepse një gabim mund të jetë vdekjeprurës. Fik siguresën ose valvulën e gazit dhe thirr një profesionist. Shih seksionin 'Elektrike' për këshilla sigurie."
   },
   "pre_questions": [
     {
       "id": "safety",
       "q": {
-        "sq": "A lidhet riparimi me rrymë, gaz ose ujë (tela, priza, tuba)?",
-        "mk": "Дали поправката е поврзана со струја, гас или вода (жици, штекери, цевки)?"
+        "sq": "A lidhet riparimi me rrymë, gaz ose ujë (tela, priza, tuba)?"
       },
       "yes": {
         "unsafe": true
@@ -349,43 +296,35 @@
     {
       "id": "broken",
       "q": {
-        "sq": "A ka pjesë të thyera, të çara ose që mungojnë?",
-        "mk": "Дали има скршени, напукнати или изгубени делови?"
+        "sq": "A ka pjesë të thyera, të çara ose që mungojnë?"
       },
       "yes": {
         "refer": {
-          "sq": "Pjesët e thyera zakonisht duhen ndërruar. Bëj një foto të pjesës dhe kërkoje te dyqani i mobiljeve ose te prodhuesi (shih tab-in Manualet). Nëse pjesa mban peshë (këmbë, mentesha), mos e përdor objektin derisa ta ndërrosh.",
-          "mk": "Скршените делови обично треба да се заменат. Фотографирај го делот и побарај го во продавница за мебел или кај производителот (види го делот Прирачници). Ако делот носи тежина (ногарка, шарка), не го користи предметот додека не го замениш."
+          "sq": "Pjesët e thyera zakonisht duhen ndërruar. Bëj një foto të pjesës dhe kërkoje te dyqani i mobiljeve ose te prodhuesi (shih tab-in Manualet). Nëse pjesa mban peshë (këmbë, mentesha), mos e përdor objektin derisa ta ndërrosh."
         }
       }
     }
   ],
   "tools_question": {
-    "sq": "A i ke këto mjete?",
-    "mk": "Дали ги имаш овие алати?"
+    "sq": "A i ke këto mjete?"
   },
   "tools_answers": [
     {
-      "sq": "Po, i kam të gjitha",
-      "mk": "Да, ги имам сите"
+      "sq": "Po, i kam të gjitha"
     },
     {
-      "sq": "Jo, më mungon diçka",
-      "mk": "Не, ми недостасува нешто"
+      "sq": "Jo, më mungon diçka"
     }
   ],
   "tools_missing": {
-    "sq": "Mjetet që mungojnë i gjen në çdo dyqan hekurishtesh (ferramentë). Shih tab-in 'Mjetet' për emrat në shqip, maqedonisht dhe anglisht.",
-    "mk": "Алатите што недостасуваат ги има во секоја железарија. Види го делот „Алати“ за имињата на македонски, албански и англиски."
+    "sq": "Mjetet që mungojnë i gjen në çdo dyqan hekurishtesh (ferramentë). Shih tab-in 'Mjetet' për emrat në shqip, maqedonisht dhe anglisht."
   },
   "yes_no": [
     {
-      "sq": "Po",
-      "mk": "Да"
+      "sq": "Po"
     },
     {
-      "sq": "Jo",
-      "mk": "Не"
+      "sq": "Jo"
     }
   ]
 }

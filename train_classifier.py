@@ -1,78 +1,165 @@
 """Train the photo classifier with transfer learning (MobileNetV3-Small, pretrained on ImageNet).
 
-Dataset layout (30-50 photos per object, different angles/light/backgrounds):
+Dataset layout (photos per object, different angles/light/backgrounds):
     dataset/
-      door_handle/   *.jpg
-      cabinet_door/  *.jpg
-      chair_table/   *.jpg
-      drawer/        *.jpg
+      door_handle/   publike/*.jpg   vetjake/*.jpg
+      cabinet_door/  publike/*.jpg   vetjake/*.jpg
+      chair_table/   publike/*.jpg   vetjake/*.jpg
+      drawer/        publike/*.jpg   vetjake/*.jpg
 
-Run (on a laptop CPU or Google Colab):
-    pip install torch torchvision
-    python train_classifier.py --data dataset --epochs 10
+Frozen test set: every photo whose file name hashes to 0 (md5 % 5) is a TEST photo and is never
+used for training or for choosing the model. The rule depends only on the file name, so a photo
+stays in the same split forever, and adding new photos never moves old ones.
 
-Only the last layer is trained at first (feature extraction); the pretrained layers
-already know edges, textures and shapes. Output: models/classifier.pt
-NOTE: not yet run, because the dataset does not exist yet (Milestone 2).
+Run (laptop CPU is enough, ~2 minutes):
+    pip install tensorflow pillow
+    python train_classifier.py                 # train + evaluate on the frozen test set
+    python train_classifier.py --cv 5          # also 5-fold cross-validation on the training part
+    python train_classifier.py --extra-test my_new_photos/   # extra unseen photos, same sub-folders
+
+Only the new last layer is trained (feature extraction): the pretrained layers already know
+edges, textures and shapes. Output: models/classifier.keras, models/classes.json, models/report.json
 """
 import argparse
+import hashlib
 import json
+import os
 from pathlib import Path
 
-import torch
-from torch import nn
-from torch.utils.data import DataLoader, random_split
-from torchvision import datasets, models, transforms
+import numpy as np
+from PIL import Image
 
-MEAN, STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
-EVAL_TF = transforms.Compose([transforms.Resize(256), transforms.CenterCrop(224),
-                              transforms.ToTensor(), transforms.Normalize(MEAN, STD)])
-TRAIN_TF = transforms.Compose([transforms.RandomResizedCrop(224, scale=(0.6, 1.0)), transforms.RandomHorizontalFlip(),
-                               transforms.ColorJitter(0.3, 0.3, 0.3), transforms.ToTensor(), transforms.Normalize(MEAN, STD)])
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
+ROOT = Path(__file__).parent
+CLASSES = ["cabinet_door", "chair_table", "door_handle", "drawer"]
+SIZE = 224
+SEED = 42
 
 
-def build_model(n_classes):
-    m = models.mobilenet_v3_small(weights=models.MobileNet_V3_Small_Weights.DEFAULT)
-    for p in m.features.parameters():
-        p.requires_grad = False  # keep the pretrained features
-    m.classifier[-1] = nn.Linear(m.classifier[-1].in_features, n_classes)
-    return m
+def is_test(path):
+    return int(hashlib.md5(Path(path).stem.encode()).hexdigest(), 16) % 5 == 0
+
+
+def list_photos(data_dir):
+    items = []
+    for ci, c in enumerate(CLASSES):
+        for p in sorted((Path(data_dir) / c).rglob("*")):
+            if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+                items.append((p, ci))
+    return items
+
+
+def load_image(path):
+    im = Image.open(path).convert("RGB")
+    im = im.resize((SIZE, SIZE), Image.BILINEAR)  # the whole photo, slightly squeezed: no part is cut off
+    return np.asarray(im, dtype=np.float32)  # 0..255, MobileNetV3 in Keras rescales inside the model
+
+
+def load(items):
+    if not items:
+        return np.zeros((0, SIZE, SIZE, 3), np.float32), np.zeros((0,), np.int64)
+    return np.stack([load_image(p) for p, _ in items]), np.array([y for _, y in items])
+
+
+def build_model(n_classes, weights="imagenet"):
+    import keras
+    from keras import layers
+    base = keras.applications.MobileNetV3Small(input_shape=(SIZE, SIZE, 3), include_top=False,
+                                               weights=weights, pooling="avg")
+    base.trainable = False  # keep the pretrained features
+    inp = keras.Input((SIZE, SIZE, 3))
+    x = layers.RandomFlip("horizontal")(inp)
+    x = layers.RandomRotation(0.05)(x)
+    x = layers.RandomZoom(0.15)(x)
+    x = layers.RandomContrast(0.2)(x)
+    x = base(x, training=False)
+    x = layers.Dropout(0.3)(x)
+    out = layers.Dense(n_classes, activation="softmax")(x)
+    model = keras.Model(inp, out)
+    model.compile(optimizer=keras.optimizers.Adam(1e-3), loss="sparse_categorical_crossentropy",
+                  metrics=["accuracy"])
+    return model
+
+
+def fit(x, y, weights, epochs):
+    import keras
+    keras.utils.set_random_seed(SEED)
+    model = build_model(len(CLASSES), weights)
+    model.fit(x, y, epochs=epochs, batch_size=16, verbose=0, shuffle=True)
+    return model
+
+
+def evaluate(model, x, y, items=None):
+    p = model.predict(x, verbose=0)
+    pred = p.argmax(1)
+    cm = np.zeros((len(CLASSES), len(CLASSES)), int)
+    for t, q in zip(y, pred):
+        cm[t, q] += 1
+    per_class = {c: (float(cm[i, i] / cm[i].sum()) if cm[i].sum() else None) for i, c in enumerate(CLASSES)}
+    rows = []
+    if items is not None:
+        for (path, t), q, pr in zip(items, pred, p):
+            rows.append({"file": str(Path(path).relative_to(ROOT)) if ROOT in Path(path).parents else str(path),
+                         "true": CLASSES[t], "pred": CLASSES[q], "confidence": round(float(pr.max()), 3)})
+    return {"n": int(len(y)), "accuracy": float((pred == y).mean()) if len(y) else None,
+            "per_class": per_class, "confusion_matrix": cm.tolist(), "predictions": rows}
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="dataset")
-    ap.add_argument("--epochs", type=int, default=10)
-    ap.add_argument("--val", type=float, default=0.2)
+    ap.add_argument("--data", default=str(ROOT / "dataset"))
+    ap.add_argument("--epochs", type=int, default=25)
+    ap.add_argument("--cv", type=int, default=0, help="k-fold cross-validation on the training part")
+    ap.add_argument("--weights", default="imagenet", help="'imagenet' (downloaded once) or a local .h5 file")
+    ap.add_argument("--extra-test", default=None, help="folder with extra unseen photos (same class sub-folders)")
     args = ap.parse_args()
 
-    full = datasets.ImageFolder(args.data)
-    n_val = max(1, int(len(full) * args.val))
-    train_idx, val_idx = random_split(range(len(full)), [len(full) - n_val, n_val], torch.Generator().manual_seed(42))
-    train = torch.utils.data.Subset(datasets.ImageFolder(args.data, TRAIN_TF), list(train_idx))
-    val = torch.utils.data.Subset(datasets.ImageFolder(args.data, EVAL_TF), list(val_idx))
-    tl, vl = DataLoader(train, batch_size=16, shuffle=True), DataLoader(val, batch_size=16)
+    items = list_photos(args.data)
+    train_items = [it for it in items if not is_test(it[0])]
+    test_items = [it for it in items if is_test(it[0])]
+    print(f"photos: {len(items)}  train: {len(train_items)}  frozen test: {len(test_items)}")
+    for ci, c in enumerate(CLASSES):
+        print(f"  {c:13s} train {sum(1 for _, y in train_items if y == ci):3d}  test {sum(1 for _, y in test_items if y == ci):3d}")
+    x_tr, y_tr = load(train_items)
+    x_te, y_te = load(test_items)
 
-    model = build_model(len(full.classes))
-    opt = torch.optim.Adam((p for p in model.parameters() if p.requires_grad), lr=1e-3)
-    loss_fn = nn.CrossEntropyLoss()
-    for epoch in range(args.epochs):
-        model.train()
-        for x, y in tl:
-            opt.zero_grad()
-            loss_fn(model(x), y).backward()
-            opt.step()
-        model.eval()
-        correct = 0
-        with torch.no_grad():
-            for x, y in vl:
-                correct += (model(x).argmax(1) == y).sum().item()
-        print(f"epoch {epoch + 1}: validation accuracy {correct / len(val):.0%}")
+    report = {"model": "MobileNetV3-Small (ImageNet) frozen + new softmax layer", "epochs": args.epochs,
+              "n_train": len(train_items), "n_test": len(test_items)}
 
-    Path("models").mkdir(exist_ok=True)
-    torch.save(model.state_dict(), "models/classifier.pt")
-    Path("models/classes.json").write_text(json.dumps(full.classes))
-    print("saved models/classifier.pt")
+    if args.cv:
+        rng = np.random.default_rng(SEED)
+        order = rng.permutation(len(y_tr))
+        folds = np.array_split(order, args.cv)
+        accs = []
+        for k, val_idx in enumerate(folds):
+            tr_idx = np.setdiff1d(order, val_idx)
+            m = fit(x_tr[tr_idx], y_tr[tr_idx], args.weights, args.epochs)
+            acc = evaluate(m, x_tr[val_idx], y_tr[val_idx])["accuracy"]
+            accs.append(acc)
+            print(f"  fold {k + 1}/{args.cv}: {acc:.1%}")
+        report["cv"] = {"k": args.cv, "fold_accuracy": accs, "mean": float(np.mean(accs)), "std": float(np.std(accs))}
+        print(f"cross-validation: {np.mean(accs):.1%} ± {np.std(accs):.1%}")
+
+    model = fit(x_tr, y_tr, args.weights, args.epochs)
+    report["test"] = evaluate(model, x_te, y_te, test_items)
+    print(f"FROZEN TEST accuracy (photos the model has never seen): {report['test']['accuracy']:.1%}"
+          f"  ({sum(r['true'] == r['pred'] for r in report['test']['predictions'])}/{len(y_te)})")
+    for c, a in report["test"]["per_class"].items():
+        print(f"  {c:13s} {a:.0%}" if a is not None else f"  {c:13s} -")
+
+    if args.extra_test:
+        ex_items = list_photos(args.extra_test)
+        x_ex, y_ex = load(ex_items)
+        report["extra_test"] = evaluate(model, x_ex, y_ex, ex_items)
+        print(f"EXTRA TEST accuracy: {report['extra_test']['accuracy']:.1%} on {len(y_ex)} photos")
+
+    out = ROOT / "models"
+    out.mkdir(exist_ok=True)
+    model.save(out / "classifier.keras")
+    model.save_weights(out / "classifier.weights.h5")  # portable across Keras versions (used by the app)
+    (out / "classes.json").write_text(json.dumps(CLASSES))
+    (out / "report.json").write_text(json.dumps(report, indent=1))
+    print("saved models/classifier.keras and models/report.json")
 
 
 if __name__ == "__main__":

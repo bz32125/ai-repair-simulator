@@ -1,0 +1,205 @@
+{
+ "_note": "Test i ngrirë për njohjen e tekstit: 40 përshkrime të shkruara nga një model tjetër IA (Claude Sonnet), pa i parë shembujt tanë të trajnimit. NUK janë fjali të përdoruesve realë. Mos i shto te knowledge/examples.json (do të ishte rrjedhje e testit).",
+ "items": [
+  {
+   "object": "door_handle",
+   "text": "kycja e dyers se dhomes me ka ik, rrotullohet bosh",
+   "problem": "door knob spins freely, loose/disengaged from latch"
+  },
+  {
+   "object": "door_handle",
+   "text": "dorezen e deres e kam te lire, leviz gjithe kohen",
+   "problem": "handle wobbles, loose mounting screws"
+  },
+  {
+   "object": "door_handle",
+   "text": "dera e banjos nuk hapet se doreza nuk terheq asgje",
+   "problem": "handle turns but latch does not retract"
+  },
+  {
+   "object": "door_handle",
+   "text": "doreza e deres ra nga dera dhe mbeti vetem boshti",
+   "problem": "handle fell off, spindle exposed"
+  },
+  {
+   "object": "door_handle",
+   "text": "kur e shtyj doren poshte nuk kthehet prapa lart",
+   "problem": "lever handle sagging, return spring failed"
+  },
+  {
+   "object": "door_handle",
+   "text": "klinka e dhomes time kërcet kur e hap",
+   "problem": "handle squeaks when operated"
+  },
+  {
+   "object": "door_handle",
+   "text": "u mbylla brenda dhomes, kycja nuk e leviz gjuhezen",
+   "problem": "locked in, knob does not move latch"
+  },
+  {
+   "object": "door_handle",
+   "text": "doreza e deres ka dal pak jashte dhe nuk rri e fiksume",
+   "problem": "handle partly pulled out, not secured"
+  },
+  {
+   "object": "door_handle",
+   "text": "dera nuk mbyllet mire, gjuheza e bravës del e mbetet jashte",
+   "problem": "latch tongue stuck extended, door won't close"
+  },
+  {
+   "object": "door_handle",
+   "text": "doreza e kuzhines eshte thyer ne mes, çka mund te bej?",
+   "problem": "handle broken in half"
+  },
+  {
+   "object": "cabinet_door",
+   "text": "dera e dollapit te kuzhines nuk mbyllet mire",
+   "problem": "cabinet door won't close properly, hinge misaligned"
+  },
+  {
+   "object": "cabinet_door",
+   "text": "kanatat e dollapit te banjos kane rene poshte e kapin njera tjetren",
+   "problem": "cabinet doors sagging, rubbing each other"
+  },
+  {
+   "object": "cabinet_door",
+   "text": "menteshat e dollapit jane liruar dhe dera varet anash",
+   "problem": "hinges loose, door hanging crooked"
+  },
+  {
+   "object": "cabinet_door",
+   "text": "dera e kredences ra nga menteshat krejt",
+   "problem": "cabinet door fell off hinges"
+  },
+  {
+   "object": "cabinet_door",
+   "text": "dollapi i kuzhines hapet vet kur e mbyll",
+   "problem": "door springs open, hinge tension/alignment"
+  },
+  {
+   "object": "cabinet_door",
+   "text": "dera e pjatalarese kercet dhe godet kur e mbyll",
+   "problem": "door squeaks and slams, soft-close not working"
+  },
+  {
+   "object": "cabinet_door",
+   "text": "vida e menteshes sdo me shtrengohet, rrotullohet bosh",
+   "problem": "hinge screw stripped, spins without tightening"
+  },
+  {
+   "object": "cabinet_door",
+   "text": "njera dere e dollapit eshte me larte se tjetra",
+   "problem": "one door higher than the other, uneven alignment"
+  },
+  {
+   "object": "cabinet_door",
+   "text": "mentesha e dollapit u çajt dhe dera nuk rri",
+   "problem": "hinge broken, door won't stay on"
+  },
+  {
+   "object": "cabinet_door",
+   "text": "dera e dollapit mbyllet por ka hapsire te madhe nga njera ane",
+   "problem": "door closes with uneven gap"
+  },
+  {
+   "object": "chair_table",
+   "text": "karrigja ime lekundet kur ulem",
+   "problem": "chair wobbles"
+  },
+  {
+   "object": "chair_table",
+   "text": "kemba e tavolines eshte e lire dhe tavolina trazohet",
+   "problem": "table leg loose, table shaky"
+  },
+  {
+   "object": "chair_table",
+   "text": "nje kembe e karriges u theu nga poshte",
+   "problem": "chair leg broken"
+  },
+  {
+   "object": "chair_table",
+   "text": "tryeza e studimit nuk rri e stabile, i ka kembet e pabarabarta",
+   "problem": "desk table uneven legs, unstable"
+  },
+  {
+   "object": "chair_table",
+   "text": "shpina e karriges po lëshon, kur mbahem pas ajo leviz",
+   "problem": "chair backrest loose"
+  },
+  {
+   "object": "chair_table",
+   "text": "karrigia kercet çdo her qe levizi",
+   "problem": "chair creaks when moving"
+  },
+  {
+   "object": "chair_table",
+   "text": "tavolina e kuzhines ka kembet qe dalin kur e ngre",
+   "problem": "table legs detach/loose when lifted"
+  },
+  {
+   "object": "chair_table",
+   "text": "vidat e karriges jane humb dhe ulesja po lirohet",
+   "problem": "missing screws, seat coming loose"
+  },
+  {
+   "object": "chair_table",
+   "text": "tavolina e palosshme nuk qendron e hapur, mbyllet vete",
+   "problem": "folding table won't stay open, brace/hinge issue"
+  },
+  {
+   "object": "chair_table",
+   "text": "kembet e tryezes po çahen ku bashkohen me siperfaqen",
+   "problem": "table legs cracking at joint with top"
+  },
+  {
+   "object": "drawer",
+   "text": "sirtari i komodines nuk del, eshte ngecur",
+   "problem": "dresser drawer stuck"
+  },
+  {
+   "object": "drawer",
+   "text": "çekmexheja e kuzhines ka dal nga shina",
+   "problem": "kitchen drawer off its rail/track"
+  },
+  {
+   "object": "drawer",
+   "text": "tirazha e tavolines se punes bie poshte kur e terheq",
+   "problem": "desk drawer sags/falls when pulled"
+  },
+  {
+   "object": "drawer",
+   "text": "fiokut i ka rene fundi dhe gjerat bien",
+   "problem": "drawer bottom panel fell out/sagging"
+  },
+  {
+   "object": "drawer",
+   "text": "doreza e sirtarit ka dal, nuk kam si ta hap",
+   "problem": "drawer pull came off, can't open"
+  },
+  {
+   "object": "drawer",
+   "text": "sirtari kercet dhe hapet me veshtiresi",
+   "problem": "drawer squeaks and opens with difficulty"
+  },
+  {
+   "object": "drawer",
+   "text": "çekmexheja nuk mbyllet deri ne fund, ngelet pak jashte",
+   "problem": "drawer does not close fully"
+  },
+  {
+   "object": "drawer",
+   "text": "sirtari ka dalur krejt nga komoda dhe nuk futet prape",
+   "problem": "drawer pulled out completely, won't go back in"
+  },
+  {
+   "object": "drawer",
+   "text": "fioku i komodes anash eshte i çare dhe kruhet i shtrember",
+   "problem": "drawer side cracked, racking/crooked"
+  },
+  {
+   "object": "drawer",
+   "text": "rrota e shines se sirtarit u thye, sirtari ngec",
+   "problem": "drawer slide roller broken, drawer catches"
+  }
+ ]
+}

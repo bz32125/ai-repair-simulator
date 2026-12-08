@@ -1,0 +1,54 @@
+{
+  "_note": "Baseline pa IA: një checklist fikse për secilin objekt. Mbulon vetëm problemin më të shpeshtë të objektit. 'covers' = skenari që mbulon (për krahasim automatik).",
+  "objects": {
+    "door_handle": {
+      "name": "Doreza e derës",
+      "covers": "door_handle",
+      "steps": [
+        "Merr kaçavidat (kryq dhe të sheshtë)",
+        "Hiq rozetën (kapakun e rrumbullakët) me kaçavidën e sheshtë",
+        "Mbaji të dyja dorezat drejt, nga të dyja anët e derës",
+        "Shtrëngo vidat e rozetës",
+        "Merr një çelës Imbus të vogël dhe shtrëngo vidën e vogël te qafa e dorezës (nëse ka)",
+        "Vendose rozetën përsëri",
+        "Provoje dorezën: hape dhe mbylle derën disa herë"
+      ]
+    },
+    "cabinet_door": {
+      "name": "Dera e dollapit",
+      "covers": "cabinet_door",
+      "steps": [
+        "Merr kaçavidën kryq",
+        "Hape derën e dollapit plotësisht",
+        "Shtrëngo vidat që e mbajnë pllakën e menteshës te dollapi",
+        "Rrotullo vidën anësore të menteshës (majtas/djathtas)",
+        "Rregullo lartësinë e derës te pllaka e menteshës",
+        "Rrotullo vidën e pasme të menteshës (thellësia) derisa dera të puthitet",
+        "Mbylle derën dhe kontrollo hapësirat me derën fqinje"
+      ]
+    },
+    "chair_table": {
+      "name": "Karrige / tavolinë",
+      "covers": "chair_bolts",
+      "steps": [
+        "Merr çelësin Imbus të masës së duhur",
+        "Ktheje karrigen/tavolinën përmbys mbi një sipërfaqe të butë",
+        "Shtrëngo çdo bulon të këmbëve, pak nga pak",
+        "Ktheje përsëri në këmbë",
+        "Provoje: shtyp në çdo cep. Nëse lëkundet vetëm nga dyshemeja, ngjit mbrojtëse (feltër) nën këmbën e shkurtër"
+      ]
+    },
+    "drawer": {
+      "name": "Sirtar",
+      "covers": "drawer_runners",
+      "steps": [
+        "Zbraze sirtarin",
+        "Nxirre sirtarin duke e ngritur pak pjesën e përparme",
+        "Vendosi rrotat e sirtarit brenda shinave të dollapit",
+        "Shtyje sirtarin brenda ngadalë",
+        "Hape dhe mbylle plotësisht disa herë",
+        "Ktheji sendet brenda"
+      ]
+    }
+  }
+}
