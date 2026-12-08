@@ -45,7 +45,7 @@ def parse_results(data) -> list[dict]:
         if r.get("dataType", "guide") != "guide" or not r.get("url"):
             continue
         diff = (r.get("difficulty") or "").strip()
-        out.append({"title": r.get("title", "iFixit guide"), "url": r["url"], "thumb": _image(r.get("image")),
+        out.append({"guideid": r.get("guideid"), "title": r.get("title", "iFixit guide"), "url": r["url"], "thumb": _image(r.get("image")),
                     "difficulty": DIFFICULTY_SQ.get(diff.lower(), diff), "summary": r.get("summary", "")})
     return out
 
@@ -56,3 +56,93 @@ def search_guides(query_en: str, limit: int = 4) -> list[dict]:
         return parse_results(_get(f"/search/{quote(query_en)}?filter=guide&limit={limit}"))[:limit]
     except Exception:  # noqa: BLE001 - offline, blocked, rate-limited: the search links still work
         return []
+
+
+# ------------------------------------------------------------------ "📱 Teknologji" tab
+# Top categories as on ifixit.com/Guide. "Medical Device" is left out on purpose (safety).
+TOP = {
+    "Phone": "📱 Telefon", "PC Laptop": "💻 Laptop", "Mac": "🖥️ Mac", "Tablet": "📲 Tablet",
+    "Game Console": "🎮 Konzolë lojërash", "Computer Hardware": "🖱️ Pjesë kompjuteri (tastierë, mi…)",
+    "Electronics": "🔌 Elektronikë", "Camera": "📷 Kamerë", "Appliance": "🏠 Pajisje shtëpiake",
+    "Power Tool": "🛠️ Vegla elektrike", "Household": "🛋️ Shtëpi", "Car and Truck": "🚗 Veturë",
+    "Apparel": "👕 Veshje",
+}
+# Extra warning for categories where a mistake can hurt (mains voltage, capacitors, airbags).
+DANGER_SQ = {
+    "Appliance": "Pajisjet shtëpiake punojnë me 230 V. Hiqe nga priza para se ta hapësh. Mikrovalën mos e hap kurrë: kondensatori mban rrymë vdekjeprurëse edhe kur është i fikur.",
+    "Car and Truck": "Te vetura: hiqe kabllon negative të baterisë. Mos e prek airbag-un (jastëkun e ajrit).",
+    "Power Tool": "Hiqe nga priza ose hiqe baterinë para se ta hapësh.",
+}
+BATTERY_SQ = ("Siguria me bateritë: nëse bateria është e fryrë, e shpuar ose nxehet, ndalo dhe dërgoje te servisi. "
+              "Mos e shpo dhe mos e përkul baterinë e litiumit: mund të marrë zjarr.")
+
+
+def _children(data) -> list[str]:
+    kids = data.get("children") or data.get("subcategories") or []
+    return [k if isinstance(k, str) else (k.get("title") or k.get("display_title") or "") for k in kids if k]
+
+
+def _guide_brief(g: dict) -> dict:
+    return {"guideid": g.get("guideid"), "title": g.get("title", ""), "url": g.get("url", ""),
+            "thumb": _image(g.get("image")), "difficulty": DIFFICULTY_SQ.get((g.get("difficulty") or "").lower(),
+                                                                            g.get("difficulty") or ""),
+            "subject": g.get("subject", "")}
+
+
+def parse_category(data: dict) -> dict:
+    """A category page -> {title, children: [names], guides: [brief guides]}."""
+    guides = [_guide_brief(g) for g in data.get("guides", []) if isinstance(g, dict) and g.get("guideid")]
+    return {"title": data.get("display_title") or data.get("title", ""), "children": _children(data),
+            "guides": guides, "url": data.get("url", "")}
+
+
+def category(name: str) -> dict:
+    """One device category (e.g. "Phone", "iPhone", "iPhone 12"): its sub-categories and its guides."""
+    try:
+        return parse_category(_get(f"/wikis/CATEGORY/{quote(name)}"))
+    except Exception:  # noqa: BLE001 - older path name
+        return parse_category(_get(f"/categories/{quote(name)}"))
+
+
+def parse_guide(data: dict) -> dict:
+    """A full guide -> {title, url, intro, difficulty, time, tools, parts, steps: [{title, lines, images}]}."""
+    steps = []
+    for s in data.get("steps", []):
+        lines = [{"text": ln.get("text_raw") or ln.get("text") or "", "level": ln.get("level", 0),
+                  "bullet": ln.get("bullet", "black")} for ln in s.get("lines", [])]
+        media = s.get("media") or {}
+        images = [_image(m) for m in media.get("data", [])] if media.get("type", "image") == "image" else []
+        steps.append({"title": s.get("title", ""), "lines": [ln for ln in lines if ln["text"]],
+                      "images": [i for i in images if i]})
+    names = lambda items: [i.get("text") or i.get("name") or "" for i in items or [] if isinstance(i, dict)]  # noqa: E731
+    return {"guideid": data.get("guideid"), "title": data.get("title", ""), "url": data.get("url", ""),
+            "intro": data.get("introduction_raw") or data.get("summary") or "",
+            "difficulty": DIFFICULTY_SQ.get((data.get("difficulty") or "").lower(), data.get("difficulty") or ""),
+            "time": data.get("time_required") or "", "tools": [t for t in names(data.get("tools")) if t],
+            "parts": [p for p in names(data.get("parts")) if p], "steps": steps}
+
+
+def guide(guideid: int) -> dict:
+    return parse_guide(_get(f"/guides/{int(guideid)}"))
+
+
+def guide_texts(g: dict) -> list[str]:
+    """Every text of a guide in a fixed order, so it can be translated in one batch and put back."""
+    out = [g["title"], g["intro"]] + g["tools"] + g["parts"]
+    for s in g["steps"]:
+        out.append(s["title"])
+        out += [ln["text"] for ln in s["lines"]]
+    return out
+
+
+def with_texts(g: dict, texts: list[str]) -> dict:
+    """The same guide with its texts replaced (the inverse of guide_texts)."""
+    it = iter(texts)
+    new = dict(g, title=next(it), intro=next(it))
+    new["tools"] = [next(it) for _ in g["tools"]]
+    new["parts"] = [next(it) for _ in g["parts"]]
+    new["steps"] = []
+    for s in g["steps"]:
+        title = next(it)
+        new["steps"].append(dict(s, title=title, lines=[dict(ln, text=next(it)) for ln in s["lines"]]))
+    return new

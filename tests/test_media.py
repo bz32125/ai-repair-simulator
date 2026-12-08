@@ -187,3 +187,68 @@ class IfixitTest(unittest.TestCase):
             res = ai_search.search("si vendoset nje tast", use_ai=False)
         self.assertIn("replace%20keyboard%20key", get.call_args[0][0])
         self.assertEqual(res["ifixit"][0]["title"], "Keyboard Key Replacement")
+
+
+FAKE_GUIDE = {"guideid": 7, "title": "Keyboard Key Replacement", "url": "https://www.ifixit.com/Guide/x/7",
+              "difficulty": "Easy", "time_required": "5 minutes", "introduction_raw": "Replace one key.",
+              "tools": [{"text": "Plastic Opening Tool"}], "parts": [{"text": "Key cap"}],
+              "steps": [{"title": "Remove the key", "lines": [{"text_raw": "Pry up the corner.", "level": 0}],
+                         "media": {"type": "image", "data": [{"standard": "https://img/1.jpg"}]}},
+                        {"title": "", "lines": [{"text_raw": "Press the new key in.", "level": 0},
+                                                {"text_raw": "It clicks.", "level": 1}], "media": {"type": "image", "data": []}}]}
+
+
+def fake_get(path, timeout=5):
+    if path.startswith("/guides/"):
+        return FAKE_GUIDE
+    if path.endswith("/Computer%20Hardware"):
+        return {"title": "Computer Hardware", "children": ["Keyboard"], "guides": []}
+    if path.endswith("/Keyboard"):
+        return {"title": "Keyboard", "children": [], "guides": [{"guideid": 7, "title": "Keyboard Key Replacement",
+                                                                 "url": FAKE_GUIDE["url"], "image": None}]}
+    raise OSError("not found")
+
+
+class IfixitGuideTest(unittest.TestCase):
+    def test_guide_texts_round_trip(self):
+        import ifixit
+        g = ifixit.parse_guide(FAKE_GUIDE)
+        self.assertEqual(g["steps"][0]["images"], ["https://img/1.jpg"])
+        texts = ifixit.guide_texts(g)
+        back = ifixit.with_texts(g, [t.upper() for t in texts])
+        self.assertEqual(back["steps"][1]["lines"][1]["text"], "IT CLICKS.")
+        self.assertEqual(back["tools"], ["PLASTIC OPENING TOOL"])
+        self.assertEqual(back["steps"][0]["images"], g["steps"][0]["images"])
+
+    def test_category_children_and_guides(self):
+        import ifixit
+        with mock.patch.object(ifixit, "_get", side_effect=fake_get):
+            self.assertEqual(ifixit.category("Computer Hardware")["children"], ["Keyboard"])
+            self.assertEqual(ifixit.category("Keyboard")["guides"][0]["guideid"], 7)
+
+    def test_translation_keeps_order_and_falls_back(self):
+        import translate
+        with mock.patch.object(translate.llm, "available", return_value=False), \
+             mock.patch.object(translate, "detect", return_value="sq"), \
+             mock.patch.object(translate, "_google_one", side_effect=lambda s, lang: s.upper()):
+            self.assertEqual(translate.translate_texts(["a b", "c"], like="si"), (["A B", "C"], "google"))
+        with mock.patch.object(translate.llm, "available", return_value=False), \
+             mock.patch.object(translate, "detect", return_value="sq"), \
+             mock.patch.object(translate, "_google_one", side_effect=OSError("offline")):
+            self.assertEqual(translate.translate_texts(["a"], like="si"), (["a"], "none"))
+
+    def test_technology_tab_shows_translated_steps(self):
+        import ifixit
+        import translate
+        from streamlit.testing.v1 import AppTest
+        with mock.patch.object(ifixit, "_get", side_effect=fake_get), \
+             mock.patch.object(translate.llm, "available", return_value=False), \
+             mock.patch.object(translate, "_google_one", side_effect=lambda s, lang: "\n".join("[sq] " + x for x in s.split("\n"))):
+            at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+            at.selectbox(key="tech_top").set_value("Computer Hardware").run()
+            at.selectbox(key="tech_l0_Computer Hardware").set_value("Keyboard").run()
+            at.selectbox(key="tech_g_Keyboard").set_value(7).run()
+            self.assertFalse(at.exception)
+            text = " ".join(m.value for m in at.markdown)
+            self.assertIn("[sq] Pry up the corner.", text)
+            self.assertIn("CC BY-NC-SA", " ".join(c.value for c in at.caption))

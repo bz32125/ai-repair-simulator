@@ -78,6 +78,7 @@ Voice needs internet (both speech services are online) and microphone permission
 ## Scope
 - Objects: door handle, cabinet door, chair/table (bolted or glued legs), drawer off its runners, wall shelf
 - Sections: Assistant, Tips & Tricks, Categories, Tools glossary (Albanian name + Macedonian name in brackets + English)
+- **Technology tab:** phones, laptops, consoles, appliances… step-by-step guides live from the iFixit API (category → product → guide), translated into the user's language, shown with iFixit credit and CC BY-NC-SA 3.0. iFixit is a data source; the project's own AI methods are unchanged
 - Electrical, gas and electronics repairs are **out of scope**: the assistant gives safety information only. One exception: tightening the **cover-plate screw** of a wall socket, with the breaker off and checked with a tester (scenario `socket_cover`); sparks, burning smell, a loose socket body or no power always go to an electrician
   and tells the user to call a professional
 

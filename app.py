@@ -20,6 +20,7 @@ Pipeline:
 import json
 import os
 import re
+import zlib
 from pathlib import Path
 
 import streamlit as st
@@ -29,12 +30,14 @@ import ai_search
 import aggregate
 import auto_answer
 import glossary
+import ifixit
 import llm
 import manuals
 import media
 import photo_classifier
 import planner
 import text_recognizer
+import translate
 import tts
 import ui_style
 import voice
@@ -44,7 +47,7 @@ KB = ROOT / "knowledge"
 
 U = {
         "subtitle": "Ndihmë hap pas hapi për riparime të thjeshta në shtëpi. Prototip.",
-        "tabs": ["🔧 Asistenti", "🔎 Kërko & Video", "📘 Manualet", "💡 Këshilla", "🗂️ Kategoritë", "🧰 Mjetet", "🧠 Si punon IA"],
+        "tabs": ["🔧 Asistenti", "🔎 Kërko & Video", "📱 Teknologji", "📘 Manualet", "💡 Këshilla", "🗂️ Kategoritë", "🧰 Mjetet", "🧠 Si punon IA"],
         "describe": "Përshkruaje problemin dhe, nëse mundesh, ngarko një foto.",
         "photo": "Foto e objektit (opsionale)", "placeholder": "P.sh. 'Doreza e derës lëviz dhe varet poshtë'",
         "restart": "Fillo nga e para", "other": "Problem tjetër",
@@ -92,6 +95,15 @@ U = {
         "search_local": "Nga libraria e aplikacionit", "search_links": "Kërko vetë në internet",
         "search_ai": "🤖 Përgjigja e IA-së (nga interneti)", "search_ai_src": "Burimet që përdori IA-ja",
         "search_no_ai": "Kërkimi me IA në internet është joaktiv (pa API key). Po të tregoj librarinë dhe linqet e kërkimit.",
+        "tech_intro": "Udhëzime hap pas hapi nga iFixit për telefona, laptopë, konzola, pajisje shtëpiake… të përkthyera në gjuhën tënde.",
+        "tech_top": "Çfarë pajisje ke?", "tech_level": "Zgjidh: {name}", "tech_guide": "Çfarë do të rregullosh?",
+        "tech_choose": "— zgjidh —", "tech_offline": "Nuk u lidha me iFixit (pa internet ose i bllokuar). Hape direkt:",
+        "tech_none": "Për këtë produkt iFixit s'ka ende udhëzues. Zgjidh një model më të saktë ose kërko te Kërko & Video.",
+        "tech_tools": "Mjetet", "tech_parts": "Pjesët", "tech_step": "Hapi {n}", "tech_diff": "Vështirësia: {d}",
+        "tech_time": "Koha: {t}", "tech_open": "📖 Hapat këtu", "tech_done": "A punon pajisja si duhet pas riparimit?",
+        "tech_src": "Burimi: [{title}]({url}) në iFixit.com · licencë [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) · {how}",
+        "tech_how": {"ai": "përkthyer nga IA (Claude)", "google": "përkthyer me Google Translate",
+                     "none": "pa përkthim (s'ka key dhe s'u lidh me përkthyesin)"},
         "search_ifixit": "🔧 Udhëzues nga iFixit (hap pas hapi, me foto)",
         "ifixit_credit": "Udhëzuesit janë të iFixit.com, me licencë CC BY-NC-SA 3.0. Kliko për hapat e plotë.",
         "search_en": "🔤 Kërkova në anglisht (ka më shumë udhëzues): *{q}*",
@@ -155,6 +167,55 @@ def live_videos(scenario_id):
             v = dict(v, title=info["title"])
         out.append(v)
     return out
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
+def tech_category(name):
+    return ifixit.category(name)
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
+def tech_guide(guideid, like, key):
+    """A full iFixit guide, translated into the user's language (cached: one translation per guide)."""
+    g = ifixit.guide(guideid)
+    texts, how = translate.translate_texts(ifixit.guide_texts(g), like=like, api_key=key)
+    return ifixit.with_texts(g, texts), how
+
+
+def show_ifixit_guide(guideid, like=None, top=None):
+    """An iFixit guide inside our app: safety first, tools as photo links, steps with photos, credit."""
+    try:
+        with st.spinner("📖 …"):
+            g, how = tech_guide(guideid, like, api_key)
+    except Exception:  # noqa: BLE001 - offline: link to the guide instead
+        st.warning(U["tech_offline"])
+        st.markdown(f"[iFixit](https://www.ifixit.com/Guide/_/{int(guideid)})")
+        return
+    st.markdown(f"### 🔧 {g['title']}")
+    info = [U["tech_diff"].format(d=g["difficulty"]) if g["difficulty"] else "",
+            U["tech_time"].format(t=g["time"]) if g["time"] else ""]
+    if any(info):
+        st.caption(" · ".join(i for i in info if i))
+    if top in ifixit.DANGER_SQ:
+        st.error(ifixit.DANGER_SQ[top])
+    st.warning(ifixit.BATTERY_SQ)
+    if g["intro"]:
+        st.write(g["intro"])
+    if g["tools"]:
+        st.markdown(f"**{U['tech_tools']}**")
+        ui_style.link_chips([(t, media.images_url(t)) for t in g["tools"]])
+    if g["parts"]:
+        st.markdown(f"**{U['tech_parts']}:** " + ", ".join(g["parts"]))
+    for n, step in enumerate(g["steps"], 1):
+        st.markdown(f"**{U['tech_step'].format(n=n)}{': ' + step['title'] if step['title'] else ''}**")
+        for ln in step["lines"]:
+            st.markdown("    " * int(ln["level"] or 0) + "- " + ln["text"])
+        if step["images"]:
+            cols = st.columns(min(len(step["images"]), 3))
+            for col, img in zip(cols, step["images"][:3]):
+                col.image(img, width="stretch")
+    st.radio(U["tech_done"], [y[lang] for y in DIAG["yes_no"]], index=None, key=f"tech_done_{guideid}")
+    st.caption(U["tech_src"].format(title=g["title"], url=g["url"], how=U["tech_how"][how]))
 
 
 def show_manual_guidance(manual, problem, sc, lang):
@@ -222,7 +283,14 @@ def show_search(question, use_ai=True):
     if res.get("ifixit"):  # live guides from iFixit (electronics and more), with credit and licence
         st.markdown(f"**{U['search_ifixit']}**")
         ui_style.guide_cards(res["ifixit"])
+        cols = st.columns(min(len(res["ifixit"]), 3))
+        for col, g in zip(cols, res["ifixit"][:3]):
+            if g.get("guideid") and col.button(U["tech_open"], key=f"ifx_{g['guideid']}_{zlib.crc32(question.encode())}"):
+                st.session_state["ifx_open"] = (g["guideid"], question)
         st.caption(U["ifixit_credit"])
+        opened = st.session_state.get("ifx_open")
+        if opened and opened[1] == question:
+            show_ifixit_guide(opened[0], like=question)
     if not res["local"]:  # nothing of ours fits: say so and put the internet links first
         st.info(U["search_none"] + ("" if res["answer"] else " " + U["search_try_links"]))
         st.markdown(link_line(res["links"]))
@@ -417,7 +485,7 @@ if DEV and VOICE_OUT:
 
 ui_style.hero("🔧 AI Repair Assistant", U["subtitle"])
 tabs = st.tabs(U["tabs"] if DEV else U["tabs"][:-1])
-tab_ai, tab_search, tab_man, tab_tips, tab_cats, tab_tools = tabs[:6]
+tab_ai, tab_search, tab_tech, tab_man, tab_tips, tab_cats, tab_tools = tabs[:7]
 tab_how = tabs[6] if DEV else None
 
 # ---------------------------------------------------------------- assistant
@@ -723,9 +791,41 @@ with tab_search:
     if sq:
         show_search(sq)
 
+# ---------------------------------------------------------------- technology: iFixit guides
+with tab_tech:
+    ui_style.section(U["tabs"][2], U["tech_intro"])
+    top = st.selectbox(U["tech_top"], list(ifixit.TOP), index=None, format_func=ifixit.TOP.get,
+                       placeholder=U["tech_choose"], key="tech_top")
+    if top:
+        name, node = top, None
+        for level in range(5):  # Phone -> iPhone -> iPhone 12 -> ...
+            try:
+                node = tech_category(name)
+            except Exception:  # noqa: BLE001
+                st.warning(U["tech_offline"])
+                st.markdown(f"[iFixit: {name}](https://www.ifixit.com/Device/{name.replace(' ', '_')})")
+                node = None
+                break
+            if not node["children"]:
+                break
+            sub = st.selectbox(U["tech_level"].format(name=node["title"] or name), node["children"], index=None,
+                               placeholder=U["tech_choose"], key=f"tech_l{level}_{name}")
+            if not sub:
+                break
+            name = sub
+        if node is not None:
+            if node["guides"]:
+                titles = {g["guideid"]: g["title"] for g in node["guides"]}
+                gid = st.selectbox(U["tech_guide"], list(titles), index=None, format_func=titles.get,
+                                   placeholder=U["tech_choose"], key=f"tech_g_{name}")
+                if gid:
+                    show_ifixit_guide(gid, top=top)
+            elif not node["children"]:
+                st.info(U["tech_none"])
+
 # ---------------------------------------------------------------- manuals (RAG)
 with tab_man:
-    ui_style.section("📘 " + U["tabs"][2].split(" ", 1)[1], U["man_intro"])
+    ui_style.section("📘 " + U["tabs"][3].split(" ", 1)[1], U["man_intro"])
     pdfs = st.file_uploader(U["man_upload"], type=["pdf", "txt", "md"], accept_multiple_files=True)
     chunks = manuals.builtin_chunks() + manuals.library_chunks()
     for f in pdfs or []:

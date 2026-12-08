@@ -77,3 +77,81 @@ def to_english(text: str, api_key: str | None = None) -> tuple[str, str]:
         pass
     en = offline(text)
     return (en, "offline") if en else (text, "none")
+
+
+# ------------------------------------------------------------------ guides: English -> the user's language
+LANGS = {"sq": "Albanian", "mk": "Macedonian", "en": "English", "de": "German", "tr": "Turkish", "sr": "Serbian"}
+TEXTS_SCHEMA = {"type": "object", "properties": {"t": {"type": "array", "items": {"type": "string"}}},
+                "required": ["t"], "additionalProperties": False}
+
+
+def detect(text: str) -> str:
+    """Language code of the user's text (Google detects it); "sq" when we cannot ask."""
+    try:
+        url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=" + quote(text[:300])
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=4) as r:  # noqa: S310 - fixed https host
+            return json.loads(r.read().decode("utf-8"))[2] or "sq"
+    except Exception:  # noqa: BLE001
+        return "sq"
+
+
+def _claude_texts(texts: list[str], target: str, api_key: str | None) -> list[str]:
+    prompt = ("Translate every string of this JSON array from English into " + target + ". Plain, simple words "
+              "for a beginner. Keep brand names, model names and part numbers as they are; after a technical part "
+              "or tool name add the English word in brackets the first time. Return {\"t\": [...]} with exactly "
+              f"{len(texts)} strings in the same order.\n\n" + json.dumps(texts, ensure_ascii=False))
+    response = llm._create(llm._client(api_key), max_tokens=16000,
+                           output_config={"effort": "low", "format": {"type": "json_schema", "schema": TEXTS_SCHEMA}},
+                           messages=[{"role": "user", "content": prompt}])
+    out = json.loads(llm._text(response))["t"]
+    if len(out) != len(texts):
+        raise ValueError("translation changed the number of texts")
+    return out
+
+
+def _google_one(text: str, lang: str) -> str:
+    url = (f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl={lang}&dt=t&q=" + quote(text))
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=6) as r:  # noqa: S310 - fixed https host
+        return parse_google(json.loads(r.read().decode("utf-8")))
+
+
+def _google_texts(texts: list[str], lang: str, max_chars: int = 1500) -> list[str]:
+    """Translate in batches: texts joined with new lines, split again; one by one if a batch loses a line."""
+    out, batch = [], []
+
+    def flush():
+        if not batch:
+            return
+        joined = _google_one("\n".join(t.replace("\n", " ") for t in batch), lang).split("\n")
+        out.extend(joined if len(joined) == len(batch) else [_google_one(t, lang) if t else t for t in batch])
+        batch.clear()
+
+    for t in texts:
+        if sum(len(b) + 1 for b in batch) + len(t) > max_chars:
+            flush()
+        batch.append(t)
+    flush()
+    return [o.strip() for o in out]
+
+
+def translate_texts(texts: list[str], like: str | None = None, target: str = "sq",
+                    api_key: str | None = None) -> tuple[list[str], str]:
+    """English texts -> the user's language. `like` = the user's own sentence: we answer in its language.
+    Returns (texts, method); method "none" = left in English (no key and no internet)."""
+    if not texts:
+        return texts, "none"
+    if llm.available(api_key):
+        try:
+            where = f"the same language as this text: «{like}»" if like else LANGS.get(target, target)
+            return _claude_texts(texts, where, api_key), "ai"
+        except Exception:  # noqa: BLE001
+            pass
+    try:
+        lang = detect(like) if like else target
+        if lang == "en":
+            return texts, "none"
+        return _google_texts(texts, lang), "google"
+    except Exception:  # noqa: BLE001
+        return texts, "none"
