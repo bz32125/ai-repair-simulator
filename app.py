@@ -101,7 +101,8 @@ U = {
         "tech_none": "Për këtë produkt iFixit s'ka ende udhëzues. Zgjidh një model më të saktë ose kërko te Kërko & Video.",
         "tech_tools": "Mjetet", "tech_parts": "Pjesët", "tech_step": "Hapi {n}", "tech_diff": "Vështirësia: {d}",
         "tech_time": "Koha: {t}", "tech_open": "📖 Hapat këtu", "tech_done": "A punon pajisja si duhet pas riparimit?",
-        "tech_src": "Burimi: [{title}]({url}) në iFixit.com · licencë [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) · {how}",
+        "tech_success": "🎉 Bravo! E rregullove: {title}.",
+        "tech_not_fixed": "Provo edhe një herë hapat, ose shiko videot më poshtë. Nëse prapë nuk punon, dërgoje te servisi.",
         "tech_how": {"ai": "përkthyer nga IA (Claude)", "google": "përkthyer me Google Translate",
                      "none": "pa përkthim (s'ka key dhe s'u lidh me përkthyesin)"},
         "search_ifixit": "🔧 Udhëzues nga iFixit (hap pas hapi, me foto)",
@@ -182,6 +183,24 @@ def tech_guide(guideid, like, key):
     return ifixit.with_texts(g, texts), how
 
 
+def close_guide(title, where):
+    """ "Po, punon": close the guide and clear the choices, so the page is clean for the next repair."""
+    st.session_state["tech_success"] = (where, title)
+    st.session_state.pop("ifx_open", None)
+    for k in list(st.session_state):
+        if isinstance(k, str) and (k.startswith(("tech_l", "tech_g_", "tech_failed_"))):
+            del st.session_state[k]
+    st.session_state["tech_top"] = None
+
+
+def show_success(where):
+    done = st.session_state.get("tech_success")
+    if done and done[0] == where:
+        title = st.session_state.pop("tech_success")[1]
+        st.success(U["tech_success"].format(title=title))
+        st.balloons()
+
+
 def show_ifixit_guide(guideid, like=None, top=None):
     """An iFixit guide inside our app: safety first, tools as photo links, steps with photos, credit."""
     try:
@@ -193,9 +212,9 @@ def show_ifixit_guide(guideid, like=None, top=None):
         return
     st.markdown(f"### 🔧 {g['title']}")
     info = [U["tech_diff"].format(d=g["difficulty"]) if g["difficulty"] else "",
-            U["tech_time"].format(t=g["time"]) if g["time"] else ""]
-    if any(info):
-        st.caption(" · ".join(i for i in info if i))
+            U["tech_time"].format(t=g["time"]) if g["time"] else "",
+            f"[iFixit ↗]({g['url']}) · CC BY-NC-SA"]  # the licence requires a short credit; kept small
+    st.caption(" · ".join(i for i in info if i))
     if top in ifixit.DANGER_SQ:
         st.error(ifixit.DANGER_SQ[top])
     st.warning(ifixit.BATTERY_SQ)
@@ -214,8 +233,14 @@ def show_ifixit_guide(guideid, like=None, top=None):
             cols = st.columns(min(len(step["images"]), 3))
             for col, img in zip(cols, step["images"][:3]):
                 col.image(img, width="stretch")
-    st.radio(U["tech_done"], [y[lang] for y in DIAG["yes_no"]], index=None, key=f"tech_done_{guideid}")
-    st.caption(U["tech_src"].format(title=g["title"], url=g["url"], how=U["tech_how"][how]))
+    ui_style.question(U["tech_done"])
+    c1, c2 = st.columns(2)
+    c1.button(DIAG["yes_no"][0][lang], key=f"tech_yes_{guideid}", type="primary", on_click=close_guide, args=(g["title"], like or "tech"))
+    if c2.button(DIAG["yes_no"][1][lang], key=f"tech_no_{guideid}") or st.session_state.get(f"tech_failed_{guideid}"):
+        st.session_state[f"tech_failed_{guideid}"] = True
+        st.info(U["tech_not_fixed"])
+    if DEV:
+        st.caption(U["tech_how"][how])
 
 
 def show_manual_guidance(manual, problem, sc, lang):
@@ -258,6 +283,7 @@ def media_index():
 
 def show_search(question, use_ai=True):
     """General problem: library search (TF-IDF) + AI web search (with key) or search links (without)."""
+    show_success(question)
     if is_unsafe(question):  # same safety gate as the assistant: no repair links for electricity/gas/water
         st.error(glossary.annotate(DIAG["unsafe_message"][lang]))
         return
@@ -287,12 +313,12 @@ def show_search(question, use_ai=True):
         for col, g in zip(cols, res["ifixit"][:3]):
             if g.get("guideid") and col.button(U["tech_open"], key=f"ifx_{g['guideid']}_{zlib.crc32(question.encode())}"):
                 st.session_state["ifx_open"] = (g["guideid"], question)
-        st.caption(U["ifixit_credit"])
         opened = st.session_state.get("ifx_open")
         if opened and opened[1] == question:
             show_ifixit_guide(opened[0], like=question)
-    if not res["local"]:  # nothing of ours fits: say so and put the internet links first
-        st.info(U["search_none"] + ("" if res["answer"] else " " + U["search_try_links"]))
+    if not res["local"]:  # nothing of ours fits: put the internet links first
+        if not res.get("ifixit"):
+            st.info(U["search_none"] + ("" if res["answer"] else " " + U["search_try_links"]))
         st.markdown(link_line(res["links"]))
         return
     st.markdown(f"**{U['search_local']}**")
@@ -794,6 +820,7 @@ with tab_search:
 # ---------------------------------------------------------------- technology: iFixit guides
 with tab_tech:
     ui_style.section(U["tabs"][2], U["tech_intro"])
+    show_success("tech")
     top = st.selectbox(U["tech_top"], list(ifixit.TOP), index=None, format_func=ifixit.TOP.get,
                        placeholder=U["tech_choose"], key="tech_top")
     if top:

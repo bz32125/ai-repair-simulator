@@ -251,4 +251,10 @@ class IfixitGuideTest(unittest.TestCase):
             self.assertFalse(at.exception)
             text = " ".join(m.value for m in at.markdown)
             self.assertIn("[sq] Pry up the corner.", text)
-            self.assertIn("CC BY-NC-SA", " ".join(c.value for c in at.caption))
+            self.assertIn("CC BY-NC-SA", " ".join(c.value for c in at.caption))  # short credit (licence)
+            self.assertNotIn("Google Translate", " ".join(c.value for c in at.caption))  # no technical notes
+            at.button(key="tech_yes_7").click().run()  # "Po, punon" -> the guide closes
+            self.assertFalse(at.exception)
+            self.assertIn("Bravo", " ".join(m.value for m in at.success))
+            self.assertNotIn("[sq] Pry up the corner.", " ".join(m.value for m in at.markdown))
+            self.assertIsNone(at.selectbox(key="tech_top").value)
