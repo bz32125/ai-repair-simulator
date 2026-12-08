@@ -16,6 +16,15 @@ import planner  # noqa: E402
 SCEN = planner.load_scenarios()
 
 
+
+
+def all_pages_app():
+    """The app with every section on one page (?page=all), so a test can reach any section."""
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+    at.query_params["page"] = "all"
+    return at.run()
+
 class ControlQuestionTests(unittest.TestCase):
     def test_every_planned_step_that_changes_the_object_has_a_control_question(self):
         for sid, sc in SCEN.items():
@@ -244,7 +253,7 @@ class IfixitGuideTest(unittest.TestCase):
         with mock.patch.object(ifixit, "_get", side_effect=fake_get), \
              mock.patch.object(translate.llm, "available", return_value=False), \
              mock.patch.object(translate, "_google_one", side_effect=lambda s, lang: "\n".join("[sq] " + x for x in s.split("\n"))):
-            at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+            at = all_pages_app()
             at.selectbox(key="tech_top").set_value("Computer Hardware").run()
             at.selectbox(key="tech_l0_Computer Hardware").set_value("Keyboard").run()
             at.selectbox(key="tech_g_Keyboard").set_value(7).run()

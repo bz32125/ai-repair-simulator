@@ -25,6 +25,15 @@ def leaves(node):
         yield node
 
 
+
+
+def all_pages_app():
+    """The app with every section on one page (?page=all), so a test can reach any section."""
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+    at.query_params["page"] = "all"
+    return at.run()
+
 class PlannerTests(unittest.TestCase):
     def test_every_scenario_is_solvable_and_optimal(self):
         for sid, sc in SCEN.items():
@@ -95,7 +104,7 @@ class RecognizerTests(unittest.TestCase):
 class AppTests(unittest.TestCase):
     def run_app(self, lang, text, confirm=True):
         from streamlit.testing.v1 import AppTest
-        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        at = all_pages_app()
         at.chat_input[0].set_value(text).run()
         self.assertFalse(at.exception)
         if confirm and any(b.key == "confirm_yes" for b in at.button):  # "Is this the object?" -> yes
@@ -178,7 +187,7 @@ class AppTests(unittest.TestCase):
 
     def test_pasted_manual_is_shown_with_the_steps(self):
         from streamlit.testing.v1 import AppTest
-        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        at = all_pages_app()
         manual = ("MALM chest of drawers\n\nDrawer runners: tilt the drawer 20 degrees, put the rear wheels "
                   "into the runner channel until it clicks, then push the drawer in.\n\n"
                   "Safety: fix the chest to the wall with the safety brackets.")
@@ -226,7 +235,7 @@ class AppTests(unittest.TestCase):
 
     def test_search_tab_finds_videos(self):
         from streamlit.testing.v1 import AppTest
-        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        at = all_pages_app()
         at.text_input(key="search_tab_q").set_value("sirtari doli nga shinat").run()
         self.assertFalse(at.exception)
         self.assertTrue(any("youtube.com" in m.value and "Sirtari" in m.value for m in at.markdown))
@@ -343,22 +352,23 @@ class VoiceTests(unittest.TestCase):
 
     def test_app_has_microphone(self):
         from streamlit.testing.v1 import AppTest
-        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        at = all_pages_app()
         self.assertFalse(at.exception)
         self.assertTrue(any(w.type == "audio_input" for w in at.main))
 
     def test_technical_details_only_in_dev_mode(self):
         from streamlit.testing.v1 import AppTest
-        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        at = all_pages_app()
         self.assertFalse(at.exception)
-        labels = [t.label for t in at.tabs]
+        labels = [b.label for b in at.sidebar.button]
         self.assertNotIn("🧠 Si punon IA", labels)
         self.assertFalse(any("LLM" in c.value or "Njohja e zërit" in c.value for c in at.sidebar.caption))
         at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+        at.query_params["page"] = "all"
         at.query_params["dev"] = "1"
         at.run()
         self.assertFalse(at.exception)
-        self.assertIn("🧠 Si punon IA", [t.label for t in at.tabs])
+        self.assertIn("🧠 Si punon IA", [b.label for b in at.sidebar.button])
         self.assertTrue(any("LLM" in c.value for c in at.sidebar.caption))
 
 

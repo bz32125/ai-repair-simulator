@@ -47,6 +47,14 @@ KB = ROOT / "knowledge"
 
 U = {
         "subtitle": "Ndihmë hap pas hapi për riparime të thjeshta në shtëpi. Prototip.",
+        "menu": "Menyja", "home": "🏠 Kreu",
+        "home_title": "Rregulloje vetë, hap pas hapi",
+        "home_sub": "Përshkruaje problemin ose ngarko një foto: IA e njeh objektin, të pyet çka ka ndodhur dhe të jep hapat, mjetet dhe videot.",
+        "home_cta": "🔧 Fillo riparimin", "tile_open": "Hape →", "home_what": "Çfarë do të rregullosh?",
+        "tile_ai": "Foto + përshkrim → pyetje → hapat e riparimit", "tile_search": "Video, foto dhe udhëzues për çdo problem",
+        "tile_tech": "Telefon, laptop, konzolë, pajisje shtëpiake (iFixit)", "tile_man": "Pyet manualin e pajisjes sate",
+        "tile_tips": "Truke të vogla dhe rregulla sigurie", "tile_cats": "Mobilje, brenda, jashtë, elektrike…",
+        "tile_tools": "Emrat e mjeteve me foto", "tile_how": "Si punon IA (për zhvilluesit)",
         "tabs": ["🔧 Asistenti", "🔎 Kërko & Video", "📱 Teknologji", "📘 Manualet", "💡 Këshilla", "🗂️ Kategoritë", "🧰 Mjetet", "🧠 Si punon IA"],
         "describe": "Përshkruaje problemin dhe, nëse mundesh, ngarko një foto.",
         "photo": "Foto e objektit (opsionale)", "placeholder": "P.sh. 'Doreza e derës lëviz dhe varet poshtë'",
@@ -484,7 +492,8 @@ st.set_page_config(page_title="AI Repair Assistant", page_icon="🔧", layout="c
 ui_style.apply()
 # Developer view (?dev=1): shows how the AI works, engine status and keys. Normal users never see it.
 DEV = st.query_params.get("dev") == "1"
-st.sidebar.subheader(U["voice"])
+MENU = st.sidebar.container()  # filled below; the menu comes first in the sidebar
+st.sidebar.markdown(f'<div class="voice-title">{U["voice"]}</div>', unsafe_allow_html=True)
 VOICE_ON = st.sidebar.toggle(U["voice_on"], value=True)  # microphone input
 VOICE_OUT = st.sidebar.toggle(U["voice_out"], value=False)  # spoken answers only when the user chooses them
 AUTOPLAY = st.sidebar.toggle(U["autoplay"], value=True, disabled=not VOICE_OUT)
@@ -509,13 +518,54 @@ if DEV and VOICE_OUT:
     else:
         st.sidebar.caption(U["voice_edge"].format(v=tts.edge_voice(lang).split("-")[2].replace("Neural", "")))
 
-ui_style.hero("🔧 AI Repair Assistant", U["subtitle"])
-tabs = st.tabs(U["tabs"] if DEV else U["tabs"][:-1])
-tab_ai, tab_search, tab_tech, tab_man, tab_tips, tab_cats, tab_tools = tabs[:7]
-tab_how = tabs[6] if DEV else None
+# ---------------------------------------------------------------- header, menu, pages
+# Every section is its own page (like the category pages of a repair website). The menu is in the
+# sidebar (☰ opens/closes it); the home page shows the same sections as tiles.
+PAGES = {  # id: (tab label, short description for the home tile)
+    "ai": (U["tabs"][0], U["tile_ai"]), "search": (U["tabs"][1], U["tile_search"]),
+    "tech": (U["tabs"][2], U["tile_tech"]), "man": (U["tabs"][3], U["tile_man"]),
+    "tips": (U["tabs"][4], U["tile_tips"]), "cats": (U["tabs"][5], U["tile_cats"]),
+    "tools": (U["tabs"][6], U["tile_tools"]),
+}
+if DEV:
+    PAGES["how"] = (U["tabs"][7], U["tile_how"])
+if "page" not in st.session_state:
+    st.session_state.page = st.query_params.get("page", "home")
+
+
+def go(page):
+    st.session_state.page = page
+    st.query_params["page"] = page
+
+
+PAGE = st.session_state.page
+ALL = PAGE == "all"  # ?page=all: every section on one page (tests, printing)
+ui_style.header("🔧 AI Repair Assistant", U["subtitle"])
+MENU.markdown(f'<div class="menu-title">{U["menu"]}</div>', unsafe_allow_html=True)
+for pid, (label, _) in [("home", (U["home"], ""))] + list(PAGES.items()):
+    MENU.button(label, key=f"nav_{pid}", on_click=go, args=(pid,), width="stretch",
+                      type="primary" if pid == PAGE else "secondary")
+if PAGE == "home":
+    ui_style.hero(U["home_title"], U["home_sub"])
+    st.button(U["home_cta"], key="home_cta", type="primary", on_click=go, args=("ai",))
+    ui_style.divider_title(U["home_what"])
+    items = list(PAGES.items())
+    for row in range(0, len(items), 3):
+        cols = st.columns(3)
+        for col, (pid, (label, desc)) in zip(cols, items[row:row + 3]):
+            with col:
+                icon, title = label.split(" ", 1)
+                ui_style.tile(pid, icon, title, desc, U["tile_open"], go, (pid,))
+elif not ALL:
+    ui_style.breadcrumb(U["home"], PAGES.get(PAGE, (PAGE, ""))[0])
+
+
+def show(page):
+    return ALL or PAGE == page
+
 
 # ---------------------------------------------------------------- assistant
-with tab_ai:
+if show("ai"):
     ss = st.session_state
     ss.setdefault("stage", "describe")
 
@@ -811,14 +861,14 @@ with tab_ai:
         st.button(U["other"], on_click=reset, type="primary")
 
 # ---------------------------------------------------------------- search: multimedia + AI
-with tab_search:
+if show("search"):
     ui_style.section(U["tabs"][1], U["search_intro"])
     sq = st.text_input(U["search_q"], placeholder=U["search_ph"], key="search_tab_q")
     if sq:
         show_search(sq)
 
 # ---------------------------------------------------------------- technology: iFixit guides
-with tab_tech:
+if show("tech"):
     ui_style.section(U["tabs"][2], U["tech_intro"])
     show_success("tech")
     top = st.selectbox(U["tech_top"], list(ifixit.TOP), index=None, format_func=ifixit.TOP.get,
@@ -851,7 +901,7 @@ with tab_tech:
                 st.info(U["tech_none"])
 
 # ---------------------------------------------------------------- manuals (RAG)
-with tab_man:
+if show("man"):
     ui_style.section("📘 " + U["tabs"][3].split(" ", 1)[1], U["man_intro"])
     pdfs = st.file_uploader(U["man_upload"], type=["pdf", "txt", "md"], accept_multiple_files=True)
     chunks = manuals.builtin_chunks() + manuals.library_chunks()
@@ -885,7 +935,8 @@ with tab_man:
                     st.write(p["text"])
 
 # ---------------------------------------------------------------- tips, categories, tools
-with tab_tips:
+if show("tips"):
+    ui_style.section(U["tabs"][4], U["tile_tips"])
     safe_only = st.toggle(U["safe_only"])
     for tip in TIPS:
         if safe_only and tip["kind"] == "dangerous_myth":
@@ -896,7 +947,8 @@ with tab_tips:
             st.write(glossary.annotate(tip["body"][lang]))
             st.caption(f"{U['source']}: {tip['source']}")
 
-with tab_cats:
+if show("cats"):
+    ui_style.section(U["tabs"][5], U["tile_cats"])
     for c in CATS:
         with st.container(border=True):
             st.markdown(f"#### {glossary.annotate(c['name'][lang])}")
@@ -906,7 +958,8 @@ with tab_cats:
             for tip in (t for t in TIPS if t["category"] == c["id"]):
                 st.write(f"- {tip['title'][lang]}")
 
-with tab_tools:
+if show("tools"):
+    ui_style.section(U["tabs"][6], U["tile_tools"])
     q = st.text_input(U["search"]).lower()
     for t in TOOLS.values():
         if not q or q in (t["name"]["sq"] + t["mk_term"] + t["en"]).lower():
@@ -919,8 +972,8 @@ with tab_tools:
         st.dataframe([{"Shqip": g["sq"], "Maqedonisht": g["mk"]} for g in glossary.terms()], hide_index=True,
                      width="stretch")
 
-if DEV:
-    with tab_how:
+if DEV and show("how"):
+    if True:
         doc = ROOT / "docs" / f"how_ai_works_{lang}.md"
         if doc.exists():
             st.markdown(doc.read_text(encoding="utf-8"))
