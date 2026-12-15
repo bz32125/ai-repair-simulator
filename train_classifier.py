@@ -42,7 +42,13 @@ def is_test(path):
     photos live in a separate folder (test_vetjake/), split by OBJECT so the same drawer is never on both sides."""
     if "vetjake" in Path(path).parts:
         return False
-    return int(hashlib.md5(Path(path).stem.encode()).hexdigest(), 16) % 5 == 0
+    return int(hashlib.md5(source_id(path).encode()).hexdigest(), 16) % 5 == 0
+
+
+def source_id(path):
+    """The original photo a file comes from: oi_X.jpg (tight crop) and oi_X_ctx.jpg (the whole photo, with the
+    door or wall around the object) are the same photo, so they always land on the same side of every split."""
+    return Path(path).stem.removesuffix("_ctx")
 
 
 def list_photos(data_dir):
@@ -134,12 +140,16 @@ def main():
               "n_train": len(train_items), "n_test": len(test_items)}
 
     if args.cv:
+        # folds by source photo, so a crop and its whole-photo version are never in train and validation at once
         rng = np.random.default_rng(SEED)
-        order = rng.permutation(len(y_tr))
-        folds = np.array_split(order, args.cv)
+        sources = sorted({source_id(p) for p, _ in train_items})
+        fold_of = {s: k % args.cv for k, s in enumerate(rng.permutation(sources))}
+        item_fold = np.array([fold_of[source_id(p)] for p, _ in train_items])
+        order = np.arange(len(y_tr))
         accs = []
-        for k, val_idx in enumerate(folds):
-            tr_idx = np.setdiff1d(order, val_idx)
+        for k in range(args.cv):
+            val_idx = order[item_fold == k]
+            tr_idx = order[item_fold != k]
             m = fit(x_tr[tr_idx], y_tr[tr_idx], args.weights, args.epochs)
             acc = evaluate(m, x_tr[val_idx], y_tr[val_idx])["accuracy"]
             accs.append(acc)

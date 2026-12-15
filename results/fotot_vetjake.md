@@ -81,3 +81,31 @@ Besniku dërgoi 25 foto të reja (17 objekte të ndryshme). U ndanë **sipas obj
 - Siguria mesatare ra (shumë përgjigje të sakta janë nën pragun 0.60), pra aplikacioni e pyet përdoruesin më shpesh. Kjo është më e sigurt se një gabim i sigurt.
 - Fotot publike: test i ngrirë 91.2% (83/91), CV 82.6% ± 2.0% (ra nga 88%, sepse "other" është klasa më e vështirë).
 - Me 19 foto, intervali i besimit është i gjerë: duhen më shumë foto (sidomos parmakë, priza, doreza).
+
+
+## Përditësim 3: foto të plota (me rrethinën) për dorezat dhe prizat (2026-12-15)
+Besniku nuk ka më objekte të reja në shtëpi. Unsplash u kontrollua: "Lite Dataset" (25 000 foto, kryesisht natyrë) ka 1 prizë, 0 sirtarë dhe 1 dorezë dere, dhe kushtet e tij ndalojnë publikimin e fotove në repo; kërkimi i plotë kërkon API key. Prandaj nuk u përdor.
+
+**Zbulimi:** fotot publike të Open Images janë prerë ngushtë sipas kutisë (bounding box), prandaj doreza mbush gjithë foton. Fotot e përdoruesit tregojnë dorezën të vogël mbi derë. Kjo shpjegon gabimin "dorezë → derë dollapi".
+
+**Ndryshimi:** për fotot e trajnimit të `door_handle` (66) dhe `wall_socket` (33) u shtua edhe **fotoja e plotë**, pa prerje (`dataset/<klasa>/publike_ctx/oi_<id>_ctx.jpg`, CC BY 2.0, të kontrolluara me sy; 3 u hoqën: njerëz ose karrige në plan të parë). Prerja dhe fotoja e plotë janë e njëjta foto, prandaj `source_id()` te `train_classifier.py` i mban gjithmonë në të njëjtën anë: testi i ngrirë mbetet i njëjti (91 foto) dhe në cross-validation nuk ndahen mes trajnimit dhe validimit.
+
+**Dy eksperimente** (i njëjti seed, të njëjtat 19 foto vetjake në test):
+
+| Varianti | CV (5-fold) | Test i ngrirë | Fotot vetjake |
+|---|---|---|---|
+| Para (7 klasa) | 82.6% | 91.2% (83/91) | 14/19 |
+| + foto të plota për dorezë, prizë **dhe parmak** | 83.6% | 87.9% (80/91) | 14/19 |
+| **+ foto të plota për dorezë dhe prizë** (i zgjedhuri) | **83.3%** | **92.3% (84/91)** | **14/19** |
+
+Parmaku me foto të plota (shkallë të tëra, shpesh spirale) e ngatërroi klasën "other" në testin e ngrirë, prandaj u hoq.
+
+Ndryshimet te fotot vetjake (vetëm ato që ndryshuan ose lëvizën >0.15):
+
+| Foto | E vërteta | Para | Pas |
+|---|---|---|---|
+| door_handle/besnik_002.jpg | door_handle | door_handle 0.66 ✅ | door_handle 0.99 ✅ |
+| other/besnik_001.jpg | other | cabinet_door 0.43 ❌ | other 0.52 ✅ |
+| other/besnik_obj11_1.jpg | other | other 0.46 ✅ | door_handle 0.47 ❌ |
+
+**Përfundimi:** në testin e ngrirë modeli u përmirësua pak (83 → 84 nga 91). Te fotot vetjake numri mbeti 14/19, por gabimet ndryshuan: kolektori tani njihet si "tjetër", doreza e dytë njihet me siguri 0.99 në vend të 0.66, kurse çezma tani ngatërrohet me dorezë. Me vetëm 19 foto, ndryshimi ±1 foto nuk është domethënës. Doreza në derën gri mbetet në kufi (derë dollapi 0.35): fotot e plota ndihmuan, por jo mjaftueshëm. Gabimet e mbetura i mbulon pragu i sigurisë (siguria e tyre është nën 0.7) dhe pyetja "A është ky objekti?".

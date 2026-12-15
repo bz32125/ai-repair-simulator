@@ -103,7 +103,7 @@ streamlit run baseline_app.py          # the no-AI baseline (pick object -> fixe
 - `planner.py` — BFS, A*, step checker (supervisor)
 - `text_recognizer.py` — TF-IDF recognizer and keyword baseline
 - `train_classifier.py`, `photo_classifier.py` — photo classifier (training and use); trained model in `models/`
-- `dataset/` — 435 public CC BY 2.0 photos (7 classes incl. "other") (Open Images) + folders for own photos; sources in `dataset/photo_sources_publike.csv`
+- `dataset/` — 435 public CC BY 2.0 photos (7 classes incl. "other") (Open Images), plus 99 uncropped versions of the door-handle and socket training photos (`publike_ctx/`) + folders for own photos; sources in `dataset/photo_sources_publike.csv`
 - `baseline/`, `baseline_app.py` — no-AI baseline (fixed checklists)
 - `evaluate.py`, `tests/test_cases.json`, `results/` — 20 frozen test cases and the comparison
 - `scenarios.json` — repair knowledge base: actions, preconditions, effects, safety rules (sq/en)

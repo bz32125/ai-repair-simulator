@@ -4,18 +4,19 @@
 |---|---|---|---|---|
 | cabinet_door (derë dollapi) | 44 | 12 | 56 | 8 trajnim (5 objekte) + 7 test |
 | chair_table (karrige/tavolinë) | 47 | 14 | 61 | 4 test |
-| door_handle (dorezë dere) | 69 | 13 | 82 | 2 test |
+| door_handle (dorezë dere) | 69 + 66 të plota | 13 | 82 (+66) | 2 test |
 | drawer (sirtar) | 48 | 16 | 64 | 5 trajnim (3 objekte) + 2 test |
 | railing (parmak shkallësh, edhe me xham) | 41 | 8 | 49 | 1 test |
-| wall_socket (prizë/çelës drite) | 33 | 10 | 43 | 1 test |
+| wall_socket (prizë/çelës drite) | 33 + 33 të plota | 10 | 43 (+33) | 1 test |
 | other (asnjë nga këto: vaskë, lavaman, frigorifer, shtrat…) | 62 | 18 | 80 | 4 trajnim (2 objekte) + 2 test |
-| **Gjithsej** | 344 | 91 | **435** | 17 trajnim + 19 test |
+| **Gjithsej** | 344 + 99 të plota | 91 | **435 (+99)** | 17 trajnim + 19 test |
 
 ## Burimi dhe licenca
 - Të gjitha fotot publike vijnë nga **Google Open Images V7** (foto nga Flickr), secila me licencë **CC BY 2.0**.
   Për çdo foto, `photo_sources_publike.csv` ka: autorin, faqen origjinale, licencën, ID-në në Open Images dhe ndarjen (train/test).
 - Wikimedia Commons ishte i bllokuar nga rrjeti i mjedisit tonë, prandaj u përdor Open Images (licencë po aq e lirë, me autor për çdo foto).
 - **Ndryshime:** çdo foto është prerë sipas kutisë (bounding box) që kanë vizatuar anotuesit e Open Images, me 8% kufi, dhe zvogëluar në max 512 px.
+- **Foto të plota (2026-12-15):** për dorezat dhe prizat e trajnimit, te `publike_ctx/` është edhe e njëjta foto **pa prerje** (`oi_<id>_ctx.jpg`), që modeli të shohë objektin edhe të vogël mbi derë ose mur, si në fotot e telefonit. Ato janë gjithmonë në trajnim, në të njëjtën anë me prerjen e tyre (`source_id()` te `train_classifier.py`). Shih `results/fotot_vetjake.md`, Përditësimi 3.
 
 ## Si u zgjodhën
 1. U morën kutitë e klasave: Door handle → `door_handle`; Drawer, Chest of drawers → `drawer`; Chair, Kitchen & dining room table → `chair_table`; Cabinetry, Cupboard, Bathroom cabinet → `cabinet_door`.
