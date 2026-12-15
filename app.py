@@ -49,11 +49,14 @@ U = {
         "subtitle": "Ndihmë hap pas hapi për riparime të thjeshta në shtëpi. Prototip.",
         "menu": "Menyja", "back": "← Kthehu", "home": "🏠 Kreu",
         "home_title": "Rregulloje vetë, hap pas hapi",
+        "home_steps": [("Trego problemin", "Një foto ose një fjali, me shkrim ose me zë"),
+                       ("Përgjigju 2–4 pyetjeve", "Asistenti sqaron çka është prishur dhe a është e sigurt"),
+                       ("Ndiq hapat", "Mjetet, hapat me video dhe kontrolli pas çdo hapi")],
         "home_sub": "Përshkruaje problemin ose ngarko një foto: IA e njeh objektin, të pyet çka ka ndodhur dhe të jep hapat, mjetet dhe videot.",
-        "home_cta": "🔧 Fillo riparimin", "tile_open": "Hape →", "tabs_home": "🛋️ Shtëpia", "tile_home": "Dyer, sirtarë, karrige, parmakë… dhe udhëzues iFixit për shtëpinë",
+        "home_cta": "Fillo riparimin", "tile_open": "Hape", "tabs_home": "🛋️ Shtëpia", "tile_home": "Dyer, sirtarë, karrige, parmakë… dhe udhëzues iFixit për shtëpinë",
         "home_intro": "Riparimet e shtëpisë në një vend: objektet që i njeh IA jonë dhe udhëzuesit e iFixit për gjëra të tjera të shtëpisë.",
         "home_ours": "Objektet që i njeh asistenti ynë", "home_obj_desc": "Pyetje sqaruese → hapat, mjetet dhe videot",
-        "home_obj_btn": "Fillo →", "home_more": "Më shumë për shtëpinë (udhëzues nga iFixit)", "home_what": "Çfarë do të rregullosh?",
+        "home_obj_btn": "Fillo", "home_more": "Më shumë për shtëpinë (udhëzues nga iFixit)", "home_what": "Çfarë do të rregullosh?",
         "tile_ai": "Foto + përshkrim → pyetje → hapat e riparimit", "tile_search": "Video, foto dhe udhëzues për çdo problem",
         "tile_tech": "Telefon, laptop, konzolë, pajisje shtëpiake (iFixit)", "tile_man": "Pyet manualin e pajisjes sate",
         "tile_tips": "Truke të vogla dhe rregulla sigurie", "tile_cats": "Mobilje, brenda, jashtë, elektrike…",
@@ -62,7 +65,12 @@ U = {
         "describe": "Përshkruaje problemin dhe, nëse mundesh, ngarko një foto.",
         "photo": "Foto e objektit (opsionale)", "placeholder": "P.sh. 'Doreza e derës lëviz dhe varet poshtë'",
         "restart": "Fillo nga e para", "other": "Problem tjetër",
-        "unknown": "Nuk jam i sigurt për objektin. Cili është?", "object": "Objekti",
+        "unknown": "Nuk jam i sigurt për objektin. Cili është?",
+        "unknown_thing": "Këtë send nuk e njoh ende. Nëse është një nga këto, zgjidhe; përndryshe kërko me IA më poshtë.",
+        "photo_tip": "📸 Këshillë: fotografoje pjesën e prishur nga afër, që të zërë së paku gjysmën e fotos. Kështu e njoh më lehtë.",
+        "card_btn": "Shkarko listën e riparimit", "card_title": "Lista e riparimit", "card_problem": "Problemi",
+        "card_answers": "Përgjigjet e tua", "card_steps": "Hapat", "card_check": "Kontrollo", "card_warn": "Kujdes",
+        "card_note": "Krijuar nga AI Repair Assistant. Nëse diçka lidhet me rrymë, gaz ose ujë, thirr mjeshtrin.", "object": "Objekti",
         "tools": "Mjetet që të duhen (kliko për të parë foto):", "steps": "Hapat:", "dont": "⚠️ Mos bëj:",
         "how": "Si e njoha objektin?", "why": "Pse këta hapa? (si mendon AI)",
         "why_text": "Pyetjet diagnostikuese ({nq}, prej tyre {na_auto} të përgjigjura vetë nga teksti/foto) e çuan te skenari `{sid}`. Planner-i A* gjeti {n} hapa duke hapur {na} gjendje; BFS do të hapte {nb}. Hapat e rrezikshëm përjashtohen nga plani.",
@@ -156,6 +164,28 @@ def is_unsafe(text):
 
 def field(item, name, lang):
     return item.get(f"{name}_{lang}") or item.get(name, "")
+
+
+def repair_card(sc, plan, obj, tool_names):
+    """A plain-text list to keep on the phone or print: the problem, the answers, tools, steps with their checks."""
+    ss_ = st.session_state
+    lines = [f"{U['card_title']}: {field(sc, 'title', lang)}", f"{U['object']}: {obj['name'][lang]}",
+             f"{U['card_problem']}: {ss_.get('text', '')}", ""]
+    answers = [(q[lang], a[lang]) for q, a, _ in ss_.get("path", []) if isinstance(q, dict) and isinstance(a, dict)]
+    if answers:
+        lines += [f"{U['card_answers']}:"] + [f"- {q} {a}" for q, a in answers] + [""]
+    if tool_names:
+        lines += [f"{U['tools']}"] + [f"[ ] {t}" for t in tool_names] + [""]
+    lines.append(f"{U['card_steps']}:")
+    for i, a in enumerate(plan, 1):
+        lines.append(f"[ ] {i}. {field(a, 'label', lang)}")
+        if a.get("check_sq"):
+            lines.append(f"      {U['card_check']}: {a['check_sq']}")
+    warn = [a for a in sc["actions"] if a.get("safety_msg")]
+    if warn:
+        lines += ["", f"{U['card_warn']}:"] + [f"- {field(a, 'label', lang)}: {field(a, 'safety_msg', lang)}" for a in warn]
+    lines += ["", U["card_note"]]
+    return "\n".join(lines)
 
 
 def tools_for(plan, lang):
@@ -556,14 +586,15 @@ def back():
 
 PAGE = st.session_state.page
 ALL = PAGE == "all"  # ?page=all: every section on one page (tests, printing)
-ui_style.header("🔧 AI Repair Assistant", U["subtitle"])
+ui_style.header("AI Repair Assistant", U["subtitle"])
 MENU.markdown(f'<div class="menu-title">{U["menu"]}</div>', unsafe_allow_html=True)
 for pid, (label, _) in [("home", (U["home"], ""))] + list(PAGES.items()):
     MENU.button(label, key=f"nav_{pid}", on_click=go, args=(pid,), width="stretch",
                       type="primary" if pid == PAGE else "secondary")
 if PAGE == "home":
-    ui_style.hero(U["home_title"], U["home_sub"])
-    st.button(U["home_cta"], key="home_cta", type="primary", on_click=go, args=("ai",))
+    with st.container(key="herobox"):
+        ui_style.hero(U["home_title"], U["home_sub"], U["home_steps"])
+        st.button(U["home_cta"], key="home_cta", type="primary", on_click=go, args=("ai",))
     ui_style.divider_title(U["home_what"])
     items = list(PAGES.items())
     for row in range(0, len(items), 3):
@@ -573,9 +604,8 @@ if PAGE == "home":
                 icon, title = label.split(" ", 1)
                 ui_style.tile(pid, icon, title, desc, U["tile_open"], go, (pid,))
 elif not ALL:
-    c_back, c_crumb = st.columns([1, 5], vertical_alignment="center")
-    c_back.button(U["back"], key="back", on_click=back, width="stretch")
-    with c_crumb:
+    with st.container(key="crumbrow", horizontal=True, vertical_alignment="center", gap="medium"):
+        st.button(U["back"], key="back", on_click=back)
         ui_style.breadcrumb(U["home"], PAGES.get(PAGE, (PAGE, ""))[0])
 
 
@@ -613,6 +643,7 @@ if show("ai"):
             if manual_text.strip():
                 ss.manual.append({"kind": "text", "data": manual_text, "media_type": "text/plain", "name": "tekst"})
             photo_pred, ss.vision, ss.ai_error, ss.llm_answers = None, None, None, None
+            ss.photo_low, ss.unknown_thing = False, False
             ss.photo = (photo.getvalue(), photo.type) if photo is not None else None
             if photo is not None:
                 if AI_ON:
@@ -625,6 +656,7 @@ if show("ai"):
                 if photo_pred is None:
                     obj, conf = photo_classifier.predict(photo)
                     photo_pred = (obj, conf) if obj in OBJECTS else None
+                    ss.photo_low = conf is not None and conf < photo_classifier.MIN_CONFIDENCE
             # a socket photo is electrical by nature: its own tree sends every real electrical problem to the electrician
             unsafe = is_unsafe(text) or bool(ss.vision and ss.vision["involves_electricity_gas_or_water"]
                                              and ss.vision["object"] != SOCKET)
@@ -636,6 +668,9 @@ if show("ai"):
                 ss.agg = {"text": aggregate.normalize(text_scores) if max(text_scores.values()) > 0 else None,
                           "photo": photo_pred, "combined": dist, "used": used}
                 confident = best is not None and dist[best] >= 0.35
+                # text only, and it names something the model does not know (e.g. a towel bar): ask, do not guess
+                ss.unknown_thing = photo_pred is None and text_recognizer.names_unknown_thing(recognizer(), text)
+                confident = confident and not ss.unknown_thing
                 ss.obj = best if confident else None
                 ss.node = DIAG["objects"][best]["tree"] if confident else None
                 ss.stage = "confirm" if confident else "pick"  # the user confirms the object first
@@ -659,14 +694,16 @@ if show("ai"):
             if ss.get("photo"):
                 st.image(ss.photo[0], width=220)
             st.markdown(U["confirm_q"].format(obj=glossary.annotate(obj["name"][lang])))
+            if ss.get("photo_low"):
+                st.info(U["photo_tip"])
             agg = ss.get("agg") or {}
             if agg.get("combined"):
                 src = " + ".join(U["src_names"][x] for x in agg.get("used", []))
                 st.caption(U["confirm_conf"].format(p=agg["combined"][ss.obj], src=src))
             speak(U["confirm_say"].format(obj=obj["name"][lang]), lang, U["say"], autoplay=True)
             c1, c2 = st.columns(2)
-            choice = 0 if c1.button(U["confirm_yes"], key="confirm_yes", type="primary") else None
-            if c2.button(U["confirm_no"], key="confirm_no"):
+            choice = 0 if c1.button(U["confirm_yes"], key="confirm_yes", type="primary", width="stretch") else None
+            if c2.button(U["confirm_no"], key="confirm_no", width="stretch"):
                 choice = 1
             if choice is None:
                 choice = voice_pick("mic_confirm", [U["confirm_yes"], U["confirm_no"]], yes_no=True)
@@ -680,17 +717,20 @@ if show("ai"):
 
     elif ss.stage == "pick":
         with st.chat_message("assistant"):
-            st.write(U["unknown"])
+            st.write(U["unknown_thing"] if ss.get("unknown_thing") else U["unknown"])
+            if ss.get("photo_low"):
+                st.info(U["photo_tip"])
             names = [o["name"][lang] for o in DIAG["objects"].values()]
-            st.caption(" · ".join(glossary.annotate(n) for n in names))
             speak(U["unknown"] + " " + ", ".join(names) + "?", lang, U["say"], autoplay=True)
             picked = None
-            for i, (oid, obj) in enumerate(DIAG["objects"].items()):
-                if st.button(obj["name"][lang], key=f"pick_{oid}"):
-                    picked = i
+            with st.container(horizontal=True, gap="small", key="picklist"):  # the objects as a row of choices
+                for i, (oid, obj) in enumerate(DIAG["objects"].items()):
+                    if st.button(f"{OBJ_ICON.get(oid, '')} {obj['name'][lang]}".strip(), key=f"pick_{oid}"):
+                        picked = i
             vi = voice_pick("mic_pick", names)
             voice_feedback()
-            if st.button(U["search_ai_btn"], key="pick_search") or ss.get("general"):
+            if st.button(U["search_ai_btn"], key="pick_search",
+                         type="primary" if ss.get("unknown_thing") else "secondary") or ss.get("general"):
                 ss.general = True
                 st.info(U["general_note"])
                 show_search(ss.text)
@@ -793,8 +833,8 @@ if show("ai"):
                 ui_style.question(glossary.annotate(pq['q'][lang]))
                 speak(intro + pq["q"][lang], lang, U["say"], autoplay=True)
                 c1, c2 = st.columns(2)
-                choice = 0 if c1.button(DIAG["yes_no"][0][lang], key=f"pre_{ss.pre}_yes") else None
-                if c2.button(DIAG["yes_no"][1][lang], key=f"pre_{ss.pre}_no"):
+                choice = 0 if c1.button(DIAG["yes_no"][0][lang], key=f"pre_{ss.pre}_yes", width="stretch") else None
+                if c2.button(DIAG["yes_no"][1][lang], key=f"pre_{ss.pre}_no", width="stretch"):
                     choice = 1
                 if choice is None:
                     choice = voice_pick(f"mic_pre_{ss.pre}", [y[lang] for y in DIAG["yes_no"]], yes_no=True)
@@ -860,6 +900,9 @@ if show("ai"):
                         st.markdown(f"**{U['tools']}**")
                         ui_style.link_chips(tool_links(plan, lang))
                     labels = [field(a, "label", lang) for a in plan]
+                    st.download_button(U["card_btn"], repair_card(sc, plan, obj, tool_names), key="card_dl",
+                                       file_name=f"riparimi_{sc['id']}.txt", mime="text/plain", type="primary",
+                                       icon=":material/download:")
                     if show_steps(sc, plan, seen):
                         st.balloons()
                         st.success(U["done"])

@@ -54,6 +54,23 @@ class TfidfRecognizer:
         return (best if s[best] >= self.min_score else None), s
 
 
+def object_words() -> set[str]:
+    """Stems of the words that NAME one of our objects (doreza, sirtar, prizë, parmak...), from diagnosis.json."""
+    diag = json.loads((KB / "diagnosis.json").read_text(encoding="utf-8"))
+    return {t for o in diag["objects"].values() for t in tokens(" ".join(o["keywords"]) + " " + o["name"]["sq"])}
+
+
+def names_unknown_thing(rec: "TfidfRecognizer", text: str) -> bool:
+    """True when the text names none of our objects but has words the model has never seen.
+    Example: "mbajtësja e peshqirëve u lirua nga muri": only "muri" and "lirua" are known, and they point to the
+    socket. The scores would look sure (after normalizing) although the object itself is unknown, so the app asks.
+    A short text with only known words ("nuk mbyllet mirë") is not affected."""
+    toks = tokens(text)
+    if any(t in object_words() for t in toks):
+        return False
+    return any(t not in rec.idf for t in toks)
+
+
 def training_docs(exclude: int | None = None) -> dict[str, list[str]]:
     diag = json.loads((KB / "diagnosis.json").read_text(encoding="utf-8"))
     examples = json.loads((KB / "examples.json").read_text(encoding="utf-8"))["examples"]

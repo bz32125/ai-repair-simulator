@@ -530,3 +530,38 @@ class BackButtonTest(unittest.TestCase):
         at.button(key="back").click().run()
         self.assertEqual(at.session_state["page"], "home")
         self.assertFalse(at.exception)
+
+
+class UnknownThingTest(unittest.TestCase):
+    """A text that names something we do not know (a towel bar) must not be guessed as a known object."""
+
+    def test_recognizer_flags_unknown_thing(self):
+        rec = text_recognizer.build()
+        self.assertTrue(text_recognizer.names_unknown_thing(rec, "mbajtësja e peshqirëve u lirua nga muri"))
+        self.assertFalse(text_recognizer.names_unknown_thing(rec, "sirtari ka dalë nga shinat"))
+        self.assertFalse(text_recognizer.names_unknown_thing(rec, "doreza ra fare, u thye"))  # names our object
+        self.assertFalse(text_recognizer.names_unknown_thing(rec, "nuk mbyllet mirë"))  # only known words
+
+    def test_app_asks_instead_of_guessing(self):
+        at = all_pages_app()
+        at.chat_input[0].set_value("mbajtësja e peshqirëve u lirua nga muri").run()
+        self.assertFalse(at.exception)
+        keys = [b.key for b in at.button]
+        self.assertNotIn("confirm_yes", keys)
+        self.assertIn("pick_search", keys)
+        self.assertTrue(any(k and k.startswith("pick_") for k in keys))
+
+
+class RepairListTest(unittest.TestCase):
+    def test_steps_page_offers_the_repair_list(self):
+        at = all_pages_app()
+        at.chat_input[0].set_value("Sirtari ka dalë nga shinat").run()
+        at.button(key="confirm_yes").click().run()
+        for _ in range(12):
+            keys = [b.key for b in at.button if b.key and b.key.startswith(("pre_", "ans_", "tools_"))]
+            if not keys:
+                break
+            no = [k for k in keys if k.startswith("pre_") and k.endswith("_no")]
+            at.button(key=(no or keys)[0]).click().run()
+        self.assertFalse(at.exception)
+        self.assertEqual(len(at.get("download_button")), 1)
