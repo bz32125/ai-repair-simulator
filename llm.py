@@ -18,7 +18,7 @@ import json
 import os
 
 MODEL = "claude-opus-5-5"
-OBJECTS = ["door_handle", "cabinet_door", "chair_table", "drawer", "wall_shelf", "other"]
+OBJECTS = ["door_handle", "cabinet_door", "chair_table", "drawer", "railing", "wall_shelf", "wall_socket", "other"]
 LANG_NAME = {"sq": "Albanian"}
 
 PHOTO_SCHEMA = {
@@ -74,7 +74,7 @@ def analyze_photo(image_bytes: bytes, media_type: str, description: str, lang: s
                   api_key: str | None = None) -> dict:
     prompt = (
         "You are the vision module of a home-repair assistant. Look at the photo of a broken household object.\n"
-        f"Allowed objects: {', '.join(OBJECTS)} (chair_table = chair or table; use 'other' if none fits).\n"
+        f"Allowed objects: {', '.join(OBJECTS)} (chair_table = chair or table; railing = stair railing or glass balustrade; wall_socket = wall socket/outlet or light switch; use 'other' if none fits).\n"
         "Return: the object; your confidence 0-1; brand and model if a label, sticker or logo shows them "
         "(empty string if not visible, never guess); ocr_text = every piece of text you can read in the photo, "
         "exactly as written; damage = what looks broken, one short sentence in "

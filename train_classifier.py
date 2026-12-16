@@ -27,17 +27,28 @@ import os
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 ROOT = Path(__file__).parent
-CLASSES = ["cabinet_door", "chair_table", "door_handle", "drawer"]
+# "other" = none of our objects (bath, sink, fridge, bed…): lets the model say "this is not one of mine"
+CLASSES = ["cabinet_door", "chair_table", "door_handle", "drawer", "other", "railing", "wall_socket"]
 SIZE = 224
 SEED = 42
 
 
 def is_test(path):
-    return int(hashlib.md5(Path(path).stem.encode()).hexdigest(), 16) % 5 == 0
+    """Frozen test split for the public photos. Own photos (vetjake/) are always training data: their test
+    photos live in a separate folder (test_vetjake/), split by OBJECT so the same drawer is never on both sides."""
+    if "vetjake" in Path(path).parts:
+        return False
+    return int(hashlib.md5(source_id(path).encode()).hexdigest(), 16) % 5 == 0
+
+
+def source_id(path):
+    """The original photo a file comes from: oi_X.jpg (tight crop) and oi_X_ctx.jpg (the whole photo, with the
+    door or wall around the object) are the same photo, so they always land on the same side of every split."""
+    return Path(path).stem.removesuffix("_ctx")
 
 
 def list_photos(data_dir):
@@ -50,7 +61,7 @@ def list_photos(data_dir):
 
 
 def load_image(path):
-    im = Image.open(path).convert("RGB")
+    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")  # phone photos: honour the EXIF rotation
     im = im.resize((SIZE, SIZE), Image.BILINEAR)  # the whole photo, slightly squeezed: no part is cut off
     return np.asarray(im, dtype=np.float32)  # 0..255, MobileNetV3 in Keras rescales inside the model
 
@@ -72,6 +83,8 @@ def build_model(n_classes, weights="imagenet"):
     x = layers.RandomRotation(0.05)(x)
     x = layers.RandomZoom(0.15)(x)
     x = layers.RandomContrast(0.2)(x)
+    x = layers.RandomBrightness(0.2, value_range=(0, 255))(x)  # home photos: dim or bright rooms
+    x = layers.RandomTranslation(0.1, 0.1)(x)  # the object is not always in the centre
     x = base(x, training=False)
     x = layers.Dropout(0.3)(x)
     out = layers.Dense(n_classes, activation="softmax")(x)
@@ -127,12 +140,16 @@ def main():
               "n_train": len(train_items), "n_test": len(test_items)}
 
     if args.cv:
+        # folds by source photo, so a crop and its whole-photo version are never in train and validation at once
         rng = np.random.default_rng(SEED)
-        order = rng.permutation(len(y_tr))
-        folds = np.array_split(order, args.cv)
+        sources = sorted({source_id(p) for p, _ in train_items})
+        fold_of = {s: k % args.cv for k, s in enumerate(rng.permutation(sources))}
+        item_fold = np.array([fold_of[source_id(p)] for p, _ in train_items])
+        order = np.arange(len(y_tr))
         accs = []
-        for k, val_idx in enumerate(folds):
-            tr_idx = np.setdiff1d(order, val_idx)
+        for k in range(args.cv):
+            val_idx = order[item_fold == k]
+            tr_idx = order[item_fold != k]
             m = fit(x_tr[tr_idx], y_tr[tr_idx], args.weights, args.epochs)
             acc = evaluate(m, x_tr[val_idx], y_tr[val_idx])["accuracy"]
             accs.append(acc)

@@ -47,11 +47,43 @@ class TfidfRecognizer:
         q = self._vector(Counter(tokens(text)))
         return {obj: sum(w * vec.get(t, 0.0) for t, w in q.items()) for obj, vec in self.vectors.items()}
 
+    def contributions(self, text: str, obj: str, top: int = 4) -> list[tuple[str, float]]:
+        """The words of the text that pushed the score of obj up the most: [(word, share of the score)].
+
+        The cosine score is a sum over words (query weight x object weight), so each word's part can be read off."""
+        q = self._vector(Counter(tokens(text)))
+        parts = {t: w * self.vectors[obj].get(t, 0.0) for t, w in q.items()}
+        total = sum(parts.values())
+        if total <= 0:
+            return []
+        first = {}  # stem -> the word as the user wrote it
+        for w in re.findall(r"\w+", text.lower()):
+            first.setdefault(w.translate(NORMALIZE)[:STEM], w)
+        best = sorted((t for t in parts if parts[t] > 0), key=parts.get, reverse=True)[:top]
+        return [(first.get(t, t), parts[t] / total) for t in best]
+
     def predict(self, text: str):
         """Return (object id or None, scores)."""
         s = self.scores(text)
         best = max(s, key=s.get)
         return (best if s[best] >= self.min_score else None), s
+
+
+def object_words() -> set[str]:
+    """Stems of the words that NAME one of our objects (doreza, sirtar, prizë, parmak...), from diagnosis.json."""
+    diag = json.loads((KB / "diagnosis.json").read_text(encoding="utf-8"))
+    return {t for o in diag["objects"].values() for t in tokens(" ".join(o["keywords"]) + " " + o["name"]["sq"])}
+
+
+def names_unknown_thing(rec: "TfidfRecognizer", text: str) -> bool:
+    """True when the text names none of our objects but has words the model has never seen.
+    Example: "mbajtësja e peshqirëve u lirua nga muri": only "muri" and "lirua" are known, and they point to the
+    socket. The scores would look sure (after normalizing) although the object itself is unknown, so the app asks.
+    A short text with only known words ("nuk mbyllet mirë") is not affected."""
+    toks = tokens(text)
+    if any(t in object_words() for t in toks):
+        return False
+    return any(t not in rec.idf for t in toks)
 
 
 def training_docs(exclude: int | None = None) -> dict[str, list[str]]:

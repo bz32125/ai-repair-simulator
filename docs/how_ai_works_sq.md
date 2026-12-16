@@ -70,6 +70,13 @@ Teksti futet në të njëjtën rrjedhë si teksti i shkruar (porta e sigurisë, 
 
 **Kufizimet (thënë hapur):** të dy shërbimet e zërit kërkojnë internet; Google Web Speech është një shërbim falas jo-zyrtar dhe mund të gabojë me dialektet ose zhurmën; Ilir tingëllon i pastër për fjali të thjeshta, por ndonjëherë thekson gabim emrat e huaj të mjeteve.
 
+### Kërkimi multimedial, pyetjet e kontrollit dhe kërkimi me IA (pas prezantimit 2026-12-08)
+**Kërkimi në librarinë multimediale (`media.py`):** libraria ka video (linqe kërkimi në YouTube), foto dhe udhëzues prodhuesish (PDF), plus një hyrje për çdo hap riparimi. Pyetja e përdoruesit krahasohet me çdo hyrje me **TF-IDF + cosine similarity**, i njëjti algoritëm si te njohja e tekstit. Fjalët e zakonshme ("nuk", "punon", "si") hiqen më parë, që "lavatriçja nuk punon" të mos gjejë "dera nuk mbyllet" vetëm për fjalën "nuk".
+
+**Pyetjet e kontrollit:** pas çdo hapi, aplikacioni pyet diçka që përdoruesi e sheh me sy ose e ndjen me dorë ("A ndalon doreza së lëvizuri kur e tund lehtë?"). Nëse përgjigja është "Jo", tregon çfarë të bëjë. Riparimi quhet i mbaruar vetëm kur të gjitha kontrollet janë "Po". Kjo i jep sistemit **feedback** nga bota reale: plani i A\* supozon që çdo hap ia del; kontrolli verifikon që ia doli vërtet.
+
+**Kërkimi me IA për probleme të përgjithshme (`ai_search.py`):** libraria jonë ka vetëm 6 riparime. Kur objekti nuk njihet ose rasti nuk është në asistent, përdoruesi shtyp "Kërko me IA". Me API key, Claude përdor **web search tool**: kërkon në internet, lexon faqet dhe shkruan hapa të shkurtër në shqip, me linqet e burimeve (citations). Pa key: rezultatet e librarisë dhe linqe kërkimi (YouTube, iFixit, Google). Porta e sigurisë punon para kërkimit: për rrymë, gaz ose ujë nuk jepen hapa.
+
 ### Pse kështu dhe jo vetëm një LLM?
 - Çdo hap **shpjegohet** dhe **matet** veç e veç (98% TF-IDF, 13 vs 38 gjendje te A\*).
 - **Siguria** nuk varet nga një model që mund të gabojë.

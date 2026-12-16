@@ -1,10 +1,36 @@
 [theme]
 base = "light"
-primaryColor = "#B4602B"            # warm terracotta: buttons, links, selected tab
-backgroundColor = "#FFF6E9"         # Warm Milk / Cream
-secondaryBackgroundColor = "#F5E4CB" # sidebar, inputs, cards
-textColor = "#3B2E24"
-font = "sans serif"
+primaryColor = "#FCA311"            # orange: the 10 % accent (main button, microphone, switches)
+backgroundColor = "#F4F6F9"         # light: the 60 %
+secondaryBackgroundColor = "#EEF1F6" # inputs
+textColor = "#14213D"               # navy: the 30 %
+font = "Atkinson Hyperlegible, sans-serif"   # text: made for easy reading (static/fonts, SIL OFL)
+headingFont = "Archivo, sans-serif"           # titles: a sturdy grotesk, like the labels on tools
+baseRadius = "medium"
+
+[[theme.fontFaces]]
+family = "Atkinson Hyperlegible"
+url = "app/static/fonts/atkinson-hyperlegible-latin-400-normal.woff2"
+weight = 400
+[[theme.fontFaces]]
+family = "Atkinson Hyperlegible"
+url = "app/static/fonts/atkinson-hyperlegible-latin-700-normal.woff2"
+weight = 700
+[[theme.fontFaces]]
+family = "Archivo"
+url = "app/static/fonts/archivo-latin-600-normal.woff2"
+weight = 600
+[[theme.fontFaces]]
+family = "Archivo"
+url = "app/static/fonts/archivo-latin-700-normal.woff2"
+weight = 700
+[[theme.fontFaces]]
+family = "Archivo"
+url = "app/static/fonts/archivo-latin-800-normal.woff2"
+weight = 800
 
 [client]
 toolbarMode = "minimal"  # hide the Deploy button for users
+
+[server]
+enableStaticServing = true  # serves static/ (the two fonts) at app/static/

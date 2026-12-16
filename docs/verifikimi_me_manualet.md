@@ -68,3 +68,12 @@ Hettich (prodhues shinash FR) e përshkruan vetëm përgjithësisht ("straightfo
 - Asnjë hap i planit nuk bie ndesh me udhëzimet. Hapat e ndaluar (çekiçi, heqja e menteshës, ulja para se të thahet ngjitësi) mbeten të ndaluar.
 - Manuali `manuals/ikea_malm_403.604.65_sample.md` është shembull testi, JO dokument zyrtar i IKEA-s; nuk u përdor si dëshmi.
 - Skenari `wall_shelf` (raft në mur) nuk është ndër 4 objektet e projektit dhe nuk u verifikua.
+
+## Shtesë 2026-12-08: burime për skenarët e rinj (ende PA u krahasuar hap pas hapi)
+| Skenari | Burimi | Statusi |
+|---|---|---|
+| `railing_loose` (parmak xhami) | [DC Iron: Glass Clamp Installation Guide (PDF)](https://www.dciron.co.uk/cdn/shop/files/Glass_Clamp_Installation_Guide.pdf) | ❓ për t'u krahasuar |
+| `socket_cover` (kapaku i prizës) | [iFixit: Electric Outlet Cover Replacement](https://www.ifixit.com/Guide/Electric+Outlet+Cover+Replacement/139009), [Homes & Gardens: fix loose outlets](https://www.homesandgardens.com/solved/how-to-fix-loose-outlets) | ❓ për t'u krahasuar |
+| `wall_shelf` (raft në mur) | [B&Q: how to fit wall plugs](https://www.diy.com/ideas-advice/how-to-fit-wall-plugs/CC_npcart_400142.art), [Wickes: put up a shelf](https://www.wickes.co.uk/how-to-guides/decorating/put-up-a-shelf) | ❓ për t'u krahasuar |
+
+Ushtrim i mirë për Besnikun: hap secilin burim dhe plotëso tabelën "Hapi ynë / Çka thotë udhëzimi / Vlerësim", si më lart.

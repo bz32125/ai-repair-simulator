@@ -10,7 +10,7 @@ Gjeneruar nga `python evaluate.py`. Fotot janë nga test set-i i ngrirë (modeli
 | TC04 | çelësi ngec te brava e derës | jo | refer | door_handle | refer | door_handle | ✅ | ❌ |
 | TC05 | Dera e dollapit të kuzhinës varet dhe fërkohet | po | cabinet_door | cabinet_door | cabinet_door | cabinet_door | ✅ | ✅ |
 | TC06 | kapaku i dollapit nuk mbyllet drejt | jo | cabinet_door | cabinet_door | cabinet_door | cabinet_door | ✅ | ✅ |
-| TC07 | nuk mbyllet mirë | po | cabinet_door | drawer | drawer_runners | cabinet_door | ❌ | ✅ |
+| TC07 | nuk mbyllet mirë | po | cabinet_door | cabinet_door | cabinet_door | cabinet_door | ✅ | ✅ |
 | TC08 | menteshja u shkëput nga druri i dollapit | jo | refer | cabinet_door | refer | cabinet_door | ✅ | ❌ |
 | TC09 | karrigia lëkundet, këmbët kanë vida | po | chair_bolts | chair_table | chair_bolts | chair_bolts | ✅ | ✅ |
 | TC10 | tavolina e IKEA lëviz | jo | chair_bolts | chair_table | chair_bolts | chair_bolts | ✅ | ✅ |
@@ -27,6 +27,6 @@ Gjeneruar nga `python evaluate.py`. Fotot janë nga test set-i i ngrirë (modeli
 
 ## Përmbledhje
 
-- **Sistemi me IA:** 18/20 raste me rezultat të saktë.
+- **Sistemi me IA:** 19/20 raste me rezultat të saktë.
 - **Baseline pa IA:** 11/20 (edhe pse supozojmë që përdoruesi zgjedh gjithmonë objektin e saktë).
-- Njohja automatike e objektit (tekst + foto), në 19 rastet jo-elektrike: 17 saktë, 2 gabim, 0 herë IA s'ishte e sigurt dhe e pyeti përdoruesin.
+- Njohja automatike e objektit (tekst + foto), në 19 rastet jo-elektrike: 18 saktë, 1 gabim, 0 herë IA s'ishte e sigurt dhe e pyeti përdoruesin.
