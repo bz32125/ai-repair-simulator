@@ -565,3 +565,25 @@ class RepairListTest(unittest.TestCase):
             at.button(key=(no or keys)[0]).click().run()
         self.assertFalse(at.exception)
         self.assertEqual(len(at.get("download_button")), 1)
+
+
+class ExplainTest(unittest.TestCase):
+    def test_word_contributions_name_the_object_word(self):
+        import text_recognizer
+        rec = text_recognizer.build()
+        words = rec.contributions("sirtari nuk mbyllet, del jashte shinave", "drawer")
+        self.assertEqual(words[0][0], "sirtari")
+        self.assertAlmostEqual(sum(s for _, s in rec.contributions("sirtari del", "drawer", top=99)), 1.0, places=6)
+
+    def test_gradcam_map_is_7x7_between_0_and_1(self):
+        import photo_classifier
+        if not photo_classifier.available():
+            self.skipTest("no model")
+        import json
+        import numpy as np
+        import explain
+        classes = json.loads(photo_classifier.CLASSES.read_text())
+        model = photo_classifier._load(len(classes))
+        cam = explain.heatmap(model, np.full((224, 224, 3), 128, dtype=np.float32), 0)
+        self.assertEqual(cam.shape, (7, 7))
+        self.assertTrue(0 <= cam.min() and cam.max() <= 1)

@@ -34,6 +34,7 @@ import ifixit
 import llm
 import manuals
 import media
+import explain
 import photo_classifier
 import planner
 import text_recognizer
@@ -104,6 +105,11 @@ U = {
         "confirm_q": "E njoha objektin: **{obj}**. A është ky?", "confirm_conf": "Sa i sigurt jam: {p:.0%} (nga {src})",
         "confirm_yes": "✅ Po, është ky", "confirm_no": "❌ Jo, është tjetër", "confirm_say": "E njoha: {obj}. A është ky objekti?",
         "src_names": {"text": "teksti", "photo": "foto"},
+        "why_title": "🔍 Pse mendova kështu?",
+        "why_photo": "**Ku shikova në foto.** Pjesët me të kuqe ndikuan më shumë që ta njoh si *{obj}* (Grad-CAM).",
+        "why_words": "**Fjalët që ndihmuan:**",
+        "why_shares": "**Sa ndikoi secili burim:** foto {p:.0%}, teksti {t:.0%}.",
+        "why_none": "Në tekst nuk gjeta fjalë që lidhen me këtë objekt; vendosi fotoja.",
         "prechecks": "✅ Para se të fillosh, kontrollo:", "check": "Kontroll", "check_ok": "Mirë, vazhdo me hapin tjetër.",
         "check_wait": "Përgjigju pyetjes së kontrollit që hapi të llogaritet i kryer.",
         "media_title": "📎 Më shumë: foto shembull, burimet, video të tjera", "videos": "🎬 Video për këtë riparim",
@@ -164,6 +170,36 @@ def is_unsafe(text):
 
 def field(item, name, lang):
     return item.get(f"{name}_{lang}") or item.get(name, "")
+
+
+def why_box(obj):
+    """Explain the recognition to the user: where the photo model looked and which words counted."""
+    agg = ss.get("agg") or {}
+    with st.expander(U["why_title"]):
+        if ss.get("photo") and photo_classifier.available():
+            key = ("why_png", ss.obj)
+            if ss.get("why_key") != key:
+                try:
+                    ss.why_png = explain.explain_photo(ss.photo[0], ss.obj)
+                except Exception:  # noqa: BLE001 - the explanation is optional
+                    ss.why_png = None
+                ss.why_key = key
+            if ss.get("why_png"):
+                st.markdown(U["why_photo"].format(obj=obj["name"][lang]))
+                st.image(ss.why_png, width=320)
+        words = recognizer().contributions(ss.text, ss.obj)
+        if words:
+            st.markdown(U["why_words"])
+            for w, share in words:
+                st.progress(min(share, 1.0), text=f"{w} · {share:.0%}")
+        elif ss.get("photo"):
+            st.caption(U["why_none"])
+        used = agg.get("used", [])
+        if "photo" in used and "text" in used:
+            p = 0.6 * (agg["photo"][1] if agg["photo"][0] == ss.obj else (1 - agg["photo"][1]) / (len(OBJECTS) - 1))
+            t = 0.4 * (agg["text"] or {}).get(ss.obj, 0)
+            if p + t > 0:
+                st.markdown(U["why_shares"].format(p=p / (p + t), t=t / (p + t)))
 
 
 def repair_card(sc, plan, obj, tool_names):
@@ -700,6 +736,7 @@ if show("ai"):
             if agg.get("combined"):
                 src = " + ".join(U["src_names"][x] for x in agg.get("used", []))
                 st.caption(U["confirm_conf"].format(p=agg["combined"][ss.obj], src=src))
+            why_box(obj)
             speak(U["confirm_say"].format(obj=obj["name"][lang]), lang, U["say"], autoplay=True)
             c1, c2 = st.columns(2)
             choice = 0 if c1.button(U["confirm_yes"], key="confirm_yes", type="primary", width="stretch") else None

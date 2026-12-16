@@ -47,6 +47,21 @@ class TfidfRecognizer:
         q = self._vector(Counter(tokens(text)))
         return {obj: sum(w * vec.get(t, 0.0) for t, w in q.items()) for obj, vec in self.vectors.items()}
 
+    def contributions(self, text: str, obj: str, top: int = 4) -> list[tuple[str, float]]:
+        """The words of the text that pushed the score of obj up the most: [(word, share of the score)].
+
+        The cosine score is a sum over words (query weight x object weight), so each word's part can be read off."""
+        q = self._vector(Counter(tokens(text)))
+        parts = {t: w * self.vectors[obj].get(t, 0.0) for t, w in q.items()}
+        total = sum(parts.values())
+        if total <= 0:
+            return []
+        first = {}  # stem -> the word as the user wrote it
+        for w in re.findall(r"\w+", text.lower()):
+            first.setdefault(w.translate(NORMALIZE)[:STEM], w)
+        best = sorted((t for t in parts if parts[t] > 0), key=parts.get, reverse=True)[:top]
+        return [(first.get(t, t), parts[t] / total) for t in best]
+
     def predict(self, text: str):
         """Return (object id or None, scores)."""
         s = self.scores(text)
