@@ -55,14 +55,28 @@ def parse_results(data) -> list[dict]:
 FILLER = {"the", "a", "an", "is", "are", "my", "of", "in", "on", "to", "how", "do", "does", "i", "it", "its",
           "and", "or", "with", "from", "not", "doesn't", "won't", "can't", "fix", "repair", "replace", "replacement",
           "broken", "dripping", "leaking", "leaky", "leaks", "drips", "loose", "stuck", "working", "work", "what",
-          "why", "when", "for", "this", "that", "there", "has", "have", "be", "will", "at", "out", "up"}
+          "why", "when", "for", "this", "that", "there", "has", "have", "be", "will", "at", "out", "up",
+          "came", "come", "comes", "fell", "off", "got", "get", "very", "anymore"}
+
+
+def key_words(query_en: str) -> list[str]:
+    words = [w.strip(".,!?;:()\"'").lower() for w in query_en.split()]
+    return [w for w in words if w and w not in FILLER]
+
+
+def relevant(guide: dict, query_en: str) -> bool:
+    """iFixit's search sometimes returns guides that share no word with the question
+    (e.g. "towel rack came loose from the wall" -> "Wipe Samsung Galaxy S4 data").
+    Keep a guide only if its title or summary contains at least one key word (first 4 letters,
+    so "towels" matches "towel")."""
+    text = (guide.get("title", "") + " " + guide.get("summary", "")).lower()
+    return any(w[:4] in text for w in key_words(query_en) if len(w) > 2)
 
 
 def queries(query_en: str) -> list[str]:
     """From the full sentence down to its key words, e.g. "The sink faucet is dripping" ->
     ["The sink faucet is dripping", "sink faucet", "faucet", "sink"] (longest words first)."""
-    words = [w.strip(".,!?;:()\"'").lower() for w in query_en.split()]
-    key = [w for w in words if w and w not in FILLER]
+    key = key_words(query_en)
     out = [query_en.strip()]
     if key:
         out.append(" ".join(key))
@@ -75,7 +89,8 @@ def search_guides(query_en: str, limit: int = 4, max_calls: int = 4) -> list[dic
     Returns [] when offline or when iFixit has nothing."""
     for q in queries(query_en)[:max_calls]:
         try:
-            found = parse_results(_get(f"/search/{quote(q)}?filter=guide&limit={limit}"))[:limit]
+            found = [g for g in parse_results(_get(f"/search/{quote(q)}?filter=guide&limit={limit + 2}"))
+                     if relevant(g, query_en)][:limit]
         except Exception:  # noqa: BLE001 - offline, blocked, rate-limited: the search links still work
             return []
         if found:

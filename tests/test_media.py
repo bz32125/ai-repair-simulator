@@ -285,3 +285,11 @@ class IfixitShorterQueriesTest(unittest.TestCase):
         with mock.patch.object(ifixit, "_get", side_effect=get):
             self.assertEqual(len(ifixit.search_guides("The sink faucet is dripping")), 1)
         self.assertEqual(len(calls), 3)
+
+
+class IfixitRelevanceTest(unittest.TestCase):
+    def test_unrelated_guides_are_dropped(self):
+        import ifixit
+        q = "the towel rack came loose from the wall"
+        self.assertTrue(ifixit.relevant({"title": "Towel Bar Replacement"}, q))
+        self.assertFalse(ifixit.relevant({"title": "How to Wipe Samsung Galaxy S4 Data / Factory Reset"}, q))
