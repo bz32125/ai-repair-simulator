@@ -281,7 +281,9 @@ class IfixitShorterQueriesTest(unittest.TestCase):
 
         def get(path, timeout=5):
             calls.append(path)
-            return IfixitTest.SAMPLE if "/search/faucet?" in path else {"results": []}
+            faucet = {"results": [{"dataType": "guide", "guideid": 2, "title": "Faucet Cartridge Replacement",
+                                   "url": "https://www.ifixit.com/Guide/y/2"}]}
+            return faucet if "/search/faucet?" in path else {"results": []}
         with mock.patch.object(ifixit, "_get", side_effect=get):
             self.assertEqual(len(ifixit.search_guides("The sink faucet is dripping")), 1)
         self.assertEqual(len(calls), 3)
