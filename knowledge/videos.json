@@ -96,6 +96,18 @@
         "title": "How To Use A Non-Contact Voltage Tester",
         "action": "test_dead"
       }
+    ],
+    "office_chair": [
+      {
+        "id": "xc-ZFo0SneU",
+        "title": "How to Remove and Replace a Chair Cylinder",
+        "action": "press_seat"
+      },
+      {
+        "id": "P-P4j0_MLBw",
+        "title": "How to Fix a Sinking Office Chair",
+        "action": "test_office_chair"
+      }
     ]
   }
 }

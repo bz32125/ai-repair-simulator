@@ -1328,6 +1328,143 @@
         "https://www.ifixit.com/Guide/Electric+Outlet+Cover+Replacement/139009",
         "https://www.homesandgardens.com/solved/how-to-fix-loose-outlets"
       ]
+    },
+    {
+      "id": "office_chair",
+      "category": "furniture",
+      "title": "Put an office chair seat back on its gas cylinder",
+      "title_sq": "Rivendos ndenjësen e karriges së zyrës mbi cilindrin e gazit",
+      "description": "Office chair whose seat came off the gas cylinder (or a caster fell out). The cylinder has no screws: it holds by a friction (taper) fit.",
+      "description_sq": "Karrige zyre ku ndenjësja doli nga cilindri i gazit (ose ra një rrotë). Cilindri nuk ka vida: mbahet me fërkim, si tapë konike.",
+      "initial": [
+        "seat_off",
+        "parts_unchecked"
+      ],
+      "goal": [
+        "seat_on",
+        "chair_tested"
+      ],
+      "actions": [
+        {
+          "id": "inspect_parts",
+          "label": "Check the base, the cylinder and the casters for cracks or oil leaks",
+          "label_sq": "Kontrollo bazën, cilindrin dhe rrotat: asnjë krah i çarë, cilindri pa rrjedhje vaji",
+          "pre": [
+            "parts_unchecked"
+          ],
+          "add": [
+            "parts_ok"
+          ],
+          "del": [
+            "parts_unchecked"
+          ],
+          "check_sq": "A janë baza dhe cilindri pa çarje dhe pa vaj?",
+          "check_fail_sq": "Krahu i bazës i çarë ose cilindri që rrjedh nuk riparohen: ndërroje pjesën (shitet veç).",
+          "media_q": "office chair base cylinder inspection"
+        },
+        {
+          "id": "seat_caster",
+          "label": "Push any loose caster back into its hole until it clicks",
+          "label_sq": "Nëse ka rënë ndonjë rrotë, shtyje fort në vrimën e krahut derisa të bëjë “klik”",
+          "pre": [
+            "parts_ok"
+          ],
+          "add": [
+            "casters_on"
+          ],
+          "del": [],
+          "check_sq": "A rri çdo rrotë në vend kur e tërheq lehtë?",
+          "check_fail_sq": "Nëse rrota bie përsëri, unaza metalike e kunjit është lakuar: duhet rrotë e re.",
+          "media_q": "office chair caster wheel push back in"
+        },
+        {
+          "id": "clean_taper",
+          "label": "Wipe the top of the cylinder and the hole under the seat",
+          "label_sq": "Fshiji me leckë të thatë majën e cilindrit dhe vrimën poshtë ndenjëses (mekanizmi)",
+          "pre": [
+            "parts_ok"
+          ],
+          "add": [
+            "taper_clean"
+          ],
+          "del": [],
+          "source": "iFixit Office Chair Gas Cylinder Replacement: cylinder and mechanism are joined by a friction fit",
+          "check_sq": "A janë maja e cilindrit dhe vrima pa pluhur e yndyrë?",
+          "check_fail_sq": "Pastroji përsëri: yndyra e bën konin të rrëshqasë.",
+          "media_q": "office chair seat fell off cylinder fix"
+        },
+        {
+          "id": "place_seat",
+          "label": "Set the seat's hole straight onto the top of the cylinder",
+          "label_sq": "Kthe ndenjësen drejt dhe vendose vrimën e mekanizmit drejt mbi majën e cilindrit, jo pjerrtas",
+          "pre": [
+            "taper_clean",
+            "casters_on",
+            "seat_off"
+          ],
+          "add": [
+            "seat_placed"
+          ],
+          "del": [
+            "seat_off"
+          ],
+          "check_sq": "A hyri maja e cilindrit drejt në vrimë?",
+          "check_fail_sq": "Ngrije ndenjësen dhe provo përsëri derisa të ulet drejt pa forcë.",
+          "media_q": "reattach office chair seat to gas cylinder"
+        },
+        {
+          "id": "press_seat",
+          "label": "Sit down in the middle with your full weight to lock the taper",
+          "label_sq": "Ulu me gjithë peshën në mes të ndenjëses (ose shtyje fort me duar) që koni të shtrëngohet",
+          "pre": [
+            "seat_placed"
+          ],
+          "add": [
+            "seat_on"
+          ],
+          "del": [
+            "seat_placed"
+          ],
+          "source": "iFixit Office Chair Gas Cylinder Replacement: set the seat on the cylinder and sit on it to seat the fit",
+          "check_sq": "Kur e ngre karrigen nga ndenjësja, a ngrihet edhe baza bashkë me të?",
+          "check_fail_sq": "Jepi 2–3 goditje të lehta me çekiç gome mbi ndenjëse. Nëse del përsëri, vrima e mekanizmit është çarë: ndërro mekanizmin.",
+          "media_q": "office chair seat taper fit sit to lock"
+        },
+        {
+          "id": "open_cylinder",
+          "label": "Open or heat the gas cylinder to fix it",
+          "label_sq": "Hape ose ngroh cilindrin e gazit për ta rregulluar",
+          "pre": [],
+          "add": [],
+          "del": [],
+          "safety": [
+            "__never__"
+          ],
+          "safety_msg": "The cylinder is under pressure: opening, heating or drilling it can make it burst.",
+          "safety_msg_sq": "Cilindri është nën presion: hapja, ngrohja ose shpimi mund ta bëjë të shpërthejë. Nëse rrjedh ose karrigia ulet vetë, ndërroje të tërin."
+        },
+        {
+          "id": "test_office_chair",
+          "label": "Test it: lever up and down, swivel, roll",
+          "label_sq": "Provoje: ngrije dhe ule me levë, rrotulloje dhe lëvize mbi rrota",
+          "pre": [
+            "seat_on"
+          ],
+          "add": [
+            "chair_tested"
+          ],
+          "del": [],
+          "check_sq": "A ngrihet dhe ulet me levë, pa u ulur vetë kur rri ulur?",
+          "check_fail_sq": "Nëse ulet vetë me kohë, cilindri i gazit është lodhur: duhet cilindër i ri (masa standarde).",
+          "media_q": "office chair test height lever"
+        }
+      ],
+      "sources": [
+        "https://www.ifixit.com/Guide/Office+Chair+Gas+Cylinder+Replacement/137787"
+      ],
+      "prechecks_sq": [
+        "A ke hapësirë për ta kthyer karrigen dhe për ta ngritur ndenjësen?"
+      ]
     }
   ]
 }

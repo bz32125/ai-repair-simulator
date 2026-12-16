@@ -129,7 +129,10 @@
         "table",
         "stol",
         "masa",
-        "masë"
+        "masë",
+        "zyr",
+        "rrot",
+        "cilind"
       ],
       "tree": {
         "q": {
@@ -160,6 +163,14 @@
               "refer": {
                 "sq": "Këmba e thyer duhet ndërruar ose riparuar nga një zdrukthëtar."
               }
+            }
+          },
+          {
+            "text": {
+              "sq": "Karrige zyre me rrota: doli ndenjësja ose rrota"
+            },
+            "next": {
+              "scenario": "office_chair"
             }
           }
         ]

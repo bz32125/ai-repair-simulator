@@ -140,6 +140,16 @@
       "object": "wall_socket",
       "lang": "sq",
       "text": "priza në kuzhinë ka kapakun të shtrembër"
+    },
+    {
+      "object": "chair_table",
+      "lang": "sq",
+      "text": "karrigia e zyrës u nda nga baza me rrota"
+    },
+    {
+      "object": "chair_table",
+      "lang": "sq",
+      "text": "i doli këmba karriges së zyrës, cilindri mbeti në bazë"
     }
   ]
 }

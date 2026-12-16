@@ -587,3 +587,14 @@ class ExplainTest(unittest.TestCase):
         cam = explain.heatmap(model, np.full((224, 224, 3), 128, dtype=np.float32), 0)
         self.assertEqual(cam.shape, (7, 7))
         self.assertTrue(0 <= cam.min() and cam.max() <= 1)
+
+
+class OfficeChairTest(unittest.TestCase):
+    def test_office_chair_plan_reaches_goal_and_never_opens_cylinder(self):
+        import planner
+        sc = planner.load_scenarios()["office_chair"]
+        plan = planner.astar(sc)[0]
+        ids = [a["id"] for a in plan]
+        self.assertEqual(ids[-1], "test_office_chair")
+        self.assertNotIn("open_cylinder", ids)
+        self.assertLess(ids.index("clean_taper"), ids.index("press_seat"))
