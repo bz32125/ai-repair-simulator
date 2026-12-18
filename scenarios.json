@@ -1056,7 +1056,205 @@
         "https://static.wrenkitchens.com/pdf/assembly_guides/drawer_removal_guide.pdf"
       ],
       "prechecks_sq": [
-        "A e di nëse shinat kanë rrota apo janë shina me sfera (teleskopike)?"
+        "A u kujdese që shinat janë me rrota plastike (jo me sfera)?"
+      ]
+    },
+    {
+      "id": "drawer_ballbearing",
+      "category": "furniture",
+      "title": "Put a drawer with ball-bearing slides back on track",
+      "title_sq": "Ktheje në vend sirtarin me shina me sfera",
+      "description": "A drawer with telescopic ball-bearing slides (a small plastic release lever on each side) has come off its track.",
+      "description_sq": "Sirtari me shina metalike teleskopike me sfera (një levë e vogël plastike në çdo anë) ka dalë nga shinat.",
+      "initial": [
+        "drawer_off_track",
+        "drawer_in",
+        "drawer_full"
+      ],
+      "goal": [
+        "drawer_on_track",
+        "drawer_in",
+        "drawer_tested",
+        "drawer_full"
+      ],
+      "sources": [
+        "https://cdn.shopify.com/s/files/1/0692/2154/8145/files/310141.pdf",
+        "https://www.hunker.com/12002646/how-to-remove-a-drawer-with-metal-slides/"
+      ],
+      "prechecks_sq": [
+        "A janë shinat metalike të drejta, pa u lakuar?"
+      ],
+      "actions": [
+        {
+          "id": "empty_drawer",
+          "label": "Empty the drawer",
+          "label_sq": "Zbraze sirtarin",
+          "pre": [
+            "drawer_full",
+            "drawer_in"
+          ],
+          "add": [
+            "drawer_empty"
+          ],
+          "del": [
+            "drawer_full"
+          ],
+          "check_sq": "A është sirtari bosh?",
+          "check_fail_sq": "Nxirri të gjitha sendet; sirtari i rëndë i shtrembëron shinat kur e nxjerr.",
+          "media_q": "remove drawer ball bearing slides"
+        },
+        {
+          "id": "open_fully",
+          "label": "Pull the drawer out as far as it goes",
+          "label_sq": "Tërhiqe sirtarin jashtë deri sa të ndalet",
+          "pre": [
+            "drawer_in"
+          ],
+          "add": [
+            "drawer_extended"
+          ],
+          "del": [],
+          "check_sq": "A i sheh tani levat e vogla plastike në të dyja anët?",
+          "check_fail_sq": "Ndriçoje me telefon anash shinës, afër mesit të sirtarit.",
+          "media_q": "drawer slide release lever location"
+        },
+        {
+          "id": "press_levers",
+          "label": "Press the release lever on both sides at the same time (often one up, one down)",
+          "label_sq": "Shtyp levën e lirimit në të dyja anët njëkohësisht (shpesh njëra lart, tjetra poshtë)",
+          "pre": [
+            "drawer_extended"
+          ],
+          "add": [
+            "levers_released"
+          ],
+          "del": [],
+          "check_sq": "A lëvizin të dyja levat kur i shtyp?",
+          "check_fail_sq": "Provo drejtimin tjetër: disa leva shtypen lart, të tjera poshtë.",
+          "media_q": "press drawer slide release levers"
+        },
+        {
+          "id": "pull_out",
+          "label": "Keep the levers pressed and pull the drawer out",
+          "label_sq": "Mbaji levat të shtypura dhe nxirre sirtarin",
+          "pre": [
+            "levers_released",
+            "drawer_in"
+          ],
+          "add": [
+            "drawer_out"
+          ],
+          "del": [
+            "drawer_in",
+            "levers_released"
+          ],
+          "safety": [
+            "drawer_empty"
+          ],
+          "safety_msg": "A full drawer is heavy: it bends the slides and can fall on your feet.",
+          "safety_msg_sq": "Sirtari plot është i rëndë: i shtrembëron shinat dhe mund të bjerë mbi këmbë.",
+          "check_sq": "A doli sirtari pa forcë?",
+          "check_fail_sq": "Mos e tërhiq me forcë: shtypi përsëri të dyja levat njëkohësisht.",
+          "media_q": "remove drawer ball bearing slides lever"
+        },
+        {
+          "id": "yank_out",
+          "label": "Pull the drawer out hard without the levers",
+          "label_sq": "Tërhiqe sirtarin me forcë pa i shtypur levat",
+          "pre": [
+            "drawer_in"
+          ],
+          "add": [],
+          "del": [],
+          "safety": [
+            "__never__"
+          ],
+          "safety_msg": "Without the levers the slide bends and the balls fall out.",
+          "safety_msg_sq": "Pa levat shina shtrembërohet dhe sferat bien jashtë."
+        },
+        {
+          "id": "retainer_front",
+          "label": "In the cabinet, push the inner rail in and slide the ball cage to the front",
+          "label_sq": "Brenda dollapit shtyje shinën e brendshme mbrapa dhe sille kafazin e sferave përpara",
+          "pre": [
+            "drawer_out"
+          ],
+          "add": [
+            "retainer_front"
+          ],
+          "del": [],
+          "check_sq": "A është kafazi i sferave në pjesën e përparme të shinës, në të dyja anët?",
+          "check_fail_sq": "Shtyje kafazin me gisht drejt jush; nëse nuk lëviz, shina është lakuar dhe duhet ndërruar.",
+          "media_q": "drawer slide ball retainer move to front"
+        },
+        {
+          "id": "align_rails",
+          "label": "Line up the rails on the drawer with the rails in the cabinet on both sides",
+          "label_sq": "Vendosi shinat e sirtarit drejt shinave të dollapit në të dyja anët",
+          "pre": [
+            "drawer_out",
+            "retainer_front",
+            "drawer_off_track"
+          ],
+          "add": [
+            "drawer_on_track"
+          ],
+          "del": [
+            "drawer_off_track"
+          ],
+          "check_sq": "A hynë të dyja shinat e sirtarit në shinat e dollapit njëkohësisht?",
+          "check_fail_sq": "Mbaje sirtarin drejt (jo pjerrët) dhe fut fillimisht majat e të dyja shinave.",
+          "media_q": "reinstall drawer ball bearing slides"
+        },
+        {
+          "id": "push_closed",
+          "label": "Push the drawer straight in until it is fully closed",
+          "label_sq": "Shtyje sirtarin drejt brenda deri sa të mbyllet plotësisht",
+          "pre": [
+            "drawer_out",
+            "drawer_on_track"
+          ],
+          "add": [
+            "drawer_in"
+          ],
+          "del": [
+            "drawer_out"
+          ],
+          "check_sq": "A u mbyll sirtari plotësisht (shpesh me një klik)?",
+          "check_fail_sq": "Nxirre përsëri dhe kontrollo që kafazi i sferave është përpara në të dyja anët.",
+          "media_q": "drawer slide click into place"
+        },
+        {
+          "id": "test_drawer",
+          "label": "Open and close it fully a few times",
+          "label_sq": "Hape dhe mbylle plotësisht disa herë",
+          "pre": [
+            "drawer_in",
+            "drawer_on_track"
+          ],
+          "add": [
+            "drawer_tested"
+          ],
+          "del": [],
+          "check_sq": "A rrëshqet sirtari lehtë deri në fund, pa kërcitje?",
+          "check_fail_sq": "Nëse kërcet, një sferë ka rënë ose shina është lakuar: shina ndërrohet në çift, me të njëjtën gjatësi.",
+          "media_q": "drawer slide test smooth"
+        },
+        {
+          "id": "refill",
+          "label": "Put the contents back",
+          "label_sq": "Ktheji sendet brenda",
+          "pre": [
+            "drawer_tested",
+            "drawer_empty"
+          ],
+          "add": [
+            "drawer_full"
+          ],
+          "del": [
+            "drawer_empty"
+          ]
+        }
       ]
     },
     {
@@ -1184,7 +1382,8 @@
       ],
       "prechecks_sq": [
         "A e ke mbyllur shkallën që të mos kalojë njeri ndërsa punon?",
-        "A ke dikë që të ndihmon ta mbajë xhamin?"
+        "A ke dikë që të ndihmon ta mbajë xhamin?",
+        "A lëviz vetëm kapësja ose mbajtësja me vida, jo e gjithë shtylla nga baza? (Shtylla, ballkoni ose ankorimi në beton = vetëm profesionisti.)"
       ],
       "sources": [
         "https://www.dciron.co.uk/cdn/shop/files/Glass_Clamp_Installation_Guide.pdf"

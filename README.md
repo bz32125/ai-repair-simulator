@@ -77,9 +77,10 @@ Voice needs internet (both speech services are online) and microphone permission
 
 ## Scope
 - Objects the photo classifier knows (7 classes, `models/classes.json`): cabinet door, chair/table, door handle, drawer, glass railing, wall socket, and "other" (anything else, so the assistant asks instead of guessing)
-- Repair plans (9 scenarios): door handle, cabinet door, chair/table with bolts, glued wooden chair, office chair, drawer off its runners, glass railing clamps, wall-socket cover screw, wall shelf (reached by text only)
+- Repair plans (10 scenarios): door handle (lever on rose), cabinet door (concealed hinges), chair/table with bolts, glued wooden chair, office chair, drawer off roller runners, drawer off ball-bearing slides, glass railing clamps, wall-socket cover screw, wall shelf (reached by text only)
 - Sections: Assistant, Tips & Tricks, Categories, Tools glossary (Albanian name + Macedonian name in brackets + English)
 - **Technology tab:** phones, laptops, consoles, appliances… step-by-step guides live from the iFixit API (category → product → guide), translated into the user's language, shown with iFixit credit and CC BY-NC-SA 3.0. iFixit is a data source; the project's own AI methods are unchanged
+- "Which one do you have?" questions with pictures (`static/pick/`, own drawings): handle type, hinge type, runner type, what part of the railing moves. Types the assistant cannot repair get advice instead of the wrong steps. Railings: only the clamp screws are DIY; a loose post, a balcony or anything anchored in concrete goes to a professional
 - Electrical, gas and electronics repairs are **out of scope**: the assistant gives safety information only. One exception: tightening the **cover-plate screw** of a wall socket, with the breaker off and checked with a tester (scenario `socket_cover`); sparks, burning smell, a loose socket body or no power always go to an electrician
   and tells the user to call a professional
 
@@ -112,5 +113,5 @@ streamlit run baseline_app.py          # the no-AI baseline (pick object -> fixe
 - `knowledge/evidence.json`, `evidence.py` — the source behind every step of every plan (where in the source + a short quote), or the reason it is our own addition; `python evidence.py` prints the coverage
 - `PEAS.md`, `DECISIONS.md`, `ROADMAP.md` — specification, decision log, plan
 
-Every step of every plan is checked against a source or marked as our own addition: **39 of 64 plan steps are backed by a source** (4 of them partly), 25 are our own additions, each with its reason (`python evidence.py`). The user sees the source under each step.
+Every step of every plan is checked against a source or marked as our own addition: **45 of 73 plan steps are backed by a source** (5 of them partly), 28 are our own additions, each with its reason (`python evidence.py`). The user sees the source under each step.
 AI assistance is documented in the AI Use Log (`docs/AI_USE_LOG.md`).

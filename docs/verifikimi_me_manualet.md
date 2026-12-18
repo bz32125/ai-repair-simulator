@@ -1,6 +1,6 @@
 # Verifikimi i hapave me udhëzimet e prodhuesve
 
-Data: 2026-12-02, plotësuar 2026-12-18. **Tani tabelat jetojnë te `knowledge/evidence.json`**: aplikacioni e lexon atë dhe ia tregon përdoruesit burimin poshtë çdo hapi; `python evidence.py` jep mbulimin (39 nga 64 hapa të planit kanë burim). Për çdo skenar, hapat e planit A* u krahasuan me një udhëzim të publikuar.
+Data: 2026-12-02, plotësuar 2026-12-18. **Tani tabelat jetojnë te `knowledge/evidence.json`**: aplikacioni e lexon atë dhe ia tregon përdoruesit burimin poshtë çdo hapi; `python evidence.py` jep mbulimin (45 nga 73 hapa të planit kanë burim). Për çdo skenar, hapat e planit A* u krahasuan me një udhëzim të publikuar.
 Shënim i sinqertë: nuk gjetëm udhëzim prodhuesi për çdo hap. Ku burimi është shitës (retailer)
 ose ku hapi s'përmendet fare, e themi qartë. Faqet u lexuan më 2026-12-02.
 
@@ -112,8 +112,22 @@ Burime: [Wickes – Put up a shelf](https://www.wickes.co.uk/how-to-guides/decor
 | Vendos raftin | Wickes 7: "Place your shelf onto the brackets" | ✅ |
 | Kontrollo me nivelë | Wickes 7: "final check with the spirit level to make sure your shelf lays flat" | ✅ |
 
+## 9. Sirtari me shina me sfera (`drawer_ballbearing`), i ri 2026-12-18
+Burime: [KV 8417 Self-Close Drawer Slides (PDF)](https://cdn.shopify.com/s/files/1/0692/2154/8145/files/310141.pdf) (prodhues shinash);
+[Hunker – How to remove a drawer with metal slides](https://www.hunker.com/12002646/how-to-remove-a-drawer-with-metal-slides/).
+
+| Hapi ynë | Çka thotë burimi | Vlerësim |
+|---|---|---|
+| Tërhiqe deri sa të ndalet | Hunker: "Search for a lever or push tab on the movable slide" | ⚠️ pjesërisht |
+| Shtyp levat në të dyja anët | KV: "Separate the slide members by depressing the disconnect lever." | ✅ ("njëra lart, tjetra poshtë" është vëzhgim yni) |
+| Zbraze sirtarin | KV: "Remove the contents from the drawer and remove it from the cabinet." | ✅ |
+| Mbaji levat dhe nxirre | Hunker: "raise the levers while pulling the drawer from the cabinet" | ✅ |
+| Kafazi i sferave përpara | KV: "Move the ball retainer to the front of the cabinet member." | ✅ |
+| Vendosi shinat drejt | S'e përshkruajnë | ❓ shtesë e jona |
+| Shtyje deri sa të mbyllet | KV: "carefully pushing the drawer until it is closed." | ✅ |
+
 ## Mbulimi (2026-12-18)
-39 nga 64 hapa të planit kanë burim (4 pjesërisht), 25 janë shtesa tonat. Skenari më i dobët është `chair_glue` (2/9): hapat e ngjitjes janë praktikë zdrukthtarie pa burim prodhuesi.
+45 nga 73 hapa të planit kanë burim (5 pjesërisht), 28 janë shtesa tonat. Skenari më i dobët është `chair_glue` (2/9): hapat e ngjitjes janë praktikë zdrukthtarie pa burim prodhuesi.
 
 ## Historiku: burimet e shtuara më 2026-12-08 (tani të verifikuara, shih 6–8)
 | Skenari | Burimi | Statusi |

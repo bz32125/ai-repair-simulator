@@ -110,6 +110,24 @@
    "tier": "link_only",
    "licence": "© Wickes – vetëm link + citim i shkurtër",
    "read": "2026-12-18"
+  },
+  "kv_8417": {
+   "title": "KV 8417 Self-Close Drawer Slides – installation sheet (PDF)",
+   "url": "https://cdn.shopify.com/s/files/1/0692/2154/8145/files/310141.pdf",
+   "publisher": "KV / Knape & Vogt (prodhues shinash)",
+   "kind": "manufacturer",
+   "tier": "link_only",
+   "licence": "© Knape & Vogt – vetëm link + citim i shkurtër",
+   "read": "2026-12-18"
+  },
+  "hunker_metal_slides": {
+   "title": "Hunker – How to remove a drawer with metal slides",
+   "url": "https://www.hunker.com/12002646/how-to-remove-a-drawer-with-metal-slides/",
+   "publisher": "Hunker (Kenneth Crawford)",
+   "kind": "expert_article",
+   "tier": "link_only",
+   "licence": "© Hunker – vetëm link + citim i shkurtër",
+   "read": "2026-12-18"
   }
  },
  "steps": {
@@ -469,6 +487,59 @@
    "test_office_chair": {
     "own": true,
     "why": "Provë përfundimtare: shtesë e jona."
+   }
+  },
+  "drawer_ballbearing": {
+   "open_fully": {
+    "source": "hunker_metal_slides",
+    "where": "Removal",
+    "match": "partial",
+    "quote": "Search for a lever or push tab on the movable slide",
+    "note": "Burimi thotë të kërkosh levën; 'deri sa të ndalet' është e jona."
+   },
+   "press_levers": {
+    "source": "kv_8417",
+    "where": "Existing cabinetry",
+    "match": "full",
+    "quote": "Separate the slide members by depressing the disconnect lever.",
+    "note": "'Njëra lart, tjetra poshtë' është vëzhgim i zakonshëm, jo nga burimi."
+   },
+   "empty_drawer": {
+    "source": "kv_8417",
+    "where": "Existing cabinetry",
+    "match": "full",
+    "quote": "Remove the contents from the drawer and remove it from the cabinet."
+   },
+   "pull_out": {
+    "source": "hunker_metal_slides",
+    "where": "Removal",
+    "match": "full",
+    "quote": "Push the tabs in with your fingers or raise the levers while pulling the drawer from the cabinet."
+   },
+   "retainer_front": {
+    "source": "kv_8417",
+    "where": "hapi 4",
+    "match": "full",
+    "quote": "Move the ball retainer to the front of the cabinet member."
+   },
+   "align_rails": {
+    "own": true,
+    "why": "Burimet s'e përshkruajnë futjen; është hapi i ndërmjetëm i domosdoshëm para shtyrjes."
+   },
+   "push_closed": {
+    "source": "kv_8417",
+    "where": "hapi 4",
+    "match": "full",
+    "quote": "carefully pushing the drawer until it is closed.",
+    "note": "Hunker: 'closing the drawer fully to lock the slides together'."
+   },
+   "test_drawer": {
+    "own": true,
+    "why": "Provë përfundimtare: shtesë e jona."
+   },
+   "refill": {
+    "own": true,
+    "why": "Kthimi i sendeve: hap i domosdoshëm pas 'zbraze sirtarin'."
    }
   }
  }

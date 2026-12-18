@@ -263,7 +263,10 @@ def tech_guide(guideid, like, key):
     """A full iFixit guide, translated into the user's language (cached: one translation per guide)."""
     g = ifixit.guide(guideid)
     texts, how = translate.translate_texts(ifixit.guide_texts(g), like=like, api_key=key)
-    return ifixit.with_texts(g, texts), how
+    out = ifixit.with_texts(g, texts)
+    out["tools"] = [ifixit.tool_sq(en) or tr for en, tr in zip(g["tools"], out["tools"])]  # fixed tool names
+    out["time"] = ifixit.time_sq(g["time"])
+    return out, how
 
 
 def close_guide(title, where):
@@ -900,9 +903,16 @@ if show("ai"):
                 opts = [a["text"][lang] for a in node["answers"]]
                 speak(intro + node["q"][lang] + " " + "; ".join(opts) + "?", lang, U["say"], autoplay=True)
                 choice = None
+                pics = any(a.get("img") for a in node["answers"])  # "which one do you have?" picture buttons
+                cols = st.columns(len(node["answers"])) if pics else [st.container()] * len(node["answers"])
                 for i, ans in enumerate(node["answers"]):
-                    if st.button(glossary.annotate(ans["text"][lang]), key=f"ans_{len(ss.path)}_{i}", width="stretch"):
-                        choice = i
+                    with cols[i]:
+                        if ans.get("img") and (ROOT / ans["img"]).exists():
+                            st.image(str(ROOT / ans["img"]), width="stretch")
+                        if ans.get("hint"):
+                            st.caption(glossary.annotate(ans["hint"][lang]))
+                        if st.button(glossary.annotate(ans["text"][lang]), key=f"ans_{len(ss.path)}_{i}", width="stretch"):
+                            choice = i
                 if choice is None:
                     choice = voice_pick(f"mic_ans_{len(ss.path)}", opts)
                 if choice is not None:
@@ -988,7 +998,8 @@ def ifixit_browser(top, prefix):
             return
         if not node["children"]:
             break
-        sub = st.selectbox(U["tech_level"].format(name=node["title"] or name), node["children"], index=None,
+        shown = ifixit.TOP[name].split(" ", 1)[1] if name in ifixit.TOP else (node["title"] or name)  # "Phone" -> "Telefon"
+        sub = st.selectbox(U["tech_level"].format(name=shown), node["children"], index=None,
                            placeholder=U["tech_choose"], key=f"{prefix}l{level}_{name}")
         if not sub:
             break

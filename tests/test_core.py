@@ -164,7 +164,7 @@ class AppTests(unittest.TestCase):
     def test_full_flow_with_macedonian_loanword(self):
         import glossary
         at = self.run_app("sq", "fioka nuk hapet mirë")  # loanword, no Albanian object name
-        for key in ["pre_0_no", "pre_1_no", "ans_2_0", "ans_3_0"]:
+        for key in ["pre_0_no", "pre_1_no", "ans_2_0", "ans_3_0", "ans_4_0"]:  # last: roller runners (picture)
             at.button(key=key).click().run()
             self.assertFalse(at.exception)
         self.assertEqual(at.success[0].value, glossary.annotate(SCEN["drawer_runners"]["title_sq"]))
@@ -172,7 +172,7 @@ class AppTests(unittest.TestCase):
 
     def test_questions_already_answered_by_text_are_skipped(self):
         at = self.run_app("sq", "Sirtari ka dalë nga shinat")
-        for key in ["pre_0_no", "pre_1_no", "ans_3_0"]:  # "what happens to the drawer?" is answered from the text
+        for key in ["pre_0_no", "pre_1_no", "ans_3_0", "ans_4_0"]:  # "what happens to the drawer?" is answered from the text
             at.button(key=key).click().run()
             self.assertFalse(at.exception)
         asked = [m.value for m in at.markdown if m.value.startswith("•")]
@@ -194,7 +194,7 @@ class AppTests(unittest.TestCase):
         at.text_area[0].set_value(manual).run()
         at.chat_input[0].set_value("Sirtari ka dalë nga shinat").run()
         at.button(key="confirm_yes").click().run()
-        for key in ["pre_0_no", "pre_1_no", "ans_3_0"]:
+        for key in ["pre_0_no", "pre_1_no", "ans_3_0", "ans_4_0"]:
             at.button(key=key).click().run()
         self.assertFalse(at.exception)
         self.assertTrue(any("runner" in m.value for m in at.markdown))
@@ -255,7 +255,7 @@ class AppTests(unittest.TestCase):
         at = all_pages_app()
         at.text_input(key="search_tab_q").set_value("sirtari doli nga shinat").run()
         self.assertFalse(at.exception)
-        self.assertTrue(any("youtube.com" in m.value and "Sirtari" in m.value for m in at.markdown))
+        self.assertTrue(any("youtube.com" in m.value and "sirtar" in m.value.lower() for m in at.markdown))
 
     def test_unknown_object_can_be_searched(self):
         at = self.run_app("sq", "lavatriçja rrjedh")

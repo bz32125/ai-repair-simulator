@@ -13,6 +13,7 @@ Ky projekt u ndërtua me ndihmën e Claude (Anthropic) si asistent programimi. K
 | 2026-12-08 | Pyetjet e kontrollit, kërkimi multimedial, iFixit, klasa "other", ndarja e fotove sipas objektit | Bëra 36 foto vetjake (17 trajnim, 19 test); vendosa që priza të ketë vetëm vidën e kapakut |
 | 2026-12-16 | Grad-CAM dhe fjalët e TF-IDF te "Pse mendova kështu?", skenari i karriges së zyrës | Provova demon me fotot e mia |
 | 2026-12-18 | **Dëshmia e hapave** (`knowledge/evidence.json`, `evidence.py`, `tests/test_evidence.py`): IA-ja lexoi burimet (Blum, IKEA, Wickes, B&Q, Homes & Gardens, DC Iron, iFixit), propozoi për çdo hap burimin, vendin dhe një citim të shkurtër, ose e shënoi si shtesë tonën me arsye | **Unë e aprovoj çdo lidhje.** Citimet u nxorën nga faqet me një mjet që i lexon dhe i përmbledh ato, prandaj duhen kontrolluar me sy në faqen origjinale para dorëzimit (ushtrimi në `docs/verifikimi_me_manualet.md`). IA-ja nuk shtoi hapa të rinj; vetëm i lidhi hapat ekzistues me burime |
+| 2026-12-18 | Pyetjet me foto (vizatimet SVG), skenari i sirtarit me sfera nga fleta e KV, kufijtë e parmakut, emrat shqip të mjeteve të iFixit | Vendimi për parmakun (vetëm vidat e kapëseve) është imi; vizatimet duhen kontrolluar me sy në aplikacion |
 
 ## Rregullat që ndoqa
 - IA-ja nuk vendos vetë për sigurinë: çdo rregull sigurie (rryma, xhami, gazi) e kam aprovuar unë.
