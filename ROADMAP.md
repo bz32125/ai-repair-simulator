@@ -25,10 +25,10 @@ guide steps and photos. Our goal is similar, but we build it differently.
 ## Steps to the final result (syllabus weeks)
 | Week | Step | Evidence |
 |---|---|---|
-| 4–5 | ✅ Planner BFS + A*, Streamlit app with all sections, sq/mk, 6 scenarios, keyword baseline, TF-IDF (98%), safety gate, 10 tests | `python planner.py`, `python text_recognizer.py`, tests |
+| 4–5 | ✅ Planner BFS + A*, Streamlit app with all sections, sq/mk (Macedonian removed on 2026-12-02: Albanian only, Macedonian part names in brackets), 6 scenarios, keyword baseline, TF-IDF (98%), safety gate, 10 tests | `python planner.py`, `python text_recognizer.py`, tests |
 | 5 | Presentation; verify every step against a source (manufacturer guides) | sources in `scenarios.json` |
 | 5–6 | ✅ (public part) Photo dataset 30–50 per object (cabinet door, door handle, chair/table, drawer); Data Card | dataset folder, Data Card |
-| 6–7 | ✅ Train the photo classifier: 96.4% frozen test, 87% CV; ✅ no-AI baseline; ✅ 20 test cases (18/20 vs 11/20); ✅ steps checked against manufacturer guides. Still to do: own photos (≥20 per object) | `models/report.json`, `results/evaluation.md` |
+| 6–7 | ✅ Train the photo classifier: 96.4% frozen test, 87% CV; ✅ no-AI baseline; ✅ 20 test cases (18/20 vs 11/20); ✅ steps checked against manufacturer guides. Own photos: 17 for training + 19 for testing (2026-12-08), kept out of the public repo because they show a real home (`results/fotot_vetjake.md`); still to do: more own photos, ideally ≥10 per class | `models/report.json`, `results/evaluation.md` |
 | 7–8 | Combine photo + text scores; collect real user sentences; freeze test set | test cases |
 | 9–10 | Error and risk analysis: wrong object, wrong diagnosis, unsafe input never passes the gate | error table |
 | 11 | Prototype v0.2: photos in tips/tools, step photos, better UI | demo |

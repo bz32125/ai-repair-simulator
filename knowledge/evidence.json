@@ -1,0 +1,475 @@
+{
+ "_about": "Dëshmia (evidence) për çdo hap të planit: burimi, vendi në burim dhe një citim i shkurtër. tier 'open' = licencë e hapur (CC), 'link_only' = me të drejta autori: vetëm link + citim nën 25 fjalë. 'own' = hap i shtuar nga ne, me arsyen. Hapat e gabuar (që planifikuesi s'i zgjedh kurrë) nuk kanë nevojë për burim.",
+ "sources": {
+  "handles4u": {
+   "title": "Handles4U – How to fit levers on rose",
+   "url": "https://www.handles4u.co.uk/how_to/fit_levers_on_rose",
+   "publisher": "Handles4U (shitës)",
+   "kind": "retailer",
+   "tier": "link_only",
+   "licence": "© Handles4U – vetëm link + citim i shkurtër",
+   "read": "2026-12-02"
+  },
+  "concealed_rose": {
+   "title": "Concealed Lever On Rose – Fitting Guide (PDF)",
+   "url": "https://graceandgloryhome.co.uk/wp-content/uploads/2025/01/Concealed_Lever_On_Rose_-_Fitting_Guide.pdf",
+   "publisher": "Grace & Glory Home (udhëzim montimi)",
+   "kind": "fitting_guide",
+   "tier": "link_only",
+   "licence": "© pronari – vetëm link + citim i shkurtër",
+   "read": "2026-12-02"
+  },
+  "blum_straight_arm": {
+   "title": "Blum – Straight Arm Hinge Adjustments (PDF)",
+   "url": "https://cdn.shopify.com/s/files/1/0709/8495/8225/files/Blum_Straight_Arm_Hinge_Adjustments.pdf",
+   "publisher": "Blum (prodhues)",
+   "kind": "manufacturer",
+   "tier": "link_only",
+   "licence": "© 2021 Blum, Inc. – vetëm link + citim i shkurtër",
+   "read": "2026-12-02"
+  },
+  "ikea_wobbly": {
+   "title": "IKEA – Wobbly furniture",
+   "url": "https://www.ikea.com/nl/en/circular/repair/wobbly-furniture-pub174a5140/",
+   "publisher": "IKEA (prodhues)",
+   "kind": "manufacturer",
+   "tier": "link_only",
+   "licence": "© IKEA – vetëm link + citim i shkurtër",
+   "read": "2026-12-02"
+  },
+  "gorilla_clamp": {
+   "title": "Gorilla – How long should I clamp wood glue?",
+   "url": "https://gorillatough.com/pro-tips/how-long-should-i-clamp-wood-glue",
+   "publisher": "Gorilla Glue (prodhues)",
+   "kind": "manufacturer",
+   "tier": "link_only",
+   "licence": "© Gorilla Glue – vetëm link + citim i shkurtër",
+   "read": "2026-12-02"
+  },
+  "wren_drawer": {
+   "title": "Wren Kitchens – Drawer removal guide (PDF)",
+   "url": "https://static.wrenkitchens.com/pdf/assembly_guides/drawer_removal_guide.pdf",
+   "publisher": "Wren Kitchens (prodhues kuzhinash)",
+   "kind": "manufacturer",
+   "tier": "link_only",
+   "licence": "© Wren Kitchens – vetëm link + citim i shkurtër",
+   "read": "2026-12-02"
+  },
+  "dciron_glass_clamp": {
+   "title": "DC Iron – Glass Clamp Installation Guide (PDF)",
+   "url": "https://www.dciron.co.uk/cdn/shop/files/Glass_Clamp_Installation_Guide.pdf",
+   "publisher": "DC Iron (shitës/prodhues kapësesh)",
+   "kind": "manufacturer",
+   "tier": "link_only",
+   "licence": "© DC Iron – vetëm link + citim i shkurtër",
+   "read": "2026-12-18"
+  },
+  "hg_loose_outlets": {
+   "title": "Homes & Gardens – How to fix loose outlets (elektricisti Donald Skelly)",
+   "url": "https://www.homesandgardens.com/solved/how-to-fix-loose-outlets",
+   "publisher": "Homes & Gardens (revistë, me elektricist)",
+   "kind": "expert_article",
+   "tier": "link_only",
+   "licence": "© Future plc – vetëm link + citim i shkurtër",
+   "read": "2026-12-18"
+  },
+  "ifixit_outlet_cover": {
+   "title": "iFixit – Electric Outlet Cover Replacement",
+   "url": "https://www.ifixit.com/Guide/Electric+Outlet+Cover+Replacement/139009",
+   "publisher": "iFixit (komuniteti)",
+   "kind": "community_guide",
+   "tier": "open",
+   "licence": "CC BY-NC-SA 3.0 (iFixit)",
+   "guideid": 139009,
+   "read": "2026-12-18"
+  },
+  "ifixit_office_chair": {
+   "title": "iFixit – Office Chair Gas Cylinder Replacement",
+   "url": "https://www.ifixit.com/Guide/Office+Chair+Gas+Cylinder+Replacement/137787",
+   "publisher": "iFixit (komuniteti)",
+   "kind": "community_guide",
+   "tier": "open",
+   "licence": "CC BY-NC-SA 3.0 (iFixit)",
+   "guideid": 137787,
+   "read": "2026-12-16"
+  },
+  "bq_wall_plugs": {
+   "title": "B&Q – How to fit wall plugs",
+   "url": "https://www.diy.com/ideas-advice/how-to-fit-wall-plugs/CC_npcart_400142.art",
+   "publisher": "B&Q (dyqan DIY)",
+   "kind": "retailer",
+   "tier": "link_only",
+   "licence": "© B&Q – vetëm link + citim i shkurtër",
+   "read": "2026-12-18"
+  },
+  "wickes_shelf": {
+   "title": "Wickes – How to put up a shelf",
+   "url": "https://www.wickes.co.uk/how-to-guides/decorating/put-up-a-shelf",
+   "publisher": "Wickes (dyqan DIY)",
+   "kind": "retailer",
+   "tier": "link_only",
+   "licence": "© Wickes – vetëm link + citim i shkurtër",
+   "read": "2026-12-18"
+  }
+ },
+ "steps": {
+  "door_handle": {
+   "get_screwdriver": {
+    "own": true,
+    "why": "Marrja e mjetit: shtesë e jona që lista e mjeteve të dalë para hapave."
+   },
+   "remove_rose_cover": {
+    "source": "handles4u",
+    "where": "hapi 1",
+    "match": "full",
+    "quote": "Remove outer rose and slide carefully off … to view fixing holes"
+   },
+   "hold_handles_level": {
+    "source": "handles4u",
+    "where": "hapat e montimit",
+    "match": "full",
+    "quote": "Ensure the handles are straight on both sides of the door"
+   },
+   "tighten_screws": {
+    "source": "handles4u",
+    "where": "hapat e montimit",
+    "match": "full",
+    "quote": "Tighten bolts ensuring threads do not cross."
+   },
+   "put_cover_back": {
+    "source": "handles4u",
+    "where": "hapi i fundit",
+    "match": "full",
+    "quote": "Replace the roses."
+   },
+   "get_allen_key_small": {
+    "own": true,
+    "why": "Marrja e mjetit: shtesë e jona që lista e mjeteve të dalë para hapave."
+   },
+   "tighten_grub_screw": {
+    "source": "concealed_rose",
+    "where": "fiksimi i dorezës",
+    "match": "full",
+    "quote": "tighten the grub screw into the spindle using the Allen key"
+   },
+   "test_handle": {
+    "own": true,
+    "why": "Provë përfundimtare: shtesë e jona, që përdoruesi ta dijë kur ka mbaruar."
+   }
+  },
+  "cabinet_door": {
+   "get_screwdriver": {
+    "own": true,
+    "why": "Marrja e mjetit: shtesë e jona që lista e mjeteve të dalë para hapave."
+   },
+   "open_door": {
+    "own": true,
+    "why": "Përgatitje: pa e hapur derën nuk shihen vidat."
+   },
+   "tighten_mounting_screws": {
+    "source": "blum_straight_arm",
+    "where": "Mounting plate",
+    "match": "full",
+    "quote": "On non-cam mounting plates, loosen screws, adjust door and retighten screws"
+   },
+   "adjust_side_screw": {
+    "source": "blum_straight_arm",
+    "where": "Overlay adjustment",
+    "match": "full",
+    "quote": "Rotate front screw to increase or decrease door overlay (±2 mm)"
+   },
+   "adjust_height": {
+    "source": "blum_straight_arm",
+    "where": "Height adjustment",
+    "match": "full",
+    "quote": "Rotate cam screw on mounting plate to adjust door position (±2 mm)"
+   },
+   "adjust_depth": {
+    "source": "blum_straight_arm",
+    "where": "Depth adjustment",
+    "match": "full",
+    "quote": "Rotate rear spiral tech cam screw to adjust door gap (+3 mm, -2 mm)"
+   },
+   "close_and_check": {
+    "own": true,
+    "why": "Provë përfundimtare: shtesë e jona."
+   }
+  },
+  "wall_shelf": {
+   "get_detector": {
+    "source": "bq_wall_plugs",
+    "where": "hapi 1 (Mark the wall)",
+    "match": "full",
+    "quote": "always use a detector to check there are no cables or pipes behind the area where you want to drill"
+   },
+   "scan_wall": {
+    "source": "wickes_shelf",
+    "where": "hapi 4",
+    "match": "full",
+    "quote": "Before you pick up the drill, scan over your wall with a stud detector."
+   },
+   "get_level": {
+    "source": "wickes_shelf",
+    "where": "hapi 2",
+    "match": "full",
+    "quote": "Don't forget to use a spirit level to make sure all these points line up."
+   },
+   "mark_holes": {
+    "source": "wickes_shelf",
+    "where": "hapi 3",
+    "match": "full",
+    "quote": "Use a pencil to indicate where you'll need to drill your holes."
+   },
+   "get_drill": {
+    "source": "bq_wall_plugs",
+    "where": "FAQ (pas hapit 6)",
+    "match": "full",
+    "quote": "For brick walls, always use a masonry drill bit."
+   },
+   "drill_holes": {
+    "source": "wickes_shelf",
+    "where": "hapi 5",
+    "match": "full",
+    "quote": "drill into your markings, making sure to hold the drill straight and secure."
+   },
+   "insert_wall_plugs": {
+    "source": "wickes_shelf",
+    "where": "hapi 6",
+    "match": "full",
+    "quote": "Insert your wall plugs into the drilled holes."
+   },
+   "get_screwdriver": {
+    "source": "wickes_shelf",
+    "where": "hapi 6",
+    "match": "full",
+    "quote": "insert the screws, and tighten up with a screwdriver or drill."
+   },
+   "screw_brackets": {
+    "source": "wickes_shelf",
+    "where": "hapi 6",
+    "match": "full",
+    "quote": "Align the holes on the bracket with the fixings in the walls, insert the screws, and tighten up"
+   },
+   "place_shelf": {
+    "source": "wickes_shelf",
+    "where": "hapi 7",
+    "match": "full",
+    "quote": "Place your shelf onto the brackets, making sure each bracket is an equal width from each edge."
+   },
+   "check_level": {
+    "source": "wickes_shelf",
+    "where": "hapi 7",
+    "match": "full",
+    "quote": "Carry out a final check with the spirit level to make sure your shelf lays flat."
+   }
+  },
+  "chair_bolts": {
+   "get_allen_key": {
+    "source": "ikea_wobbly",
+    "where": "Wobbly furniture",
+    "match": "full",
+    "quote": "Get your allen keys or, if necessary, a screwdriver"
+   },
+   "turn_upside_down": {
+    "own": true,
+    "why": "IKEA s'e përmend; shtesë e jona që bulonat të shihen dhe të arrihen lehtë."
+   },
+   "tighten_bolts": {
+    "source": "ikea_wobbly",
+    "where": "Wobbly furniture",
+    "match": "full",
+    "quote": "tighten any and all joints you see",
+    "note": "'Në kryq, pak nga pak' është shtesë e jona."
+   },
+   "turn_upright": {
+    "own": true,
+    "why": "Kthimi në këmbë: hap i domosdoshëm pas hapit tonë 'ktheje përmbys'."
+   },
+   "test_chair": {
+    "source": "ikea_wobbly",
+    "where": "Wobbly furniture",
+    "match": "full",
+    "quote": "carefully check each leg … to find out which one is causing the wobble"
+   }
+  },
+  "chair_glue": {
+   "get_glue": {
+    "own": true,
+    "why": "Marrja e mjetit: shtesë e jona që lista e mjeteve të dalë para hapave."
+   },
+   "get_clamp": {
+    "own": true,
+    "why": "Marrja e mjetit: shtesë e jona që lista e mjeteve të dalë para hapave."
+   },
+   "open_joint": {
+    "own": true,
+    "why": "Praktikë e njohur zdrukthtarie; nuk gjetëm burim prodhuesi."
+   },
+   "clean_joint": {
+    "own": true,
+    "why": "Praktikë e njohur zdrukthtarie (ngjitësi i ri s'kapet mbi të vjetrin); Gorilla dhe IKEA s'e përmendin."
+   },
+   "apply_glue": {
+    "own": true,
+    "why": "Praktikë e njohur zdrukthtarie; nuk gjetëm burim prodhuesi."
+   },
+   "close_joint": {
+    "own": true,
+    "why": "Praktikë e njohur zdrukthtarie; nuk gjetëm burim prodhuesi."
+   },
+   "clamp_joint": {
+    "source": "gorilla_clamp",
+    "where": "Clamp time",
+    "match": "partial",
+    "quote": "20-30 minutes",
+    "note": "Burimi jep kohën e shtrëngimit; fshirja e ngjitësit të tepërt është shtesë e jona."
+   },
+   "wait_dry": {
+    "source": "gorilla_clamp",
+    "where": "Cure time",
+    "match": "full",
+    "quote": "full cure time (24 hours)"
+   },
+   "sit_on_chair": {
+    "own": true,
+    "why": "Provë përfundimtare: shtesë e jona (rregulli i sigurisë 'prit të thahet' vjen nga Gorilla)."
+   }
+  },
+  "drawer_runners": {
+   "empty_drawer": {
+    "own": true,
+    "why": "Shtesë sigurie e jona: sirtari plot është i rëndë."
+   },
+   "pull_out": {
+    "source": "wren_drawer",
+    "where": "Removing the drawer",
+    "match": "full",
+    "quote": "Pull out the drawer until the runners are at full maximum extension"
+   },
+   "align_wheels": {
+    "source": "wren_drawer",
+    "where": "Refitting the drawer",
+    "match": "full",
+    "quote": "making sure that the groove of the drawer sides and the runner mechanism are aligned"
+   },
+   "push_in": {
+    "source": "wren_drawer",
+    "where": "Refitting the drawer",
+    "match": "full",
+    "quote": "Push the drawer back into the Unit"
+   },
+   "test_drawer": {
+    "own": true,
+    "why": "Provë përfundimtare: shtesë e jona."
+   },
+   "refill": {
+    "own": true,
+    "why": "Kthimi i sendeve: hap i domosdoshëm pas hapit tonë 'zbraze sirtarin'."
+   }
+  },
+  "railing_loose": {
+   "get_allen_key": {
+    "source": "dciron_glass_clamp",
+    "where": "Tools required",
+    "match": "full",
+    "quote": "A set of hex bits or allen keys"
+   },
+   "inspect_glass": {
+    "own": true,
+    "why": "Shtesë sigurie e jona: udhëzimi i montimit s'flet për xham të dëmtuar."
+   },
+   "find_loose": {
+    "own": true,
+    "why": "Diagnozë: shtesë e jona, sepse udhëzimi është për montim të ri, jo për riparim."
+   },
+   "support_glass": {
+    "source": "dciron_glass_clamp",
+    "where": "Installation",
+    "match": "partial",
+    "quote": "temporarily supported in the desired position",
+    "note": "Burimi e thotë për montimin e ri; ne e përdorim edhe kur e shtrëngojmë."
+   },
+   "tighten_clamp": {
+    "source": "dciron_glass_clamp",
+    "where": "Installation",
+    "match": "partial",
+    "quote": "Tighten with a hex head bit or allen key.",
+    "note": "'Pak nga pak, në kryq' është shtesë e jona; burimi s'jep rend ose forcë shtrëngimi."
+   },
+   "test_railing": {
+    "own": true,
+    "why": "Provë përfundimtare: shtesë e jona."
+   }
+  },
+  "socket_cover": {
+   "breaker_off": {
+    "source": "hg_loose_outlets",
+    "where": "Donald Skelly",
+    "match": "full",
+    "quote": "You should always switch the breaker off for that circuit and test to verify it is off."
+   },
+   "test_dead": {
+    "source": "hg_loose_outlets",
+    "where": "Donald Skelly",
+    "match": "full",
+    "quote": "You should always switch the breaker off for that circuit and test to verify it is off.",
+    "note": "Artikulli rekomandon edhe tester tensioni."
+   },
+   "inspect_socket": {
+    "own": true,
+    "why": "Shtesë sigurie e jona: burimet s'flasin për gjurmë djegieje, por ne e dërgojmë çdo dëmtim te elektricisti."
+   },
+   "get_screwdriver": {
+    "source": "ifixit_outlet_cover",
+    "where": "hapi 2",
+    "match": "full",
+    "note": "Parafrazë: me kaçavidë të sheshtë hiqet/vihet vida e kapakut ('lefty loose, righty tight')."
+   },
+   "tighten_cover": {
+    "source": "hg_loose_outlets",
+    "where": "Donald Skelly",
+    "match": "full",
+    "quote": "Use the flathead screwdriver to tighten the face plate back on.",
+    "note": "Artikulli paralajmëron: 'it's easy to over tighten' – prandaj 'lehtë'."
+   },
+   "power_on_test": {
+    "source": "hg_loose_outlets",
+    "where": "Donald Skelly",
+    "match": "full",
+    "quote": "Once back in place, switch on the power and test the outlet to make sure it's working."
+   }
+  },
+  "office_chair": {
+   "inspect_parts": {
+    "own": true,
+    "why": "Shtesë sigurie e jona: pjesët e çara ose cilindri që rrjedh ndërrohen."
+   },
+   "seat_caster": {
+    "own": true,
+    "why": "Praktikë e njohur; nuk gjetëm burim prodhuesi."
+   },
+   "clean_taper": {
+    "source": "ifixit_office_chair",
+    "where": "hyrja e udhëzuesit",
+    "match": "full",
+    "note": "Parafrazë: cilindri dhe mekanizmi bashkohen me 'friction fit' (kon me fërkim)."
+   },
+   "place_seat": {
+    "source": "ifixit_office_chair",
+    "where": "hapat e fundit",
+    "match": "partial",
+    "note": "Parafrazë: ndenjësja vendoset mbi cilindër."
+   },
+   "press_seat": {
+    "source": "ifixit_office_chair",
+    "where": "hapat e fundit",
+    "match": "full",
+    "note": "Parafrazë: ulu mbi ndenjëse që koni të zërë vend."
+   },
+   "test_office_chair": {
+    "own": true,
+    "why": "Provë përfundimtare: shtesë e jona."
+   }
+  }
+ }
+}

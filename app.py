@@ -27,6 +27,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 import ai_search
+import evidence as step_evidence
 import aggregate
 import auto_answer
 import glossary
@@ -77,7 +78,9 @@ U = {
         "why_text": "Pyetjet diagnostikuese ({nq}, prej tyre {na_auto} të përgjigjura vetë nga teksti/foto) e çuan te skenari `{sid}`. Planner-i A* gjeti {n} hapa duke hapur {na} gjendje; BFS do të hapte {nb}. Hapat e rrezikshëm përjashtohen nga plani.",
         "kinds": {"safety": "🛡️ Siguri", "dangerous_myth": "⚠️ Mit i rrezikshëm", "trick": "💡 Truk"},
         "safe_only": "Shfaq vetëm këshillat e sigurta", "myth": "Mos e provo këtë. Shpjegohet vetëm që ta kuptosh pse është i rrezikshëm.",
-        "source": "Burimi", "mode_assistant": "Asistenti jep hapa riparimi.", "mode_info": "Vetëm këshilla dhe informacion.",
+        "source": "Burimi", "step_src": "Burimi", "partial": "pjesërisht", "own_step": "Hap i shtuar nga ne",
+        "coverage": "Hapat e planit me burim", "coverage_help": "{b} nga {t} hapa kanë burim ({p} pjesërisht); {o} janë shtesa tonat, secila me arsyen në knowledge/evidence.json.",
+        "mode_assistant": "Asistenti jep hapa riparimi.", "mode_info": "Vetëm këshilla dhe informacion.",
         "search": "Kërko mjet", "done": "Bravo! Riparimi përfundoi. ✅", "listen": "Dëgjo hapat",
         "vision": "Analiza e fotos (vision model)", "brand": "Marka", "model_": "Modeli", "ocr": "Teksti i lexuar nga foto (OCR)",
         "damage": "Dëmtimi", "manual_add": "📘 Shto manualin (opsionale): PDF, foto e faqes ose tekst, në çdo gjuhë", "manual_paste": "…ose ngjit tekstin e manualit këtu", "from_manual": "📘 Nga manuali yt", "manual_no_ai": "Pa API key: tregoj pjesët më të ngjashme të manualit, por vetëm nëse manuali ka tekst dhe është në të njëjtën gjuhë me pyetjen.", "auto": "✔ nga teksti/foto, pa pyetur", "manual_found": "U gjet manuali në bibliotekë", "manual_link": "Kërko manualin zyrtar të këtij modeli", "no_key": "Pa API key: foto nuk analizohet nga vision model; njohja bëhet nga teksti.",
@@ -155,6 +158,7 @@ TIPS = load("tips.json")["tips"]
 TOOLS = {t["id"]: t for t in load("tools.json")["tools"]}
 CATS = load("categories.json")["categories"]
 SCENARIOS = planner.load_scenarios()
+EVIDENCE = step_evidence.load()
 OBJECTS = list(DIAG["objects"])
 OBJ_ICON = {"door_handle": "🚪", "cabinet_door": "🗄️", "chair_table": "🪑", "drawer": "🗃️", "wall_shelf": "📚",
             "railing": "🪜", "wall_socket": "🔌"}
@@ -429,8 +433,13 @@ def show_steps(sc, plan, seen):
                 links = [{"type": "video", "title": vid["title"], "url": vid["url"]}] + [x for x in links if x["type"] != "video"]
             if links:
                 st.caption(link_line(links))
-            if a.get("source") and DEV:
-                st.caption(f"📄 {a['source']}")
+            ev = step_evidence.for_step(sc["id"], a["id"], EVIDENCE)
+            if ev and not ev.get("own"):  # every user sees where the step comes from
+                part = f" ({U['partial']})" if ev.get("match") == "partial" else ""
+                st.caption(f"📄 {U['step_src']}: [{ev['src']['publisher']}]({ev['src']['url']}) · {ev['where']}{part}"
+                           + (f" · “{ev['quote']}”" if DEV and ev.get("quote") else ""))
+            elif ev and DEV:
+                st.caption(f"✋ {U['own_step']}: {ev['why']}")
             if done and a.get("check_sq"):
                 ans = st.radio(f"🔍 {U['check']}: {glossary.annotate(a['check_sq'], seen)}",
                                [DIAG["yes_no"][0][lang], DIAG["yes_no"][1][lang]], index=None, horizontal=True,
@@ -1100,6 +1109,9 @@ if show("tools"):
 
 if DEV and show("how"):
     if True:
+        cov = step_evidence.coverage(list(SCENARIOS.values()), EVIDENCE)
+        st.metric(U["coverage"], f"{cov['backed']} / {cov['total']}")
+        st.caption(U["coverage_help"].format(b=cov["backed"], t=cov["total"], p=cov["partial"], o=cov["own"]))
         doc = ROOT / "docs" / f"how_ai_works_{lang}.md"
         if doc.exists():
             st.markdown(doc.read_text(encoding="utf-8"))

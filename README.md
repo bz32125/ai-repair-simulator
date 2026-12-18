@@ -76,7 +76,8 @@ then it reads every question and the final steps aloud with a male voice. Button
 Voice needs internet (both speech services are online) and microphone permission in the browser.
 
 ## Scope
-- Objects: door handle, cabinet door, chair/table (bolted or glued legs), drawer off its runners, wall shelf
+- Objects the photo classifier knows (7 classes, `models/classes.json`): cabinet door, chair/table, door handle, drawer, glass railing, wall socket, and "other" (anything else, so the assistant asks instead of guessing)
+- Repair plans (9 scenarios): door handle, cabinet door, chair/table with bolts, glued wooden chair, office chair, drawer off its runners, glass railing clamps, wall-socket cover screw, wall shelf (reached by text only)
 - Sections: Assistant, Tips & Tricks, Categories, Tools glossary (Albanian name + Macedonian name in brackets + English)
 - **Technology tab:** phones, laptops, consoles, appliances… step-by-step guides live from the iFixit API (category → product → guide), translated into the user's language, shown with iFixit credit and CC BY-NC-SA 3.0. iFixit is a data source; the project's own AI methods are unchanged
 - Electrical, gas and electronics repairs are **out of scope**: the assistant gives safety information only. One exception: tightening the **cover-plate screw** of a wall socket, with the breaker off and checked with a tester (scenario `socket_cover`); sparks, burning smell, a loose socket body or no power always go to an electrician
@@ -108,7 +109,8 @@ streamlit run baseline_app.py          # the no-AI baseline (pick object -> fixe
 - `evaluate.py`, `tests/test_cases.json`, `results/` — 20 frozen test cases and the comparison
 - `scenarios.json` — repair knowledge base: actions, preconditions, effects, safety rules (sq/en)
 - `knowledge/` — decision trees, tips, tools, categories, example sentences
+- `knowledge/evidence.json`, `evidence.py` — the source behind every step of every plan (where in the source + a short quote), or the reason it is our own addition; `python evidence.py` prints the coverage
 - `PEAS.md`, `DECISIONS.md`, `ROADMAP.md` — specification, decision log, plan
 
-All repair content is a draft and is being verified against manufacturer instructions.
-AI assistance is documented in the AI Use Log.
+Every step of every plan is checked against a source or marked as our own addition: **39 of 64 plan steps are backed by a source** (4 of them partly), 25 are our own additions, each with its reason (`python evidence.py`). The user sees the source under each step.
+AI assistance is documented in the AI Use Log (`docs/AI_USE_LOG.md`).

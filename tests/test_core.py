@@ -221,6 +221,14 @@ class AppTests(unittest.TestCase):
         self.assertFalse(at.exception)
         self.assertTrue(any("filetimi" in w.value for w in at.warning))
 
+    def test_steps_show_their_source_to_every_user(self):
+        at = self.run_app("sq", "Karrigia lëkundet kur ulem")   # not ?dev=1: a normal user
+        for key in ["pre_0_no", "pre_1_no", "ans_2_0", "tools_0"]:
+            at.button(key=key).click().run()
+        caps = [c.value for c in at.caption]
+        self.assertTrue(any("📄 Burimi" in c and "ikea.com" in c for c in caps))   # tighten_bolts -> IKEA
+        self.assertFalse(any("Hap i shtuar nga ne" in c for c in caps))           # own-step notes: developers only
+
     def test_steps_show_video_thumbnails_and_tool_photo_links(self):
         import media
         with mock.patch.object(media, "check_video", return_value=True):
@@ -232,6 +240,15 @@ class AppTests(unittest.TestCase):
         self.assertIn("How to tighten a dining room chair", html_)        # video title
         self.assertIn("tbm=isch", html_)                                  # tool -> photos
         self.assertTrue(any("How to tighten a dining room chair" in c.value for c in at.caption))  # on its step
+
+    def test_how_page_shows_source_coverage(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+        at.query_params["page"] = "all"
+        at.query_params["dev"] = "1"
+        at.run()
+        self.assertFalse(at.exception)
+        self.assertTrue(any(m.label == "Hapat e planit me burim" for m in at.metric))
 
     def test_search_tab_finds_videos(self):
         from streamlit.testing.v1 import AppTest

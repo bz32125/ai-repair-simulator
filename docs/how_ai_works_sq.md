@@ -81,3 +81,5 @@ Teksti futet në të njëjtën rrjedhë si teksti i shkruar (porta e sigurisë, 
 - Çdo hap **shpjegohet** dhe **matet** veç e veç (98% TF-IDF, 13 vs 38 gjendje te A\*).
 - **Siguria** nuk varet nga një model që mund të gabojë.
 - Aplikacioni **punon edhe pa internet/API**, vetëm me algoritmet lokale; LLM-ja shton foto, OCR dhe përgjigje nga manualet.
+
+**Burimet e hapave (`knowledge/evidence.json`):** çdo hap i planit të A* ka ose një burim (prodhuesi, dyqani ose iFixit), me vendin në burim dhe një citim të shkurtër, ose shënohet si "shtesë e jona" me arsyen. Përdoruesi e sheh burimin poshtë hapit. Sot 39 nga 64 hapa kanë burim; testi `tests/test_evidence.py` dështon nëse shtohet një hap pa burim dhe pa arsye.
