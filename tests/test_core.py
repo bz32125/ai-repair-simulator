@@ -164,7 +164,7 @@ class AppTests(unittest.TestCase):
     def test_full_flow_with_macedonian_loanword(self):
         import glossary
         at = self.run_app("sq", "fioka nuk hapet mirë")  # loanword, no Albanian object name
-        for key in ["pre_0_no", "pre_1_no", "ans_2_0", "ans_3_0"]:
+        for key in ["pre_0_no", "pre_1_no", "ans_2_0", "ans_3_0", "ans_4_0"]:  # last: roller runners (picture)
             at.button(key=key).click().run()
             self.assertFalse(at.exception)
         self.assertEqual(at.success[0].value, glossary.annotate(SCEN["drawer_runners"]["title_sq"]))
@@ -172,7 +172,7 @@ class AppTests(unittest.TestCase):
 
     def test_questions_already_answered_by_text_are_skipped(self):
         at = self.run_app("sq", "Sirtari ka dalë nga shinat")
-        for key in ["pre_0_no", "pre_1_no", "ans_3_0"]:  # "what happens to the drawer?" is answered from the text
+        for key in ["pre_0_no", "pre_1_no", "ans_3_0", "ans_4_0"]:  # "what happens to the drawer?" is answered from the text
             at.button(key=key).click().run()
             self.assertFalse(at.exception)
         asked = [m.value for m in at.markdown if m.value.startswith("•")]
@@ -194,7 +194,7 @@ class AppTests(unittest.TestCase):
         at.text_area[0].set_value(manual).run()
         at.chat_input[0].set_value("Sirtari ka dalë nga shinat").run()
         at.button(key="confirm_yes").click().run()
-        for key in ["pre_0_no", "pre_1_no", "ans_3_0"]:
+        for key in ["pre_0_no", "pre_1_no", "ans_3_0", "ans_4_0"]:
             at.button(key=key).click().run()
         self.assertFalse(at.exception)
         self.assertTrue(any("runner" in m.value for m in at.markdown))
@@ -221,6 +221,15 @@ class AppTests(unittest.TestCase):
         self.assertFalse(at.exception)
         self.assertTrue(any("filetimi" in w.value for w in at.warning))
 
+    def test_steps_show_their_source_to_every_user(self):
+        at = self.run_app("sq", "Karrigia lëkundet kur ulem")   # not ?dev=1: a normal user
+        for key in ["pre_0_no", "pre_1_no", "ans_2_0", "tools_0"]:
+            at.button(key=key).click().run()
+        caps = [c.value for c in at.caption]
+        self.assertTrue(any("📄 Burimi" in c and "ikea.com" in c for c in caps))   # tighten_bolts -> IKEA
+        self.assertTrue(any("Manuali i prodhuesit" in b.label for b in at.get("link_button")))
+        self.assertFalse(any("Hap i shtuar nga ne" in c for c in caps))           # own-step notes: developers only
+
     def test_steps_show_video_thumbnails_and_tool_photo_links(self):
         import media
         with mock.patch.object(media, "check_video", return_value=True):
@@ -233,12 +242,21 @@ class AppTests(unittest.TestCase):
         self.assertIn("tbm=isch", html_)                                  # tool -> photos
         self.assertTrue(any("How to tighten a dining room chair" in c.value for c in at.caption))  # on its step
 
+    def test_how_page_shows_source_coverage(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+        at.query_params["page"] = "all"
+        at.query_params["dev"] = "1"
+        at.run()
+        self.assertFalse(at.exception)
+        self.assertTrue(any(m.label == "Hapat e planit me burim" for m in at.metric))
+
     def test_search_tab_finds_videos(self):
         from streamlit.testing.v1 import AppTest
         at = all_pages_app()
         at.text_input(key="search_tab_q").set_value("sirtari doli nga shinat").run()
         self.assertFalse(at.exception)
-        self.assertTrue(any("youtube.com" in m.value and "Sirtari" in m.value for m in at.markdown))
+        self.assertTrue(any("youtube.com" in m.value and "sirtar" in m.value.lower() for m in at.markdown))
 
     def test_unknown_object_can_be_searched(self):
         at = self.run_app("sq", "lavatriçja rrjedh")

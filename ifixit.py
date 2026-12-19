@@ -116,6 +116,40 @@ DANGER_SQ = {
 BATTERY_SQ = ("Siguria me bateritë: nëse bateria është e fryrë, e shpuar ose nxehet, ndalo dhe dërgoje te servisi. "
               "Mos e shpo dhe mos e përkul baterinë e litiumit: mund të marrë zjarr.")
 
+# Machine translation gets iFixit tool names wrong ("Opening Picks" -> "zgjedhjet"); these names are fixed by hand.
+TOOLS_SQ = {
+    "ifixit opening picks": "Thumba plastike për hapje (iFixit Opening Picks)",
+    "opening picks": "Thumba plastike për hapje (Opening Picks)",
+    "opening pick": "Thumb plastik për hapje (Opening Pick)",
+    "spudger": "Spudger (levë plastike)",
+    "halberd spudger": "Spudger Halberd (levë plastike)",
+    "suction handle": "Dorezë me vakum (Suction Handle)",
+    "tweezers": "Piskatore",
+    "heat gun": "Pistoletë me ajër të nxehtë",
+    "iopener": "iOpener (jastëk ngrohës)",
+    "p2 pentalobe screwdriver iphone": "Kaçavidë Pentalobe P2 (iPhone)",
+    "tri-point y000 screwdriver": "Kaçavidë me tri maja Y000",
+    "packing tape": "Shirit ngjitës paketimi",
+}
+TIME_SQ = {"no estimate": "pa vlerësim"}
+
+
+def tool_sq(name_en: str) -> str | None:
+    """The hand-made Albanian name of an iFixit tool, or None (then machine translation is used)."""
+    key = name_en.lower().split(" (")[0].strip()
+    return TOOLS_SQ.get(key) or TOOLS_SQ.get(name_en.lower().strip())
+
+
+def time_sq(t: str) -> str:
+    """'No estimate' -> 'pa vlerësim'; '15 - 30 minutes' -> '15 - 30 minuta'."""
+    if not t:
+        return t
+    if t.strip().lower() in TIME_SQ:
+        return TIME_SQ[t.strip().lower()]
+    for en, sq in (("minutes", "minuta"), ("minute", "minutë"), ("hours", "orë"), ("hour", "orë")):
+        t = t.replace(en, sq)
+    return t
+
 
 def _children(data) -> list[str]:
     kids = data.get("children") or data.get("subcategories") or []

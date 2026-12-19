@@ -24,7 +24,48 @@
               "sq": "Lëviz / varet poshtë, por është në vend"
             },
             "next": {
-              "scenario": "door_handle"
+              "q": {
+                "sq": "Çfarë doreze ke? Zgjidh foton që i ngjan më shumë."
+              },
+              "answers": [
+                {
+                  "text": {
+                    "sq": "Me levë mbi rozetë"
+                  },
+                  "next": {
+                    "scenario": "door_handle"
+                  },
+                  "img": "static/pick/handle_lever.svg",
+                  "hint": {
+                    "sq": "Dorezë me levë (krah) mbi rozetë të rrumbullakët"
+                  }
+                },
+                {
+                  "text": {
+                    "sq": "E rrumbullakët (top)"
+                  },
+                  "next": {
+                    "refer": {
+                      "sq": "Dorezat e rrumbullakëta (top) kanë shpesh vidën ose kunjin e fshehur poshtë rozetës nga brenda dhome. Ky lloj nuk është ende në asistent: shtyp 'Kërko me IA' për udhëzime."
+                    }
+                  },
+                  "img": "static/pick/handle_knob.svg",
+                  "hint": {
+                    "sq": "Dorezë e rrumbullakët (top, pomoll)"
+                  }
+                },
+                {
+                  "text": {
+                    "sq": "Nuk e di"
+                  },
+                  "next": {
+                    "refer": {
+                      "sq": "Bëj një foto të dorezës nga afër dhe ngarkoje, ose krahasoje me dy fotot e mësipërme. Asistenti i di vetëm dorezat me levë mbi rozetë."
+                    }
+                  },
+                  "img": "static/pick/dont_know.svg"
+                }
+              ]
             }
           },
           {
@@ -77,26 +118,45 @@
             },
             "next": {
               "q": {
-                "sq": "Menteshat janë të fshehura brenda dollapit (lloji evropian)?"
+                "sq": "Çfarë menteshe ka dera? Hape derën dhe shiko nga brenda."
               },
               "answers": [
                 {
                   "text": {
-                    "sq": "Po"
+                    "sq": "E fshehur (me filxhan)"
                   },
                   "next": {
                     "scenario": "cabinet_door"
+                  },
+                  "img": "static/pick/hinge_concealed.svg",
+                  "hint": {
+                    "sq": "Mentesha e fshehur (evropiane): një filxhan i rrumbullakët brenda derës, me krah metalik te dollapi"
                   }
                 },
                 {
                   "text": {
-                    "sq": "Jo / nuk e di"
+                    "sq": "Me fletë, shihet jashtë"
                   },
                   "next": {
                     "refer": {
-                      "sq": "Ngarko një foto nga brenda dollapit që të shohim menteshat. Ky lloj menteshe nuk është ende në asistent."
+                      "sq": "Kjo mentesha nuk ka vida rregullimi, prandaj hapat e asistentit (vida anësore, lartësia, thellësia) nuk vlejnë. Shtrëngo vidat e fletëve; nëse vida rrotullohet pa u kapur, shih truket: 'Vrima e vidës është zgjeruar në dru'."
                     }
+                  },
+                  "img": "static/pick/hinge_butt.svg",
+                  "hint": {
+                    "sq": "Mentesha me fletë që shihet nga jashtë (si te dyert e dhomës)"
                   }
+                },
+                {
+                  "text": {
+                    "sq": "Nuk e di"
+                  },
+                  "next": {
+                    "refer": {
+                      "sq": "Hape derën plotësisht dhe shiko anën ku lidhet dera: nëse sheh një filxhan të rrumbullakët brenda derës, është mentesha e fshehur. Ngarko një foto nga brenda dollapit nëse nuk je i sigurt."
+                    }
+                  },
+                  "img": "static/pick/dont_know.svg"
                 }
               ]
             }
@@ -209,7 +269,60 @@
                     "sq": "Po"
                   },
                   "next": {
-                    "scenario": "drawer_runners"
+                    "q": {
+                      "sq": "Çfarë shinash ka sirtari? Nxirre sa të mundesh dhe shiko anash."
+                    },
+                    "answers": [
+                      {
+                        "text": {
+                          "sq": "Me rrota"
+                        },
+                        "next": {
+                          "scenario": "drawer_runners"
+                        },
+                        "img": "static/pick/runner_roller.svg",
+                        "hint": {
+                          "sq": "Shina me rrota plastike (rrota e bardhë në fund të shinës)"
+                        }
+                      },
+                      {
+                        "text": {
+                          "sq": "Me sfera dhe levë"
+                        },
+                        "next": {
+                          "scenario": "drawer_ballbearing"
+                        },
+                        "img": "static/pick/runner_ballbearing.svg",
+                        "hint": {
+                          "sq": "Shina metalike që zgjaten (me sfera), me një levë të vogël plastike anash"
+                        }
+                      },
+                      {
+                        "text": {
+                          "sq": "Poshtë, s'shihen"
+                        },
+                        "next": {
+                          "refer": {
+                            "sq": "Këto janë shina nën sirtar (undermount, p.sh. Blum TANDEM/MOVENTO). Zakonisht sirtari lirohet me dy kapëse plastike poshtë pjesës së përparme. Ky lloj nuk është ende në asistent: shtyp 'Kërko me IA' dhe shkruaj markën që sheh te shina."
+                          }
+                        },
+                        "img": "static/pick/runner_undermount.svg",
+                        "hint": {
+                          "sq": "Shinat janë poshtë sirtarit dhe nuk shihen anash"
+                        }
+                      },
+                      {
+                        "text": {
+                          "sq": "Nuk e di"
+                        },
+                        "next": {
+                          "refer": {
+                            "sq": "Shiko anën e sirtarit kur e nxjerr: rrotë e bardhë në fund = shina me rrota; shinë metalike me 2–3 pjesë që zgjaten = shina me sfera. Ngarko një foto nga anash nëse nuk je i sigurt."
+                          }
+                        },
+                        "img": "static/pick/dont_know.svg"
+                      }
+                    ]
                   }
                 },
                 {
@@ -299,7 +412,48 @@
               "sq": "Lëviz / lëkundet kur e shtyn, por është i plotë"
             },
             "next": {
-              "scenario": "railing_loose"
+              "q": {
+                "sq": "Çfarë lëviz saktësisht? Vetëm vidat e kapëseve janë punë për ty."
+              },
+              "answers": [
+                {
+                  "text": {
+                    "sq": "Vetëm një kapëse"
+                  },
+                  "next": {
+                    "scenario": "railing_loose"
+                  },
+                  "img": "static/pick/railing_clamp.svg",
+                  "hint": {
+                    "sq": "Vetëm një kapëse ose mbajtëse me vida të dukshme (Imbus)"
+                  }
+                },
+                {
+                  "text": {
+                    "sq": "E gjithë shtylla / baza"
+                  },
+                  "next": {
+                    "refer": {
+                      "sq": "Shtylla që lëviz nga baza, parmaku i ballkonit ose çdo gjë e ankoruar në beton mban peshën e njeriut që bie: kjo është punë vetëm për profesionistin. Mos u mbështet te parmaku, mbaje larg fëmijët dhe shëno zonën derisa të vijë mjeshtri."
+                    }
+                  },
+                  "img": "static/pick/railing_post.svg",
+                  "hint": {
+                    "sq": "E gjithë shtylla ose parmaku lëviz nga baza (shkallë, ballkon, i futur në beton)"
+                  }
+                },
+                {
+                  "text": {
+                    "sq": "Nuk e di"
+                  },
+                  "next": {
+                    "refer": {
+                      "sq": "Shtyje lehtë parmakun dhe shiko ku lëviz metali: nëse lëviz vetëm një kapëse rreth xhamit, zgjidh opsionin e parë. Nëse lëviz shtylla nga baza ose nuk je i sigurt, thirr mjeshtrin."
+                    }
+                  },
+                  "img": "static/pick/dont_know.svg"
+                }
+              ]
             }
           },
           {

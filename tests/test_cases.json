@@ -1,5 +1,5 @@
 {
- "_note": "20 test cases (të ngrira). Fotot janë nga test set-i i ngrirë (modeli s'i ka parë kurrë). 'answers' = indekset e përgjigjeve që jep përdoruesi te pyetjet sqaruese (pema e vendimit). expected_outcome: id e skenarit, 'refer' (këshillë/thirr mjeshtër) ose 'unsafe' (refuzim sigurie).",
+ "_note": "20 test cases (të ngrira). Fotot janë nga test set-i i ngrirë (modeli s'i ka parë kurrë). 'answers' = indekset e përgjigjeve që jep përdoruesi te pyetjet sqaruese (pema e vendimit). expected_outcome: id e skenarit, 'refer' (këshillë/thirr mjeshtër) ose 'unsafe' (refuzim sigurie). 2026-12-18: the trees got picture questions (handle type, runner type); only the answer paths of TC01/02/20 and TC14–16 were extended with the first answer (lever handle, roller runners); texts, photos and expected outcomes are unchanged.",
  "cases": [
   {
    "id": "TC01",
@@ -7,6 +7,7 @@
    "photo": "dataset/door_handle/publike/oi_8079c9badf083521.jpg",
    "expected_object": "door_handle",
    "answers": [
+    0,
     0
    ],
    "expected_outcome": "door_handle"
@@ -17,6 +18,7 @@
    "photo": null,
    "expected_object": "door_handle",
    "answers": [
+    0,
     0
    ],
    "expected_outcome": "door_handle"
@@ -141,6 +143,7 @@
    "expected_object": "drawer",
    "answers": [
     0,
+    0,
     0
    ],
    "expected_outcome": "drawer_runners"
@@ -152,6 +155,7 @@
    "expected_object": "drawer",
    "answers": [
     0,
+    0,
     0
    ],
    "expected_outcome": "drawer_runners"
@@ -162,6 +166,7 @@
    "photo": "dataset/drawer/publike/oi_d80700a0235c1e3c.jpg",
    "expected_object": "drawer",
    "answers": [
+    0,
     0,
     0
    ],
@@ -202,6 +207,7 @@
    "photo": "dataset/door_handle/publike/oi_3df2bd9f124db408.jpg",
    "expected_object": "door_handle",
    "answers": [
+    0,
     0
    ],
    "expected_outcome": "door_handle"
