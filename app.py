@@ -78,7 +78,8 @@ U = {
         "why_text": "Pyetjet diagnostikuese ({nq}, prej tyre {na_auto} të përgjigjura vetë nga teksti/foto) e çuan te skenari `{sid}`. Planner-i A* gjeti {n} hapa duke hapur {na} gjendje; BFS do të hapte {nb}. Hapat e rrezikshëm përjashtohen nga plani.",
         "kinds": {"safety": "🛡️ Siguri", "dangerous_myth": "⚠️ Mit i rrezikshëm", "trick": "💡 Truk"},
         "safe_only": "Shfaq vetëm këshillat e sigurta", "myth": "Mos e provo këtë. Shpjegohet vetëm që ta kuptosh pse është i rrezikshëm.",
-        "source": "Burimi", "step_src": "Burimi", "partial": "pjesërisht", "own_step": "Hap i shtuar nga ne",
+        "source": "Burimi", "step_src": "Burimi", "manual_btn": "Manuali i prodhuesit",
+        "manual_typical": "Manual tipik për këtë lloj objekti. Nëse ke markë tjetër, ngarko manualin tënd te 📘 Manualet.", "partial": "pjesërisht", "own_step": "Hap i shtuar nga ne",
         "coverage": "Hapat e planit me burim", "coverage_help": "{b} nga {t} hapa kanë burim ({p} pjesërisht); {o} janë shtesa tonat, secila me arsyen në knowledge/evidence.json.",
         "mode_assistant": "Asistenti jep hapa riparimi.", "mode_info": "Vetëm këshilla dhe informacion.",
         "search": "Kërko mjet", "done": "Bravo! Riparimi përfundoi. ✅", "listen": "Dëgjo hapat",
@@ -425,6 +426,10 @@ def show_steps(sc, plan, seen):
         st.markdown(f"**{U['prechecks']}**")
         for i, q in enumerate(sc["prechecks_sq"]):
             st.checkbox(glossary.annotate(q, seen), key=f"pre_{sc['id']}_{i}")
+    man = step_evidence.manual_for(sc["id"], EVIDENCE)
+    if man:  # every repair is tied to a real manufacturer's manual
+        st.link_button(f"📘 {U['manual_btn']}: {man['publisher'].split(' (')[0]}", man["url"])
+        st.caption(U["manual_typical"])
     st.markdown(f"**{U['steps']}**")
     verified = []
     with st.container(border=True):

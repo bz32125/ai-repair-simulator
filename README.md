@@ -113,5 +113,5 @@ streamlit run baseline_app.py          # the no-AI baseline (pick object -> fixe
 - `knowledge/evidence.json`, `evidence.py` — the source behind every step of every plan (where in the source + a short quote), or the reason it is our own addition; `python evidence.py` prints the coverage
 - `PEAS.md`, `DECISIONS.md`, `ROADMAP.md` — specification, decision log, plan
 
-Every step of every plan is checked against a source or marked as our own addition: **45 of 73 plan steps are backed by a source** (5 of them partly), 28 are our own additions, each with its reason (`python evidence.py`). The user sees the source under each step.
+Every step of every plan is checked against a source or marked as our own addition: **45 of 73 plan steps are backed by a source** (5 of them partly), 28 are our own additions, each with its reason (`python evidence.py`). The user sees the source under each step, and every repair has a button to a real manufacturer's manual (a typical one for that kind of object; table in `docs/verifikimi_me_manualet.md`).
 AI assistance is documented in the AI Use Log (`docs/AI_USE_LOG.md`).

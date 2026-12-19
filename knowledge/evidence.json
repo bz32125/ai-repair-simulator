@@ -1,5 +1,5 @@
 {
- "_about": "Dëshmia (evidence) për çdo hap të planit: burimi, vendi në burim dhe një citim i shkurtër. tier 'open' = licencë e hapur (CC), 'link_only' = me të drejta autori: vetëm link + citim nën 25 fjalë. 'own' = hap i shtuar nga ne, me arsyen. Hapat e gabuar (që planifikuesi s'i zgjedh kurrë) nuk kanë nevojë për burim.",
+ "_about": "Dëshmia (evidence) për çdo hap të planit: burimi, vendi në burim dhe një citim i shkurtër. tier 'open' = licencë e hapur (CC), 'link_only' = me të drejta autori: vetëm link + citim nën 25 fjalë. 'own' = hap i shtuar nga ne, me arsyen. Hapat e gabuar (që planifikuesi s'i zgjedh kurrë) nuk kanë nevojë për burim. 'manuals' = për çdo problem një manual i vërtetë prodhuesi (tipik për atë lloj; përdoruesi mund të ngarkojë manualin e markës së vet te tab-i Manualet).",
  "sources": {
   "handles4u": {
    "title": "Handles4U – How to fit levers on rose",
@@ -128,6 +128,53 @@
    "tier": "link_only",
    "licence": "© Hunker – vetëm link + citim i shkurtër",
    "read": "2026-12-18"
+  },
+  "frelan_lor": {
+   "title": "Frelan – Lever on rose fitting instructions (PDF)",
+   "url": "https://info.frelanhardware.co.uk/hubfs/lever-on-rose-fittting-instructions.pdf",
+   "publisher": "Frelan Hardware (prodhues dorezash)",
+   "kind": "manufacturer",
+   "tier": "link_only",
+   "licence": "© Frelan Hardware – vetëm link + citim i shkurtër",
+   "read": "2026-12-19"
+  },
+  "viewrail_glass_clip": {
+   "title": "Viewrail – Glass Clip Installation Instructions V12 (PDF)",
+   "url": "https://www.viewrail.com/wp-content/uploads/2025/09/Glass-Clip-Installation-Instructions-V12.pdf",
+   "publisher": "Viewrail (prodhues parmakësh)",
+   "kind": "manufacturer",
+   "tier": "link_only",
+   "licence": "© Viewrail – vetëm link + citim i shkurtër",
+   "read": "2026-12-19"
+  },
+  "fischer_duopower": {
+   "title": "fischer – DuoPower universal plug, product sheet (PDF, 03/2023)",
+   "url": "https://electrical4less.co.uk/wp-content/uploads/2024/07/VKU_DUOPOWER_EN-1.pdf",
+   "publisher": "fischerwerke GmbH & Co. KG (prodhues tiplash)",
+   "kind": "manufacturer",
+   "tier": "link_only",
+   "licence": "© fischerwerke – vetëm link + citim i shkurtër",
+   "read": "2026-12-19",
+   "note": "Kopje e PDF-së zyrtare te një shitës (electrical4less)."
+  },
+  "hager_dream_socket": {
+   "title": "Hager – 16A universal socket (Dream), installation manual (PDF)",
+   "url": "https://assets.hager.com/step-content/P/HA_50253863/Document/std.lang.all/shark006%2016A_Universal_Socket_DREAM.pdf",
+   "publisher": "Hager (prodhues prizash)",
+   "kind": "manufacturer",
+   "tier": "link_only",
+   "licence": "© Hager – vetëm link + citim i shkurtër",
+   "read": "2026-12-19"
+  },
+  "ikea_markus": {
+   "title": "IKEA – MARKUS office chair, assembly instructions AA-2499287 (PDF)",
+   "url": "https://www.ikea.com/es/ca/assembly_instructions/markus-cadira-treball-vissle-gris-fosc__AA-2499287-2-2.pdf",
+   "publisher": "IKEA (prodhues)",
+   "kind": "manufacturer",
+   "tier": "link_only",
+   "licence": "© Inter IKEA Systems B.V. – vetëm link",
+   "read": "2026-12-19",
+   "note": "Udhëzim me figura (hapat 1–16); i vetmi tekst është paralajmërimi që cilindri i gazit ndërrohet/riparohet vetëm nga personel i kualifikuar."
   }
  },
  "steps": {
@@ -137,10 +184,11 @@
     "why": "Marrja e mjetit: shtesë e jona që lista e mjeteve të dalë para hapave."
    },
    "remove_rose_cover": {
-    "source": "handles4u",
-    "where": "hapi 1",
+    "source": "frelan_lor",
+    "where": "hapi 2",
     "match": "full",
-    "quote": "Remove outer rose and slide carefully off … to view fixing holes"
+    "quote": "unscrew the cover roses from the levers to expose the fixing plates",
+    "note": "Disa rozeta hiqen me kaçavidë, të tjera vidhosen (Frelan)."
    },
    "hold_handles_level": {
     "source": "handles4u",
@@ -149,26 +197,27 @@
     "quote": "Ensure the handles are straight on both sides of the door"
    },
    "tighten_screws": {
-    "source": "handles4u",
-    "where": "hapat e montimit",
+    "source": "frelan_lor",
+    "where": "hapi 4",
     "match": "full",
-    "quote": "Tighten bolts ensuring threads do not cross."
+    "quote": "screw in to the barrel and tighten",
+    "note": "Frelan: rozeta duhet 'fitted flat against the face of the door'."
    },
    "put_cover_back": {
-    "source": "handles4u",
-    "where": "hapi i fundit",
+    "source": "frelan_lor",
+    "where": "hapi 5",
     "match": "full",
-    "quote": "Replace the roses."
+    "quote": "replace the two cover roses."
    },
    "get_allen_key_small": {
     "own": true,
     "why": "Marrja e mjetit: shtesë e jona që lista e mjeteve të dalë para hapave."
    },
    "tighten_grub_screw": {
-    "source": "concealed_rose",
-    "where": "fiksimi i dorezës",
+    "source": "frelan_lor",
+    "where": "hapi 3",
     "match": "full",
-    "quote": "tighten the grub screw into the spindle using the Allen key"
+    "quote": "Tighten the grub screw fully"
    },
    "test_handle": {
     "own": true,
@@ -251,10 +300,11 @@
     "quote": "drill into your markings, making sure to hold the drill straight and secure."
    },
    "insert_wall_plugs": {
-    "source": "wickes_shelf",
-    "where": "hapi 6",
-    "match": "full",
-    "quote": "Insert your wall plugs into the drilled holes."
+    "source": "fischer_duopower",
+    "where": "faqe 3",
+    "match": "partial",
+    "quote": "The DuoPower is suitable for push-in and push-through installation.",
+    "note": "Wickes hapi 6: 'Insert your wall plugs into the drilled holes.'"
    },
    "get_screwdriver": {
     "source": "wickes_shelf",
@@ -387,10 +437,10 @@
   },
   "railing_loose": {
    "get_allen_key": {
-    "source": "dciron_glass_clamp",
-    "where": "Tools required",
+    "source": "viewrail_glass_clip",
+    "where": "faqe 1 (Tools)",
     "match": "full",
-    "quote": "A set of hex bits or allen keys"
+    "quote": "3/16\" Allen Wrench"
    },
    "inspect_glass": {
     "own": true,
@@ -401,18 +451,18 @@
     "why": "Diagnozë: shtesë e jona, sepse udhëzimi është për montim të ri, jo për riparim."
    },
    "support_glass": {
-    "source": "dciron_glass_clamp",
-    "where": "Installation",
-    "match": "partial",
-    "quote": "temporarily supported in the desired position",
-    "note": "Burimi e thotë për montimin e ri; ne e përdorim edhe kur e shtrëngojmë."
+    "source": "viewrail_glass_clip",
+    "where": "faqe 2",
+    "match": "full",
+    "quote": "While one person holds the glass in place, begin reattaching the other glass clip half.",
+    "note": "Faqe 1: 'This project requires a minimum of two people.'"
    },
    "tighten_clamp": {
-    "source": "dciron_glass_clamp",
-    "where": "Installation",
-    "match": "partial",
-    "quote": "Tighten with a hex head bit or allen key.",
-    "note": "'Pak nga pak, në kryq' është shtesë e jona; burimi s'jep rend ose forcë shtrëngimi."
+    "source": "viewrail_glass_clip",
+    "where": "faqe 1–2",
+    "match": "full",
+    "quote": "Use the 3/16\" Allen wrench to tighten each bolt snugly.",
+    "note": "Faqe 1: 'tighten by hand, as power tools can damage the screws'. 'Në kryq' është e jona."
    },
    "test_railing": {
     "own": true,
@@ -421,10 +471,11 @@
   },
   "socket_cover": {
    "breaker_off": {
-    "source": "hg_loose_outlets",
-    "where": "Donald Skelly",
-    "match": "full",
-    "quote": "You should always switch the breaker off for that circuit and test to verify it is off."
+    "source": "hager_dream_socket",
+    "where": "DANGER",
+    "match": "partial",
+    "quote": "Disconnect the connecting cables before working on the device and cover all live parts in the area!",
+    "note": "Homes & Gardens (Skelly): 'always switch the breaker off for that circuit and test to verify it is off.' Hager: instalimi vetëm nga elektricist i kualifikuar, prandaj ne lejojmë vetëm vidën e kapakut."
    },
    "test_dead": {
     "source": "hg_loose_outlets",
@@ -542,5 +593,17 @@
     "why": "Kthimi i sendeve: hap i domosdoshëm pas 'zbraze sirtarin'."
    }
   }
+ },
+ "manuals": {
+  "door_handle": "frelan_lor",
+  "cabinet_door": "blum_straight_arm",
+  "wall_shelf": "fischer_duopower",
+  "chair_bolts": "ikea_wobbly",
+  "chair_glue": "gorilla_clamp",
+  "drawer_runners": "wren_drawer",
+  "drawer_ballbearing": "kv_8417",
+  "railing_loose": "viewrail_glass_clip",
+  "socket_cover": "hager_dream_socket",
+  "office_chair": "ikea_markus"
  }
 }

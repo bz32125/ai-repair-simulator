@@ -227,6 +227,7 @@ class AppTests(unittest.TestCase):
             at.button(key=key).click().run()
         caps = [c.value for c in at.caption]
         self.assertTrue(any("📄 Burimi" in c and "ikea.com" in c for c in caps))   # tighten_bolts -> IKEA
+        self.assertTrue(any("Manuali i prodhuesit" in b.label for b in at.get("link_button")))
         self.assertFalse(any("Hap i shtuar nga ne" in c for c in caps))           # own-step notes: developers only
 
     def test_steps_show_video_thumbnails_and_tool_photo_links(self):

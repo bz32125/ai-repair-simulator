@@ -53,6 +53,13 @@ class EvidenceTests(unittest.TestCase):
                 assert len(q.split()) <= evidence.MAX_QUOTE_WORDS, f"{sid}/{aid}: quote longer than 25 words"
 
 
+    def test_every_repair_has_a_real_manufacturer_manual(self):
+        for sid in SCEN:
+            m = evidence.manual_for(sid, DATA)
+            self.assertIsNotNone(m, f"{sid}: no manual")
+            self.assertEqual(m["kind"], "manufacturer", sid)
+            self.assertTrue(m["url"].startswith("https://"), sid)
+
     def test_coverage_counts_add_up(self):
         c = evidence.coverage(list(SCEN.values()))
         assert c["missing"] == 0

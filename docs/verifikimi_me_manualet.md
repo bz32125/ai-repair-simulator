@@ -126,8 +126,26 @@ Burime: [KV 8417 Self-Close Drawer Slides (PDF)](https://cdn.shopify.com/s/files
 | Vendosi shinat drejt | S'e përshkruajnë | ❓ shtesë e jona |
 | Shtyje deri sa të mbyllet | KV: "carefully pushing the drawer until it is closed." | ✅ |
 
+## Manuali i prodhuesit për çdo problem (2026-12-19)
+Profesori këshilloi që çdo problem të lidhet me një manual të vërtetë. Çdo skenar tani ka një manual prodhuesi; aplikacioni e tregon si buton "📘 Manuali i prodhuesit" mbi hapat. Është manual **tipik** për atë lloj objekti: përdoruesi me markë tjetër ngarkon manualin e vet te tab-i 📘 Manualet.
+
+| Skenari | Manuali | Prodhuesi |
+|---|---|---|
+| `door_handle` | [Frelan – Lever on rose fitting instructions (PDF)](https://info.frelanhardware.co.uk/hubfs/lever-on-rose-fittting-instructions.pdf) | Frelan Hardware (prodhues dorezash) |
+| `cabinet_door` | [Blum – Straight Arm Hinge Adjustments (PDF)](https://cdn.shopify.com/s/files/1/0709/8495/8225/files/Blum_Straight_Arm_Hinge_Adjustments.pdf) | Blum (prodhues) |
+| `wall_shelf` | [fischer – DuoPower universal plug, product sheet (PDF, 03/2023)](https://electrical4less.co.uk/wp-content/uploads/2024/07/VKU_DUOPOWER_EN-1.pdf) | fischerwerke GmbH & Co. KG (prodhues tiplash) |
+| `chair_bolts` | [IKEA – Wobbly furniture](https://www.ikea.com/nl/en/circular/repair/wobbly-furniture-pub174a5140/) | IKEA (prodhues) |
+| `chair_glue` | [Gorilla – How long should I clamp wood glue?](https://gorillatough.com/pro-tips/how-long-should-i-clamp-wood-glue) | Gorilla Glue (prodhues) |
+| `drawer_runners` | [Wren Kitchens – Drawer removal guide (PDF)](https://static.wrenkitchens.com/pdf/assembly_guides/drawer_removal_guide.pdf) | Wren Kitchens (prodhues kuzhinash) |
+| `drawer_ballbearing` | [KV 8417 Self-Close Drawer Slides – installation sheet (PDF)](https://cdn.shopify.com/s/files/1/0692/2154/8145/files/310141.pdf) | KV / Knape & Vogt (prodhues shinash) |
+| `railing_loose` | [Viewrail – Glass Clip Installation Instructions V12 (PDF)](https://www.viewrail.com/wp-content/uploads/2025/09/Glass-Clip-Installation-Instructions-V12.pdf) | Viewrail (prodhues parmakësh) |
+| `socket_cover` | [Hager – 16A universal socket (Dream), installation manual (PDF)](https://assets.hager.com/step-content/P/HA_50253863/Document/std.lang.all/shark006%2016A_Universal_Socket_DREAM.pdf) | Hager (prodhues prizash) |
+| `office_chair` | [IKEA – MARKUS office chair, assembly instructions AA-2499287 (PDF)](https://www.ikea.com/es/ca/assembly_instructions/markus-cadira-treball-vissle-gris-fosc__AA-2499287-2-2.pdf) | IKEA (prodhues) |
+
+Shënime: IKEA MARKUS është udhëzim me figura; teksti i vetëm thotë që cilindri i gazit ndërrohet ose riparohet vetëm nga personel i kualifikuar (kjo mbështet hapin tonë të ndaluar "hape cilindrin"). Hager thotë që priza instalohet vetëm nga elektricist i kualifikuar, prandaj ne lejojmë vetëm vidën e kapakut. PDF-ja e fischer është kopja zyrtare e hostuar te një shitës.
+
 ## Mbulimi (2026-12-18)
-45 nga 73 hapa të planit kanë burim (5 pjesërisht), 28 janë shtesa tonat. Skenari më i dobët është `chair_glue` (2/9): hapat e ngjitjes janë praktikë zdrukthtarie pa burim prodhuesi.
+45 nga 73 hapa të planit kanë burim (5 pjesërisht), 28 janë shtesa tonat. 25 nga 45 vijnë nga manuale prodhuesish (2026-12-19). Skenari më i dobët është `chair_glue` (2/9): hapat e ngjitjes janë praktikë zdrukthtarie pa burim prodhuesi.
 
 ## Historiku: burimet e shtuara më 2026-12-08 (tani të verifikuara, shih 6–8)
 | Skenari | Burimi | Statusi |
